@@ -286,4 +286,100 @@ describe("createIcon", () => {
       expect(icon()).toContain('stroke="none"');
     });
   });
+
+  describe("structured nodes", () => {
+    test("exposes parsed nodes", () => {
+      const icon = createIcon({
+        name: "note-quarter",
+        category: "note",
+        variant: "outline",
+        svgContent: '<path d="M0 0h4"/><circle cx="2" cy="2" r="1"/>',
+      });
+      expect(icon.nodes).toEqual([
+        { tag: "path", attrs: { d: "M0 0h4" } },
+        { tag: "circle", attrs: { cx: "2", cy: "2", r: "1" } },
+      ]);
+    });
+
+    test("parses text content", () => {
+      const icon = createIcon({
+        name: "pedal",
+        category: "pedals",
+        variant: "outline",
+        svgContent: '<text x="1" y="2">Ped</text>',
+      });
+      expect(icon.nodes).toEqual([{ tag: "text", attrs: { x: "1", y: "2" }, text: "Ped" }]);
+    });
+
+    test("accepts nodes without svgContent", () => {
+      const nodes = [{ tag: "path", attrs: { d: "M0 0h4" } }] as const;
+      const icon = createIcon({
+        name: "custom",
+        category: "custom",
+        variant: "outline",
+        nodes,
+      });
+      expect(icon.nodes).toBe(nodes);
+      expect(icon()).toContain('<path d="M0 0h4"/>');
+    });
+
+    test("rejects markup outside an element", () => {
+      const icon = createIcon({
+        name: "broken",
+        category: "custom",
+        variant: "outline",
+        svgContent: "text",
+      });
+      expect(() => icon.nodes).toThrow(/Unexpected SVG content/);
+    });
+  });
+
+  describe("accessibility defaults", () => {
+    test("is decorative by default", () => {
+      const icon = createIcon({
+        name: "check",
+        category: "actions",
+        variant: "outline",
+        svgContent: testContent,
+      });
+      expect(icon()).toContain('aria-hidden="true"');
+      expect(icon()).toContain('focusable="false"');
+      expect(icon()).not.toContain('role="img"');
+    });
+
+    test("becomes an image when labelled", () => {
+      const icon = createIcon({
+        name: "check",
+        category: "actions",
+        variant: "outline",
+        svgContent: testContent,
+      });
+      const svg = icon({ "aria-label": "Check" });
+      expect(svg).toContain('role="img"');
+      expect(svg).toContain('aria-label="Check"');
+      expect(svg).not.toContain('aria-hidden="true"');
+    });
+
+    test("role=img removes the decorative default", () => {
+      const icon = createIcon({
+        name: "check",
+        category: "actions",
+        variant: "outline",
+        svgContent: testContent,
+      });
+      const svg = icon({ role: "img" });
+      expect(svg).toContain('role="img"');
+      expect(svg).not.toContain('aria-hidden="true"');
+    });
+
+    test("an explicit aria-hidden value wins", () => {
+      const icon = createIcon({
+        name: "check",
+        category: "actions",
+        variant: "outline",
+        svgContent: testContent,
+      });
+      expect(icon({ "aria-hidden": false })).toContain('aria-hidden="false"');
+    });
+  });
 });

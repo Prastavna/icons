@@ -58,7 +58,13 @@ const svg = clefTreble({
 });
 ```
 
-That call returns a complete `<svg>` string, ready to inject into the DOM or pass into your framework wrapper.
+That call returns a complete `<svg>` string, ready to inject into the DOM or pass into your framework wrapper. Every icon also exposes `nodes`, a structured array for renderers that must avoid `innerHTML`.
+
+Icons are decorative by default (`aria-hidden="true"`, `focusable="false"`). Add `aria-label` when the icon carries meaning:
+
+```ts
+const svg = clefTreble({ "aria-label": "Treble clef" });
+```
 
 ## Next steps
 

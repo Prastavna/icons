@@ -1,4 +1,5 @@
-import type { IconConfig, IconFunction, IconOptions } from "./types.ts";
+import { parseSvgContent, renderSvgContent } from "./parse-svg.ts";
+import type { IconConfig, IconFunction, IconNode, IconOptions } from "./types.ts";
 
 const KNOWN_OPTIONS = new Set([
   "size",
@@ -45,6 +46,22 @@ function buildAttributes(config: IconConfig, options: IconOptions): Record<strin
     }
   }
 
+  const labelled =
+    options["aria-label"] !== undefined ||
+    options["aria-labelledby"] !== undefined ||
+    options["role"] !== undefined;
+  const hidden = options["aria-hidden"];
+
+  // An icon is decorative unless the caller gives it a name. This is the safe
+  // default: a control with visible text must not announce a second label.
+  if (labelled) {
+    if (attrs["role"] === undefined) attrs["role"] = "img";
+  } else if (hidden === undefined) {
+    attrs["aria-hidden"] = "true";
+  }
+
+  if (attrs["focusable"] === undefined) attrs["focusable"] = "false";
+
   return attrs;
 }
 
@@ -57,17 +74,34 @@ function renderSvg(attrs: Record<string, string>, content: string): string {
 
 export function createIcon(config: IconConfig): IconFunction {
   const defaultViewBox = config.viewBox ?? "0 0 24 24";
+  let parsed: readonly IconNode[] | undefined = config.nodes;
+
+  const nodes = (): readonly IconNode[] => {
+    if (!parsed) {
+      if (config.svgContent === undefined) {
+        throw new Error(`Icon "${config.name}" has neither nodes nor svgContent`);
+      }
+      parsed = parseSvgContent(config.svgContent);
+    }
+    return parsed;
+  };
 
   const fn = ((options?: IconOptions) => {
     const opts = options ?? {};
     const attrs = buildAttributes(config, opts);
-    return renderSvg(attrs, config.svgContent);
+    const content = config.svgContent ?? renderSvgContent(nodes());
+    return renderSvg(attrs, content);
   }) as IconFunction;
 
   fn.iconName = config.name;
   fn.category = config.category;
   fn.variant = config.variant;
   fn.viewBox = defaultViewBox;
+
+  Object.defineProperty(fn, "nodes", {
+    get: nodes,
+    enumerable: true,
+  });
 
   Object.defineProperty(fn, "svg", {
     get() {

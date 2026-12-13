@@ -1,0 +1,100 @@
+import type { IconNode } from "./types.ts";
+
+const OPEN_TAG = /<([a-zA-Z][\w:.-]*)((?:\s+[\w:.-]+="[^"]*")*)\s*(\/?)>/g;
+const ATTRIBUTE = /([\w:.-]+)="([^"]*)"/g;
+
+const VOID_TAGS = new Set([
+  "path",
+  "circle",
+  "rect",
+  "line",
+  "polygon",
+  "polyline",
+  "ellipse",
+  "use",
+]);
+
+function parseAttributes(source: string): Record<string, string> {
+  const attrs: Record<string, string> = {};
+  for (const match of source.matchAll(ATTRIBUTE)) {
+    attrs[match[1]!] = match[2]!;
+  }
+  return attrs;
+}
+
+/**
+ * Parse the small SVG subset used by this package into plain nodes.
+ *
+ * The parser is intentionally strict. It accepts flat elements, self-closing
+ * shapes and a single text element. Anything else throws, so an author cannot
+ * smuggle markup or event handlers into an icon.
+ */
+export function parseSvgContent(content: string): IconNode[] {
+  const nodes: IconNode[] = [];
+  let cursor = 0;
+
+  for (const match of content.matchAll(OPEN_TAG)) {
+    const index = match.index ?? 0;
+    const between = content.slice(cursor, index);
+    if (between.trim() !== "") {
+      throw new Error(`Unexpected SVG content before <${match[1]}>: ${between.trim()}`);
+    }
+
+    const tag = match[1]!;
+    const attrs = parseAttributes(match[2] ?? "");
+    const selfClosing = match[3] === "/";
+
+    if (selfClosing || VOID_TAGS.has(tag)) {
+      nodes.push({ tag, attrs });
+      cursor = index + match[0].length;
+      continue;
+    }
+
+    if (tag !== "text") {
+      throw new Error(`Unsupported SVG container <${tag}>; icons must use flat shapes`);
+    }
+
+    const close = content.indexOf("</text>", index + match[0].length);
+    if (close === -1) {
+      throw new Error("Unclosed <text> element in SVG content");
+    }
+
+    const text = content.slice(index + match[0].length, close);
+    if (text.includes("<")) {
+      throw new Error("Nested markup inside <text> is not supported");
+    }
+
+    nodes.push({ tag, attrs, text });
+    cursor = close + "</text>".length;
+  }
+
+  if (content.slice(cursor).trim() !== "") {
+    throw new Error(
+      `Unexpected SVG content after the last element: ${content.slice(cursor).trim()}`,
+    );
+  }
+
+  return nodes;
+}
+
+function escapeAttribute(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+}
+
+function escapeText(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+/** Render structured nodes back to inner SVG markup. */
+export function renderSvgContent(nodes: readonly IconNode[]): string {
+  return nodes
+    .map((node) => {
+      const attrs = Object.entries(node.attrs)
+        .map(([key, value]) => `${key}="${escapeAttribute(value)}"`)
+        .join(" ");
+      const open = attrs ? `<${node.tag} ${attrs}` : `<${node.tag}`;
+      if (node.text === undefined) return `${open}/>`;
+      return `${open}>${escapeText(node.text)}</${node.tag}>`;
+    })
+    .join("");
+}

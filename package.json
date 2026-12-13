@@ -1,67 +1,187 @@
 {
   "name": "@prastavna/icons",
-  "version": "0.0.0",
-  "description": "SVG icon library for music score notation",
-  "homepage": "https://github.com/prastavna/icons#readme",
+  "version": "0.1.0",
+  "description": "Framework-agnostic SVG icons for music notation and general interfaces.",
+  "keywords": [
+    "design-system",
+    "icons",
+    "lucide",
+    "music",
+    "notation",
+    "svg"
+  ],
+  "homepage": "https://github.com/Prastavna/icons#readme",
   "bugs": {
-    "url": "https://github.com/prastavna/icons/issues"
+    "url": "https://github.com/Prastavna/icons/issues"
   },
   "license": "MIT",
   "author": "hello@prastavna.com",
   "repository": {
     "type": "git",
-    "url": "git@github.com:Prastavna/icons.git"
+    "url": "git+https://github.com/Prastavna/icons.git"
   },
   "files": [
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.mts",
   "exports": {
-    ".": "./dist/index.mjs",
-    "./notes": "./dist/icons/notes/index.mjs",
-    "./rests": "./dist/icons/rests/index.mjs",
-    "./clefs": "./dist/icons/clefs/index.mjs",
-    "./accidentals": "./dist/icons/accidentals/index.mjs",
-    "./time-signatures": "./dist/icons/time-signatures/index.mjs",
-    "./dynamics": "./dist/icons/dynamics/index.mjs",
-    "./articulations": "./dist/icons/articulations/index.mjs",
-    "./ornaments": "./dist/icons/ornaments/index.mjs",
-    "./repeats": "./dist/icons/repeats/index.mjs",
-    "./barlines": "./dist/icons/barlines/index.mjs",
-    "./beams": "./dist/icons/beams/index.mjs",
-    "./ties": "./dist/icons/ties/index.mjs",
-    "./slurs": "./dist/icons/slurs/index.mjs",
-    "./pedals": "./dist/icons/pedals/index.mjs",
-    "./bows": "./dist/icons/bows/index.mjs",
-    "./misc": "./dist/icons/misc/index.mjs",
-    "./notation-extended": "./dist/icons/notation-extended/index.mjs",
-    "./instruments": "./dist/icons/instruments/index.mjs",
-    "./player": "./dist/icons/player/index.mjs",
-    "./arrows": "./dist/icons/arrows/index.mjs",
-    "./navigation": "./dist/icons/navigation/index.mjs",
-    "./actions": "./dist/icons/actions/index.mjs",
-    "./files": "./dist/icons/files/index.mjs",
-    "./communication": "./dist/icons/communication/index.mjs",
-    "./ui": "./dist/icons/ui/index.mjs",
-    "./shapes": "./dist/icons/shapes/index.mjs",
-    "./media": "./dist/icons/media/index.mjs",
-    "./data": "./dist/icons/data/index.mjs",
-    "./time": "./dist/icons/time/index.mjs",
-    "./weather": "./dist/icons/weather/index.mjs",
-    "./maps": "./dist/icons/maps/index.mjs",
-    "./social": "./dist/icons/social/index.mjs",
-    "./dev": "./dist/icons/dev/index.mjs",
-    "./commerce": "./dist/icons/commerce/index.mjs",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./core": {
+      "types": "./dist/core.d.mts",
+      "default": "./dist/core.mjs"
+    },
+    "./accidentals": {
+      "types": "./dist/accidentals/index.d.mts",
+      "default": "./dist/accidentals/index.mjs"
+    },
+    "./actions": {
+      "types": "./dist/actions/index.d.mts",
+      "default": "./dist/actions/index.mjs"
+    },
+    "./arrows": {
+      "types": "./dist/arrows/index.d.mts",
+      "default": "./dist/arrows/index.mjs"
+    },
+    "./articulations": {
+      "types": "./dist/articulations/index.d.mts",
+      "default": "./dist/articulations/index.mjs"
+    },
+    "./barlines": {
+      "types": "./dist/barlines/index.d.mts",
+      "default": "./dist/barlines/index.mjs"
+    },
+    "./beams": {
+      "types": "./dist/beams/index.d.mts",
+      "default": "./dist/beams/index.mjs"
+    },
+    "./bows": {
+      "types": "./dist/bows/index.d.mts",
+      "default": "./dist/bows/index.mjs"
+    },
+    "./clefs": {
+      "types": "./dist/clefs/index.d.mts",
+      "default": "./dist/clefs/index.mjs"
+    },
+    "./commerce": {
+      "types": "./dist/commerce/index.d.mts",
+      "default": "./dist/commerce/index.mjs"
+    },
+    "./communication": {
+      "types": "./dist/communication/index.d.mts",
+      "default": "./dist/communication/index.mjs"
+    },
+    "./data": {
+      "types": "./dist/data/index.d.mts",
+      "default": "./dist/data/index.mjs"
+    },
+    "./dev": {
+      "types": "./dist/dev/index.d.mts",
+      "default": "./dist/dev/index.mjs"
+    },
+    "./dynamics": {
+      "types": "./dist/dynamics/index.d.mts",
+      "default": "./dist/dynamics/index.mjs"
+    },
+    "./files": {
+      "types": "./dist/files/index.d.mts",
+      "default": "./dist/files/index.mjs"
+    },
+    "./instruments": {
+      "types": "./dist/instruments/index.d.mts",
+      "default": "./dist/instruments/index.mjs"
+    },
+    "./maps": {
+      "types": "./dist/maps/index.d.mts",
+      "default": "./dist/maps/index.mjs"
+    },
+    "./media": {
+      "types": "./dist/media/index.d.mts",
+      "default": "./dist/media/index.mjs"
+    },
+    "./misc": {
+      "types": "./dist/misc/index.d.mts",
+      "default": "./dist/misc/index.mjs"
+    },
+    "./navigation": {
+      "types": "./dist/navigation/index.d.mts",
+      "default": "./dist/navigation/index.mjs"
+    },
+    "./notation-extended": {
+      "types": "./dist/notation-extended/index.d.mts",
+      "default": "./dist/notation-extended/index.mjs"
+    },
+    "./notes": {
+      "types": "./dist/notes/index.d.mts",
+      "default": "./dist/notes/index.mjs"
+    },
+    "./ornaments": {
+      "types": "./dist/ornaments/index.d.mts",
+      "default": "./dist/ornaments/index.mjs"
+    },
+    "./pedals": {
+      "types": "./dist/pedals/index.d.mts",
+      "default": "./dist/pedals/index.mjs"
+    },
+    "./player": {
+      "types": "./dist/player/index.d.mts",
+      "default": "./dist/player/index.mjs"
+    },
+    "./repeats": {
+      "types": "./dist/repeats/index.d.mts",
+      "default": "./dist/repeats/index.mjs"
+    },
+    "./rests": {
+      "types": "./dist/rests/index.d.mts",
+      "default": "./dist/rests/index.mjs"
+    },
+    "./shapes": {
+      "types": "./dist/shapes/index.d.mts",
+      "default": "./dist/shapes/index.mjs"
+    },
+    "./slurs": {
+      "types": "./dist/slurs/index.d.mts",
+      "default": "./dist/slurs/index.mjs"
+    },
+    "./social": {
+      "types": "./dist/social/index.d.mts",
+      "default": "./dist/social/index.mjs"
+    },
+    "./ties": {
+      "types": "./dist/ties/index.d.mts",
+      "default": "./dist/ties/index.mjs"
+    },
+    "./time": {
+      "types": "./dist/time/index.d.mts",
+      "default": "./dist/time/index.mjs"
+    },
+    "./time-signatures": {
+      "types": "./dist/time-signatures/index.d.mts",
+      "default": "./dist/time-signatures/index.mjs"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.mts",
+      "default": "./dist/ui/index.mjs"
+    },
+    "./weather": {
+      "types": "./dist/weather/index.d.mts",
+      "default": "./dist/weather/index.mjs"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "vp pack",
+    "build": "vp pack && node ./scripts/check-dist.mjs",
     "dev": "vp pack --watch",
     "test": "vp test",
     "check": "vp check",
+    "check:dist": "node ./scripts/check-dist.mjs",
     "prepublishOnly": "vp run build",
     "prepare": "vp config",
     "docs:dev": "vitepress dev docs",

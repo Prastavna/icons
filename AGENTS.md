@@ -89,9 +89,11 @@ For GitHub Actions, consider using [`voidzero-dev/setup-vp`](https://github.com/
 
 <!-- ICONS -->
 
-A framework-agnostic SVG icon library covering music score notation symbols for any instrument. Each icon ships in **outline** and **filled** variants, uses a **configurable viewBox** (default 24x24), and is exported as a callable function with metadata properties.
+A framework-agnostic SVG icon library covering music score notation symbols for any instrument, plus general UI icons. Each icon ships in **outline** and **filled** variants, uses a **configurable viewBox** (default 24x24), and is exported as a callable function with metadata properties.
 
-The library exports raw SVG strings — no framework dependencies. Consumers in React, Vue, Svelte, or vanilla JS can use icons directly or wrap them as needed.
+The library exports raw SVG strings and structured `nodes` (plain `{ tag, attrs, text }` objects). No framework dependencies. Consumers in React, Vue, Svelte, or vanilla JS can use the string directly, or render `nodes` without `innerHTML`.
+
+Filled variants are experimental: some are outline geometry with a fill applied, not true solid icons. Treat them as compatibility exports until the redesign lands.
 
 @docs folder consists of vitepress (https://vitepress.dev/guide/getting-started) documentation for the project, which also acts as the icons gallery.
 

@@ -60,6 +60,27 @@ restQuarter.category;
 restQuarter.variant;
 restQuarter.viewBox;
 restQuarter.svg;
+restQuarter.nodes;
+```
+
+`nodes` is an array of plain objects. Use it to render an icon without
+`innerHTML`:
+
+```ts
+import { check } from "@prastavna/icons/actions";
+
+// [{ tag: "path", attrs: { d: "M20 6 9 17l-5-5" } }]
+console.log(check.nodes);
+```
+
+## Accessibility
+
+Icons are decorative by default. Output includes `aria-hidden="true"` and
+`focusable="false"`. Pass `aria-label` for a meaningful icon:
+
+```ts
+const svg = warning({ "aria-label": "Warning" });
+// <svg … role="img" aria-label="Warning" focusable="false">…</svg>
 ```
 
 ## Rendering behavior
@@ -68,6 +89,7 @@ restQuarter.svg;
 - Filled icons render with `stroke="none"` and map `color` to `fill`.
 - `size` sets both width and height unless `width` or `height` override it.
 - Arbitrary SVG attributes pass through to the root `<svg>` element.
+- The default `aria-hidden` is omitted when a label or role is supplied.
 
 ## Categories
 

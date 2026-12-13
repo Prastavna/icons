@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "@prastavna/icons"
   text: "Music notation icons as raw SVG strings"
-  tagline: "275 SVG icons across 34 categories, each available in outline and filled variants with a small callable API."
+  tagline: "303 outline and 303 filled exports across 34 categories, with a small callable API and structured nodes for safe rendering."
   actions:
     - theme: brand
       text: Get Started

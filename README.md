@@ -1,8 +1,8 @@
 # @prastavna/icons
 
-Framework-agnostic SVG icon library for music score notation.
+Framework-agnostic SVG icon library for music score notation and general interfaces.
 
-285 icons across 34 categories — each available in outline and filled variants. Every icon is a callable function returning an SVG string, with metadata properties for introspection and tree-shakeable subpath exports per category.
+303 outline icons and 303 filled exports across 34 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
 
 ## Install
 
@@ -60,7 +60,43 @@ noteQuarter.category; // "note"
 noteQuarter.variant; // "outline"
 noteQuarter.viewBox; // "0 0 24 24"
 noteQuarter.svg; // default SVG string (no options applied)
+noteQuarter.nodes; // structured child nodes, e.g. [{ tag: "path", attrs: { d: "…" } }]
 ```
+
+`nodes` is the safe path for UI libraries and web components. It contains plain
+objects, so a renderer does not need `innerHTML` or an SVG parser at runtime.
+
+### Accessibility
+
+Icons are decorative by default. The output includes `aria-hidden="true"` and
+`focusable="false"`, so an icon inside a labelled button does not create a second
+accessible name.
+
+Pass `aria-label` or `aria-labelledby` when the icon carries meaning on its own.
+The function then adds `role="img"` and drops the decorative default:
+
+```ts
+const svg = warning({ "aria-label": "Warning" });
+```
+
+### Structured nodes
+
+```ts
+import { check } from "@prastavna/icons/actions";
+
+check.nodes;
+// [{ tag: "path", attrs: { d: "M20 6 9 17l-5-5" } }]
+```
+
+The parser accepts a flat SVG subset: `path`, `circle`, `rect`, `line`,
+`polygon`, `polyline`, `ellipse`, `use` and `text`. It rejects containers,
+nested markup and event-handler attributes. This keeps the data safe to render.
+
+### Filled variants
+
+Every category exposes `-filled` exports for compatibility. Some of these are
+still outline geometry with a fill applied, so they may not look like a true
+solid icon. Treat filled variants as experimental until the redesign lands.
 
 ## API Reference
 
@@ -75,7 +111,7 @@ interface IconOptions {
   class?: string; // CSS class attribute
   viewBox?: string; // overrides viewBox (default: "0 0 24 24")
   strokeWidth?: number; // outline variants only (default: 2)
-  [key: string]: string | number | undefined; // any additional SVG attribute
+  [key: string]: string | number | boolean | undefined; // any additional SVG attribute
 }
 ```
 
@@ -88,8 +124,35 @@ interface IconFunction {
   category: string; // category key, e.g. "note"
   variant: "outline" | "filled";
   viewBox: string; // e.g. "0 0 24 24"
+  nodes: readonly IconNode[]; // structured child nodes
   svg: string; // default SVG string
 }
+```
+
+### `IconNode`
+
+```ts
+interface IconNode {
+  tag: string;
+  attrs: Record<string, string>;
+  text?: string;
+}
+```
+
+### Custom icons
+
+`@prastavna/icons/core` exports `createIcon`, `parseSvgContent` and
+`renderSvgContent` for authors who need their own icon set:
+
+```ts
+import { createIcon } from "@prastavna/icons/core";
+
+export const check = createIcon({
+  name: "check",
+  category: "custom",
+  variant: "outline",
+  nodes: [{ tag: "path", attrs: { d: "M20 6 9 17l-5-5" } }],
+});
 ```
 
 ## Icon Categories
