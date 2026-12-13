@@ -3,8 +3,8 @@ import { solidNotehead } from "../../core/notation.ts";
 
 // Two beamed notes: stems at 8.9 and 17.7, small noteheads at the foot,
 // one or more thick beams across the top. The beam slants down to the right.
-const STEM_LEFT = 8.9;
-const STEM_RIGHT = 17.7;
+const STEM_LEFT = 8.6;
+const STEM_RIGHT = 17.4;
 const STEM_BOTTOM = 18.4;
 const NOTE_LEFT = 7.3;
 const NOTE_RIGHT = 16.1;
@@ -41,14 +41,14 @@ function beamed(count: number, filled: boolean): string {
     return `<polygon points="${BEAM_X1},${leftTop} ${BEAM_X2},${rightTop} ${BEAM_X2},${rightTop + thickness} ${BEAM_X1},${leftTop + thickness}" fill="currentColor" stroke="none"/>`;
   }).join("");
 
-  const leftStemTop = top + (STEM_LEFT - BEAM_X1) * slope - 0.2;
-  const rightStemTop = top + (STEM_RIGHT - BEAM_X1) * slope - 0.2;
+  const leftStemTop = top + (STEM_LEFT - BEAM_X1) * slope + 0.1;
+  const rightStemTop = top + (STEM_RIGHT - BEAM_X1) * slope + 0.1;
 
   return (
-    notehead(NOTE_LEFT, filled) +
-    notehead(NOTE_RIGHT, filled) +
     stem(STEM_LEFT, leftStemTop, filled) +
     stem(STEM_RIGHT, rightStemTop, filled) +
+    notehead(NOTE_LEFT, filled) +
+    notehead(NOTE_RIGHT, filled) +
     beams
   );
 }

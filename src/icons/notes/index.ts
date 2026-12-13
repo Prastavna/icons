@@ -29,18 +29,19 @@ export const wholeFilled = createIcon({
   svgContent: ringEllipse(12, 12, 6.1, 4.3, 2.4, -18),
 });
 
+// Hollow heads use a thinner stem against the rim so it never cuts the counter.
 export const half = createIcon({
   name: "note-half",
   category: "note",
   variant: "outline",
-  svgContent: strokedStem() + hollowNotehead(),
+  svgContent: strokedStem(12.6, 4, 15.6, 1.4) + hollowNotehead(),
 });
 
 export const halfFilled = createIcon({
   name: "note-half-filled",
   category: "note",
   variant: "filled",
-  svgContent: filledStem(undefined, 4, 15.2) + ringNotehead({ thickness: 1.7 }),
+  svgContent: filledStem(12.6, 4, 15.6, 1.8) + ringNotehead({ thickness: 1.7 }),
 });
 
 export const quarter = createIcon({
@@ -114,7 +115,7 @@ export const dottedHalfFilled = createIcon({
   category: "note",
   variant: "filled",
   svgContent:
-    filledStem(stemX, 4, 15.2) +
+    filledStem(11.8, 4, 15.6, 1.8) +
     ringNotehead({ cx: headX, thickness: 1.7 }) +
     `<circle cx="${DOT_CX}" cy="${DOT_CY}" r="1.2" fill="currentColor" stroke="none"/>`,
 });

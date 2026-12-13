@@ -12,6 +12,7 @@ export const NOTE_CY = 16.2;
 export const NOTE_RX = 3.6;
 export const NOTE_RY = 2.7;
 export const NOTE_ROTATION = -18;
+// Solid noteheads tuck the stem just inside the right edge.
 export const STEM_X = 12.0;
 export const STEM_TOP = 4;
 export const STEM_BOTTOM = 15.2;
@@ -92,8 +93,13 @@ export function filledStem(x = STEM_X, top = STEM_TOP, bottom = STEM_BOTTOM, wid
   return `<rect x="${x - width / 2}" y="${top}" width="${width}" height="${bottom - top}" rx="0.5" fill="currentColor" stroke="none"/>`;
 }
 
-export function strokedStem(x = STEM_X, top = STEM_TOP, bottom = STEM_BOTTOM - 0.2): string {
-  return `<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt"/>`;
+export function strokedStem(
+  x = STEM_X,
+  top = STEM_TOP,
+  bottom = STEM_BOTTOM - 0.2,
+  width = 1.8,
+): string {
+  return `<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="currentColor" stroke-width="${width}" stroke-linecap="butt"/>`;
 }
 
 /** Solid dot used by dotted notes and repeat signs. */
