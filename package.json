@@ -61,6 +61,10 @@
       "types": "./dist/bows/index.d.mts",
       "default": "./dist/bows/index.mjs"
     },
+    "./buildings": {
+      "types": "./dist/buildings/index.d.mts",
+      "default": "./dist/buildings/index.mjs"
+    },
     "./clefs": {
       "types": "./dist/clefs/index.d.mts",
       "default": "./dist/clefs/index.mjs"
@@ -97,9 +101,17 @@
       "types": "./dist/editor/index.d.mts",
       "default": "./dist/editor/index.mjs"
     },
+    "./education": {
+      "types": "./dist/education/index.d.mts",
+      "default": "./dist/education/index.mjs"
+    },
     "./files": {
       "types": "./dist/files/index.d.mts",
       "default": "./dist/files/index.mjs"
+    },
+    "./food": {
+      "types": "./dist/food/index.d.mts",
+      "default": "./dist/food/index.mjs"
     },
     "./gaming": {
       "types": "./dist/gaming/index.d.mts",
@@ -153,7 +165,6 @@
       "types": "./dist/ornaments/index.d.mts",
       "default": "./dist/ornaments/index.mjs"
     },
-    "./package.json": "./package.json",
     "./pedals": {
       "types": "./dist/pedals/index.d.mts",
       "default": "./dist/pedals/index.mjs"
@@ -210,17 +221,22 @@
       "types": "./dist/ui/index.d.mts",
       "default": "./dist/ui/index.mjs"
     },
+    "./users": {
+      "types": "./dist/users/index.d.mts",
+      "default": "./dist/users/index.mjs"
+    },
     "./weather": {
       "types": "./dist/weather/index.d.mts",
       "default": "./dist/weather/index.mjs"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public",
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "node ./scripts/sync-icons.mjs --check && node ./scripts/build-docs.mjs --check && vp pack && node ./scripts/check-dist.mjs",
+    "build": "node ./scripts/sync-icons.mjs --check && node ./scripts/build-index.mjs --check && node ./scripts/build-docs.mjs --check && vp pack && node ./scripts/check-dist.mjs",
     "dev": "vp pack --watch",
     "test": "vp test",
     "check": "vp check",
@@ -233,7 +249,9 @@
     "sync:icons": "node ./scripts/sync-icons.mjs",
     "check:icons": "node ./scripts/sync-icons.mjs --check",
     "docs:data": "node ./scripts/build-docs.mjs",
-    "check:docs": "node ./scripts/build-docs.mjs --check"
+    "check:docs": "node ./scripts/build-docs.mjs --check",
+    "build:index": "node ./scripts/build-index.mjs",
+    "check:index": "node ./scripts/build-index.mjs --check"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",

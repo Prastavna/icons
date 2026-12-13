@@ -54,6 +54,10 @@ import * as nature from '../src/icons/nature/index.ts'
 import * as gaming from '../src/icons/gaming/index.ts'
 import * as math from '../src/icons/math/index.ts'
 import * as status from '../src/icons/status/index.ts'
+import * as users from '../src/icons/users/index.ts'
+import * as food from '../src/icons/food/index.ts'
+import * as education from '../src/icons/education/index.ts'
+import * as buildings from '../src/icons/buildings/index.ts'
 // END GENERATED IMPORTS
 
 type IconFunction = (options?: Record<string, string | number>) => string
@@ -114,6 +118,10 @@ const categories = [
   { title: 'Gaming', path: '@prastavna/icons/gaming', module: gaming },
   { title: 'Math', path: '@prastavna/icons/math', module: math },
   { title: 'Status', path: '@prastavna/icons/status', module: status },
+  { title: 'Users', path: '@prastavna/icons/users', module: users },
+  { title: 'Food', path: '@prastavna/icons/food', module: food },
+  { title: 'Education', path: '@prastavna/icons/education', module: education },
+  { title: 'Buildings', path: '@prastavna/icons/buildings', module: buildings },
 ]
 // END GENERATED CATEGORIES
 
@@ -135,7 +143,7 @@ const groups = [
     title: 'Interface',
     id: 'interface',
     description: 'General-purpose icons for actions, navigation, files, media, and products.',
-    categories: ['Arrows', 'Navigation', 'Actions', 'Files', 'Communication', 'UI', 'Shapes', 'Media', 'Data', 'Time', 'Weather', 'Maps', 'Social', 'Dev', 'Commerce', 'Editor', 'Security', 'Devices', 'Layout', 'Transport', 'Health', 'Nature', 'Gaming', 'Math', 'Status'],
+    categories: ['Arrows', 'Navigation', 'Actions', 'Files', 'Communication', 'UI', 'Shapes', 'Media', 'Data', 'Time', 'Weather', 'Maps', 'Social', 'Dev', 'Commerce', 'Editor', 'Security', 'Devices', 'Layout', 'Transport', 'Health', 'Nature', 'Gaming', 'Math', 'Status', 'Users', 'Food', 'Education', 'Buildings'],
   },
 ]
 // END GENERATED GROUPS
