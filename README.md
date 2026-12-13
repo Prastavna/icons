@@ -2139,9 +2139,10 @@ node scripts/build-index.mjs  # root barrel + package exports
 node scripts/build-docs.mjs   # README tables + gallery
 ```
 
-The sync script reads icons from `node_modules` when available and falls back to
-the pinned unpkg versions. `vp run build` verifies that all generated files are
-up to date.
+The sync script manages the 15 Tabler-backed categories and reads icons from
+`node_modules` (falling back to the pinned unpkg versions). Lucide-derived
+categories are maintained directly in `src/icons`. `vp run build` verifies that
+all generated files are up to date.
 
 ## Attribution
 

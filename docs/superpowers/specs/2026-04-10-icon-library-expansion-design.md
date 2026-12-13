@@ -1,7 +1,7 @@
 # Icon Library Expansion Design
 
 **Date:** 2026-04-10
-**Status:** Approved
+**Status:** Superseded by the shipped library; kept as a historical design record.
 
 ## Overview
 
