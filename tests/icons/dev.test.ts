@@ -20,6 +20,8 @@ import {
   curlyBracesFilled,
   cpu,
   cpuFilled,
+  cloud,
+  cloudFilled,
 } from "../../src/icons/dev/index.ts";
 
 const outlineIcons = [
@@ -33,6 +35,7 @@ const outlineIcons = [
   { icon: brackets, name: "brackets" },
   { icon: curlyBraces, name: "curly-braces" },
   { icon: cpu, name: "cpu" },
+  { icon: cloud, name: "dev-cloud" },
 ];
 
 const filledIcons = [
@@ -46,6 +49,7 @@ const filledIcons = [
   { icon: bracketsFilled, name: "brackets-filled" },
   { icon: curlyBracesFilled, name: "curly-braces-filled" },
   { icon: cpuFilled, name: "cpu-filled" },
+  { icon: cloudFilled, name: "dev-cloud-filled" },
 ];
 
 describe("dev icons — outline", () => {

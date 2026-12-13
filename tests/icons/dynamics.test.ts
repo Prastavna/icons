@@ -18,6 +18,14 @@ import {
   decrescendoFilled,
   sforzando,
   sforzandoFilled,
+  fortePiano,
+  fortePianoFilled,
+  sforzandoPiano,
+  sforzandoPianoFilled,
+  forzando,
+  forzandoFilled,
+  pianoForte,
+  pianoForteFilled,
 } from "../../src/icons/dynamics/index.ts";
 
 const outlineIcons = [
@@ -30,6 +38,10 @@ const outlineIcons = [
   { icon: crescendo, name: "dynamic-crescendo" },
   { icon: decrescendo, name: "dynamic-decrescendo" },
   { icon: sforzando, name: "dynamic-sforzando" },
+  { icon: fortePiano, name: "dynamic-fp" },
+  { icon: sforzandoPiano, name: "dynamic-sfp" },
+  { icon: forzando, name: "dynamic-fz" },
+  { icon: pianoForte, name: "dynamic-pf" },
 ];
 
 const filledIcons = [
@@ -42,6 +54,10 @@ const filledIcons = [
   { icon: crescendoFilled, name: "dynamic-crescendo-filled" },
   { icon: decrescendoFilled, name: "dynamic-decrescendo-filled" },
   { icon: sforzandoFilled, name: "dynamic-sforzando-filled" },
+  { icon: fortePianoFilled, name: "dynamic-fp-filled" },
+  { icon: sforzandoPianoFilled, name: "dynamic-sfp-filled" },
+  { icon: forzandoFilled, name: "dynamic-fz-filled" },
+  { icon: pianoForteFilled, name: "dynamic-pf-filled" },
 ];
 
 describe("dynamic icons — outline", () => {

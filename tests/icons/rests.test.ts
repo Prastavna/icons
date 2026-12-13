@@ -12,6 +12,14 @@ import {
   sixteenthFilled,
   thirtySecond,
   thirtySecondFilled,
+  sixtyFourth,
+  sixtyFourthFilled,
+  breve,
+  breveFilled,
+  dottedQuarter,
+  dottedQuarterFilled,
+  dottedHalf,
+  dottedHalfFilled,
 } from "../../src/icons/rests/index.ts";
 
 const outlineIcons = [
@@ -21,6 +29,10 @@ const outlineIcons = [
   { icon: eighth, name: "rest-eighth" },
   { icon: sixteenth, name: "rest-sixteenth" },
   { icon: thirtySecond, name: "rest-thirty-second" },
+  { icon: sixtyFourth, name: "rest-sixty-fourth" },
+  { icon: breve, name: "rest-breve" },
+  { icon: dottedQuarter, name: "rest-dotted-quarter" },
+  { icon: dottedHalf, name: "rest-dotted-half" },
 ];
 
 const filledIcons = [
@@ -30,6 +42,10 @@ const filledIcons = [
   { icon: eighthFilled, name: "rest-eighth-filled" },
   { icon: sixteenthFilled, name: "rest-sixteenth-filled" },
   { icon: thirtySecondFilled, name: "rest-thirty-second-filled" },
+  { icon: sixtyFourthFilled, name: "rest-sixty-fourth-filled" },
+  { icon: breveFilled, name: "rest-breve-filled" },
+  { icon: dottedQuarterFilled, name: "rest-dotted-quarter-filled" },
+  { icon: dottedHalfFilled, name: "rest-dotted-half-filled" },
 ];
 
 describe("rest icons — outline", () => {

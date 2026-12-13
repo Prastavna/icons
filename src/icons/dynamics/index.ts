@@ -201,3 +201,59 @@ export const sforzandoFilled = createIcon({
   variant: "filled",
   svgContent: s(3.1, 2.6) + f(9.3, 2.6, 5) + z(16.5, 2.6),
 });
+
+export const fortePiano = createIcon({
+  name: "dynamic-fp",
+  category: "dynamic",
+  variant: "outline",
+  svgContent: f(5.5, 2) + p(12.2, 2),
+});
+
+export const fortePianoFilled = createIcon({
+  name: "dynamic-fp-filled",
+  category: "dynamic",
+  variant: "filled",
+  svgContent: f(5.35, 2.6) + p(12.2, 2.6, 6.2),
+});
+
+export const sforzandoPiano = createIcon({
+  name: "dynamic-sfp",
+  category: "dynamic",
+  variant: "outline",
+  svgContent: s(2.9, 2) + f(8.7, 2, 4.7) + p(14.8, 2, 5.8),
+});
+
+export const sforzandoPianoFilled = createIcon({
+  name: "dynamic-sfp-filled",
+  category: "dynamic",
+  variant: "filled",
+  svgContent: s(2.9, 2.6) + f(8.7, 2.6, 4.7) + p(14.8, 2.6, 5.8),
+});
+
+export const forzando = createIcon({
+  name: "dynamic-fz",
+  category: "dynamic",
+  variant: "outline",
+  svgContent: f(6.2, 2) + z(13.4, 2),
+});
+
+export const forzandoFilled = createIcon({
+  name: "dynamic-fz-filled",
+  category: "dynamic",
+  variant: "filled",
+  svgContent: f(6, 2.6) + z(13.5, 2.6),
+});
+
+export const pianoForte = createIcon({
+  name: "dynamic-pf",
+  category: "dynamic",
+  variant: "outline",
+  svgContent: p(5.4, 2) + f(12.6, 2),
+});
+
+export const pianoForteFilled = createIcon({
+  name: "dynamic-pf-filled",
+  category: "dynamic",
+  variant: "filled",
+  svgContent: p(5.3, 2.6, 6.2) + f(12.6, 2.6),
+});

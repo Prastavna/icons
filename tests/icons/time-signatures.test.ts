@@ -14,6 +14,16 @@ import {
   twoFourFilled,
   twoTwo,
   twoTwoFilled,
+  fiveFour,
+  fiveFourFilled,
+  threeEight,
+  threeEightFilled,
+  sevenEight,
+  sevenEightFilled,
+  nineEight,
+  nineEightFilled,
+  twelveEight,
+  twelveEightFilled,
 } from "../../src/icons/time-signatures/index.ts";
 
 const outlineIcons = [
@@ -24,6 +34,11 @@ const outlineIcons = [
   { icon: sixEight, name: "time-six-eight" },
   { icon: twoFour, name: "time-two-four" },
   { icon: twoTwo, name: "time-two-two" },
+  { icon: fiveFour, name: "time-five-four" },
+  { icon: threeEight, name: "time-three-eight" },
+  { icon: sevenEight, name: "time-seven-eight" },
+  { icon: nineEight, name: "time-nine-eight" },
+  { icon: twelveEight, name: "time-twelve-eight" },
 ];
 
 const filledIcons = [
@@ -34,6 +49,11 @@ const filledIcons = [
   { icon: sixEightFilled, name: "time-six-eight-filled" },
   { icon: twoFourFilled, name: "time-two-four-filled" },
   { icon: twoTwoFilled, name: "time-two-two-filled" },
+  { icon: fiveFourFilled, name: "time-five-four-filled" },
+  { icon: threeEightFilled, name: "time-three-eight-filled" },
+  { icon: sevenEightFilled, name: "time-seven-eight-filled" },
+  { icon: nineEightFilled, name: "time-nine-eight-filled" },
+  { icon: twelveEightFilled, name: "time-twelve-eight-filled" },
 ];
 
 describe("time icons — outline", () => {

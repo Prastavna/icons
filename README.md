@@ -2,7 +2,7 @@
 
 Framework-agnostic SVG icon library for music score notation and general interfaces.
 
-560 outline icons and 560 filled exports across 44 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
+736 outline icons and 736 filled exports across 50 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
 
 ## Install
 
@@ -171,19 +171,19 @@ export const check = createIcon({
 
 ## Icon Categories
 
-### Music Notation (17 categories)
+### Music Notation (18 categories)
 
 | Category          | Subpath                              | Icons (per variant) | Examples                                                                               |
 | ----------------- | ------------------------------------ | ------------------- | -------------------------------------------------------------------------------------- |
 | Notes             | `@prastavna/icons/notes`             | 14                  | `whole`, `half`, `quarter`, `eighth`, `sixteenth`, `thirtySecond`, `dottedHalf`        |
 | Rests             | `@prastavna/icons/rests`             | 10                  | `whole`, `half`, `quarter`, `eighth`, `sixteenth`, `thirtySecond`, `sixtyFourth`       |
-| Clefs             | `@prastavna/icons/clefs`             | 4                   | `treble`, `bass`, `alto`, `tenor`                                                      |
-| Accidentals       | `@prastavna/icons/accidentals`       | 5                   | `sharp`, `flat`, `natural`, `doubleSharp`, `doubleFlat`                                |
-| Time Signatures   | `@prastavna/icons/time-signatures`   | 7                   | `common`, `cut`, `fourFour`, `threeFour`, `sixEight`, `twoFour`, `twoTwo`              |
-| Dynamics          | `@prastavna/icons/dynamics`          | 9                   | `piano`, `forte`, `mezzoForte`, `mezzoPiano`, `fortissimo`, `pianissimo`, `crescendo`  |
-| Articulations     | `@prastavna/icons/articulations`     | 6                   | `staccato`, `accent`, `tenuto`, `fermata`, `marcato`, `staccatissimo`                  |
+| Clefs             | `@prastavna/icons/clefs`             | 9                   | `treble`, `bass`, `alto`, `tenor`, `percussion`, `tab`, `subbass`                      |
+| Accidentals       | `@prastavna/icons/accidentals`       | 10                  | `sharp`, `flat`, `natural`, `doubleSharp`, `doubleFlat`, `quarterSharp`, `quarterFlat` |
+| Time Signatures   | `@prastavna/icons/time-signatures`   | 12                  | `common`, `cut`, `fourFour`, `threeFour`, `sixEight`, `twoFour`, `twoTwo`              |
+| Dynamics          | `@prastavna/icons/dynamics`          | 13                  | `piano`, `forte`, `mezzoForte`, `mezzoPiano`, `fortissimo`, `pianissimo`, `crescendo`  |
+| Articulations     | `@prastavna/icons/articulations`     | 15                  | `staccato`, `accent`, `tenuto`, `fermata`, `marcato`, `staccatissimo`, `doit`          |
 | Ornaments         | `@prastavna/icons/ornaments`         | 5                   | `trill`, `mordent`, `turn`, `tremolo`, `graceNote`                                     |
-| Repeats           | `@prastavna/icons/repeats`           | 6                   | `bar`, `sign`, `segno`, `coda`, `dalSegno`, `daCapo`                                   |
+| Repeats           | `@prastavna/icons/repeats`           | 10                  | `bar`, `sign`, `segno`, `coda`, `dalSegno`, `daCapo`, `fine`                           |
 | Barlines          | `@prastavna/icons/barlines`          | 5                   | `single`, `double`, `final`, `repeatStart`, `repeatEnd`                                |
 | Beams             | `@prastavna/icons/beams`             | 3                   | `single`, `double`, `triple`                                                           |
 | Ties              | `@prastavna/icons/ties`              | 2                   | `above`, `below`                                                                       |
@@ -192,15 +192,16 @@ export const check = createIcon({
 | Bows              | `@prastavna/icons/bows`              | 2                   | `down`, `up`                                                                           |
 | Misc              | `@prastavna/icons/misc`              | 6                   | `metronome`, `tuningFork`, `staff`, `ledgerLine`, `brace`, `bracket`                   |
 | Notation Extended | `@prastavna/icons/notation-extended` | 12                  | `breathMark`, `caesura`, `glissando`, `arpeggio`, `portamento`, `vibrato`, `harmonics` |
+| Percussion        | `@prastavna/icons/percussion`        | 13                  | `kick`, `snare`, `hiHatClosed`, `hiHatOpen`, `ride`, `crash`, `tomHigh`                |
 
 ### Music App (2 categories)
 
 | Category    | Subpath                        | Icons (per variant) | Examples                                                                |
 | ----------- | ------------------------------ | ------------------- | ----------------------------------------------------------------------- |
-| Instruments | `@prastavna/icons/instruments` | 10                  | `guitar`, `piano`, `violin`, `drum`, `trumpet`, `saxophone`, `flute`    |
+| Instruments | `@prastavna/icons/instruments` | 32                  | `guitar`, `piano`, `violin`, `drum`, `trumpet`, `saxophone`, `flute`    |
 | Player      | `@prastavna/icons/player`      | 12                  | `play`, `pause`, `stop`, `skipForward`, `skipBack`, `shuffle`, `repeat` |
 
-### Interface (29 categories)
+### Interface (30 categories)
 
 | Category      | Subpath                          | Icons (per variant) | Examples                                                                                                   |
 | ------------- | -------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -233,6 +234,7 @@ export const check = createIcon({
 | Food          | `@prastavna/icons/food`          | 23                  | `coffee`, `cup`, `bottle`, `milk`, `chefHat`, `pizza`, `burger`                                            |
 | Education     | `@prastavna/icons/education`     | 22                  | `school`, `book`, `bookOpen`, `books`, `notebook`, `pencil`, `backpack`                                    |
 | Buildings     | `@prastavna/icons/buildings`     | 21                  | `office`, `bridge`, `castle`, `church`, `cottage`, `factory`, `lighthouse`                                 |
+| Currency      | `@prastavna/icons/currency`      | 19                  | `euro`, `pound`, `yen`, `rupee`, `ruble`, `won`, `bitcoin`                                                 |
 
 Each category has outline + filled variants. Root imports use category-prefixed names (e.g. `noteQuarter`, `clefTreble`); subpath imports use short names (e.g. `quarter`, `treble`).
 
@@ -303,104 +305,160 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 </details>
 
 <details>
-<summary>Clefs (8 exports)</summary>
+<summary>Clefs (18 exports)</summary>
 
-| Root export        | Subpath export | Variant |
-| ------------------ | -------------- | ------- |
-| `clefTreble`       | `treble`       | outline |
-| `clefTrebleFilled` | `trebleFilled` | filled  |
-| `clefBass`         | `bass`         | outline |
-| `clefBassFilled`   | `bassFilled`   | filled  |
-| `clefAlto`         | `alto`         | outline |
-| `clefAltoFilled`   | `altoFilled`   | filled  |
-| `clefTenor`        | `tenor`        | outline |
-| `clefTenorFilled`  | `tenorFilled`  | filled  |
-
-</details>
-
-<details>
-<summary>Accidentals (10 exports)</summary>
-
-| Root export                   | Subpath export      | Variant |
-| ----------------------------- | ------------------- | ------- |
-| `accidentalSharp`             | `sharp`             | outline |
-| `accidentalSharpFilled`       | `sharpFilled`       | filled  |
-| `accidentalFlat`              | `flat`              | outline |
-| `accidentalFlatFilled`        | `flatFilled`        | filled  |
-| `accidentalNatural`           | `natural`           | outline |
-| `accidentalNaturalFilled`     | `naturalFilled`     | filled  |
-| `accidentalDoubleSharp`       | `doubleSharp`       | outline |
-| `accidentalDoubleSharpFilled` | `doubleSharpFilled` | filled  |
-| `accidentalDoubleFlat`        | `doubleFlat`        | outline |
-| `accidentalDoubleFlatFilled`  | `doubleFlatFilled`  | filled  |
+| Root export                  | Subpath export           | Variant |
+| ---------------------------- | ------------------------ | ------- |
+| `clefTreble`                 | `treble`                 | outline |
+| `clefTrebleFilled`           | `trebleFilled`           | filled  |
+| `clefBass`                   | `bass`                   | outline |
+| `clefBassFilled`             | `bassFilled`             | filled  |
+| `clefAlto`                   | `alto`                   | outline |
+| `clefAltoFilled`             | `altoFilled`             | filled  |
+| `clefTenor`                  | `tenor`                  | outline |
+| `clefTenorFilled`            | `tenorFilled`            | filled  |
+| `clefPercussion`             | `percussion`             | outline |
+| `clefPercussionFilled`       | `percussionFilled`       | filled  |
+| `clefTab`                    | `tab`                    | outline |
+| `clefTabFilled`              | `tabFilled`              | filled  |
+| `clefSubbass`                | `subbass`                | outline |
+| `clefSubbassFilled`          | `subbassFilled`          | filled  |
+| `clefTrebleOctaveUp`         | `trebleOctaveUp`         | outline |
+| `clefTrebleOctaveUpFilled`   | `trebleOctaveUpFilled`   | filled  |
+| `clefTrebleOctaveDown`       | `trebleOctaveDown`       | outline |
+| `clefTrebleOctaveDownFilled` | `trebleOctaveDownFilled` | filled  |
 
 </details>
 
 <details>
-<summary>Time Signatures (14 exports)</summary>
+<summary>Accidentals (20 exports)</summary>
 
-| Root export           | Subpath export    | Variant |
-| --------------------- | ----------------- | ------- |
-| `timeCommon`          | `common`          | outline |
-| `timeCommonFilled`    | `commonFilled`    | filled  |
-| `timeCut`             | `cut`             | outline |
-| `timeCutFilled`       | `cutFilled`       | filled  |
-| `timeFourFour`        | `fourFour`        | outline |
-| `timeFourFourFilled`  | `fourFourFilled`  | filled  |
-| `timeThreeFour`       | `threeFour`       | outline |
-| `timeThreeFourFilled` | `threeFourFilled` | filled  |
-| `timeSixEight`        | `sixEight`        | outline |
-| `timeSixEightFilled`  | `sixEightFilled`  | filled  |
-| `timeTwoFour`         | `twoFour`         | outline |
-| `timeTwoFourFilled`   | `twoFourFilled`   | filled  |
-| `timeTwoTwo`          | `twoTwo`          | outline |
-| `timeTwoTwoFilled`    | `twoTwoFilled`    | filled  |
-
-</details>
-
-<details>
-<summary>Dynamics (18 exports)</summary>
-
-| Root export                | Subpath export      | Variant |
-| -------------------------- | ------------------- | ------- |
-| `dynamicPiano`             | `piano`             | outline |
-| `dynamicPianoFilled`       | `pianoFilled`       | filled  |
-| `dynamicForte`             | `forte`             | outline |
-| `dynamicForteFilled`       | `forteFilled`       | filled  |
-| `dynamicMezzoForte`        | `mezzoForte`        | outline |
-| `dynamicMezzoForteFilled`  | `mezzoForteFilled`  | filled  |
-| `dynamicMezzoPiano`        | `mezzoPiano`        | outline |
-| `dynamicMezzoPianoFilled`  | `mezzoPianoFilled`  | filled  |
-| `dynamicFortissimo`        | `fortissimo`        | outline |
-| `dynamicFortissimoFilled`  | `fortissimoFilled`  | filled  |
-| `dynamicPianissimo`        | `pianissimo`        | outline |
-| `dynamicPianissimoFilled`  | `pianissimoFilled`  | filled  |
-| `dynamicCrescendo`         | `crescendo`         | outline |
-| `dynamicCrescendoFilled`   | `crescendoFilled`   | filled  |
-| `dynamicDecrescendo`       | `decrescendo`       | outline |
-| `dynamicDecrescendoFilled` | `decrescendoFilled` | filled  |
-| `dynamicSforzando`         | `sforzando`         | outline |
-| `dynamicSforzandoFilled`   | `sforzandoFilled`   | filled  |
+| Root export                         | Subpath export            | Variant |
+| ----------------------------------- | ------------------------- | ------- |
+| `accidentalSharp`                   | `sharp`                   | outline |
+| `accidentalSharpFilled`             | `sharpFilled`             | filled  |
+| `accidentalFlat`                    | `flat`                    | outline |
+| `accidentalFlatFilled`              | `flatFilled`              | filled  |
+| `accidentalNatural`                 | `natural`                 | outline |
+| `accidentalNaturalFilled`           | `naturalFilled`           | filled  |
+| `accidentalDoubleSharp`             | `doubleSharp`             | outline |
+| `accidentalDoubleSharpFilled`       | `doubleSharpFilled`       | filled  |
+| `accidentalDoubleFlat`              | `doubleFlat`              | outline |
+| `accidentalDoubleFlatFilled`        | `doubleFlatFilled`        | filled  |
+| `accidentalQuarterSharp`            | `quarterSharp`            | outline |
+| `accidentalQuarterSharpFilled`      | `quarterSharpFilled`      | filled  |
+| `accidentalQuarterFlat`             | `quarterFlat`             | outline |
+| `accidentalQuarterFlatFilled`       | `quarterFlatFilled`       | filled  |
+| `accidentalThreeQuarterSharp`       | `threeQuarterSharp`       | outline |
+| `accidentalThreeQuarterSharpFilled` | `threeQuarterSharpFilled` | filled  |
+| `accidentalThreeQuarterFlat`        | `threeQuarterFlat`        | outline |
+| `accidentalThreeQuarterFlatFilled`  | `threeQuarterFlatFilled`  | filled  |
+| `accidentalNaturalSharp`            | `naturalSharp`            | outline |
+| `accidentalNaturalSharpFilled`      | `naturalSharpFilled`      | filled  |
 
 </details>
 
 <details>
-<summary>Articulations (12 exports)</summary>
+<summary>Time Signatures (24 exports)</summary>
 
-| Root export                       | Subpath export        | Variant |
-| --------------------------------- | --------------------- | ------- |
-| `articulationStaccato`            | `staccato`            | outline |
-| `articulationStaccatoFilled`      | `staccatoFilled`      | filled  |
-| `articulationAccent`              | `accent`              | outline |
-| `articulationAccentFilled`        | `accentFilled`        | filled  |
-| `articulationTenuto`              | `tenuto`              | outline |
-| `articulationTenutoFilled`        | `tenutoFilled`        | filled  |
-| `articulationFermata`             | `fermata`             | outline |
-| `articulationFermataFilled`       | `fermataFilled`       | filled  |
-| `articulationMarcato`             | `marcato`             | outline |
-| `articulationMarcatoFilled`       | `marcatoFilled`       | filled  |
-| `articulationStaccatissimo`       | `staccatissimo`       | outline |
-| `articulationStaccatissimoFilled` | `staccatissimoFilled` | filled  |
+| Root export             | Subpath export      | Variant |
+| ----------------------- | ------------------- | ------- |
+| `timeCommon`            | `common`            | outline |
+| `timeCommonFilled`      | `commonFilled`      | filled  |
+| `timeCut`               | `cut`               | outline |
+| `timeCutFilled`         | `cutFilled`         | filled  |
+| `timeFourFour`          | `fourFour`          | outline |
+| `timeFourFourFilled`    | `fourFourFilled`    | filled  |
+| `timeThreeFour`         | `threeFour`         | outline |
+| `timeThreeFourFilled`   | `threeFourFilled`   | filled  |
+| `timeSixEight`          | `sixEight`          | outline |
+| `timeSixEightFilled`    | `sixEightFilled`    | filled  |
+| `timeTwoFour`           | `twoFour`           | outline |
+| `timeTwoFourFilled`     | `twoFourFilled`     | filled  |
+| `timeTwoTwo`            | `twoTwo`            | outline |
+| `timeTwoTwoFilled`      | `twoTwoFilled`      | filled  |
+| `timeFiveFour`          | `fiveFour`          | outline |
+| `timeFiveFourFilled`    | `fiveFourFilled`    | filled  |
+| `timeThreeEight`        | `threeEight`        | outline |
+| `timeThreeEightFilled`  | `threeEightFilled`  | filled  |
+| `timeSevenEight`        | `sevenEight`        | outline |
+| `timeSevenEightFilled`  | `sevenEightFilled`  | filled  |
+| `timeNineEight`         | `nineEight`         | outline |
+| `timeNineEightFilled`   | `nineEightFilled`   | filled  |
+| `timeTwelveEight`       | `twelveEight`       | outline |
+| `timeTwelveEightFilled` | `twelveEightFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Dynamics (26 exports)</summary>
+
+| Root export                   | Subpath export         | Variant |
+| ----------------------------- | ---------------------- | ------- |
+| `dynamicPiano`                | `piano`                | outline |
+| `dynamicPianoFilled`          | `pianoFilled`          | filled  |
+| `dynamicForte`                | `forte`                | outline |
+| `dynamicForteFilled`          | `forteFilled`          | filled  |
+| `dynamicMezzoForte`           | `mezzoForte`           | outline |
+| `dynamicMezzoForteFilled`     | `mezzoForteFilled`     | filled  |
+| `dynamicMezzoPiano`           | `mezzoPiano`           | outline |
+| `dynamicMezzoPianoFilled`     | `mezzoPianoFilled`     | filled  |
+| `dynamicFortissimo`           | `fortissimo`           | outline |
+| `dynamicFortissimoFilled`     | `fortissimoFilled`     | filled  |
+| `dynamicPianissimo`           | `pianissimo`           | outline |
+| `dynamicPianissimoFilled`     | `pianissimoFilled`     | filled  |
+| `dynamicCrescendo`            | `crescendo`            | outline |
+| `dynamicCrescendoFilled`      | `crescendoFilled`      | filled  |
+| `dynamicDecrescendo`          | `decrescendo`          | outline |
+| `dynamicDecrescendoFilled`    | `decrescendoFilled`    | filled  |
+| `dynamicSforzando`            | `sforzando`            | outline |
+| `dynamicSforzandoFilled`      | `sforzandoFilled`      | filled  |
+| `dynamicFortePiano`           | `fortePiano`           | outline |
+| `dynamicFortePianoFilled`     | `fortePianoFilled`     | filled  |
+| `dynamicSforzandoPiano`       | `sforzandoPiano`       | outline |
+| `dynamicSforzandoPianoFilled` | `sforzandoPianoFilled` | filled  |
+| `dynamicForzando`             | `forzando`             | outline |
+| `dynamicForzandoFilled`       | `forzandoFilled`       | filled  |
+| `dynamicPianoForte`           | `pianoForte`           | outline |
+| `dynamicPianoForteFilled`     | `pianoForteFilled`     | filled  |
+
+</details>
+
+<details>
+<summary>Articulations (30 exports)</summary>
+
+| Root export                        | Subpath export         | Variant |
+| ---------------------------------- | ---------------------- | ------- |
+| `articulationStaccato`             | `staccato`             | outline |
+| `articulationStaccatoFilled`       | `staccatoFilled`       | filled  |
+| `articulationAccent`               | `accent`               | outline |
+| `articulationAccentFilled`         | `accentFilled`         | filled  |
+| `articulationTenuto`               | `tenuto`               | outline |
+| `articulationTenutoFilled`         | `tenutoFilled`         | filled  |
+| `articulationFermata`              | `fermata`              | outline |
+| `articulationFermataFilled`        | `fermataFilled`        | filled  |
+| `articulationMarcato`              | `marcato`              | outline |
+| `articulationMarcatoFilled`        | `marcatoFilled`        | filled  |
+| `articulationStaccatissimo`        | `staccatissimo`        | outline |
+| `articulationStaccatissimoFilled`  | `staccatissimoFilled`  | filled  |
+| `articulationDoit`                 | `doit`                 | outline |
+| `articulationDoitFilled`           | `doitFilled`           | filled  |
+| `articulationFall`                 | `fall`                 | outline |
+| `articulationFallFilled`           | `fallFilled`           | filled  |
+| `articulationPlop`                 | `plop`                 | outline |
+| `articulationPlopFilled`           | `plopFilled`           | filled  |
+| `articulationScoop`                | `scoop`                | outline |
+| `articulationScoopFilled`          | `scoopFilled`          | filled  |
+| `articulationRip`                  | `rip`                  | outline |
+| `articulationRipFilled`            | `ripFilled`            | filled  |
+| `articulationBend`                 | `bend`                 | outline |
+| `articulationBendFilled`           | `bendFilled`           | filled  |
+| `articulationShake`                | `shake`                | outline |
+| `articulationShakeFilled`          | `shakeFilled`          | filled  |
+| `articulationMarcatoTenuto`        | `marcatoTenuto`        | outline |
+| `articulationMarcatoTenutoFilled`  | `marcatoTenutoFilled`  | filled  |
+| `articulationAccentStaccato`       | `accentStaccato`       | outline |
+| `articulationAccentStaccatoFilled` | `accentStaccatoFilled` | filled  |
 
 </details>
 
@@ -423,22 +481,30 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 </details>
 
 <details>
-<summary>Repeats (12 exports)</summary>
+<summary>Repeats (20 exports)</summary>
 
-| Root export            | Subpath export   | Variant |
-| ---------------------- | ---------------- | ------- |
-| `repeatBar`            | `bar`            | outline |
-| `repeatBarFilled`      | `barFilled`      | filled  |
-| `repeatSign`           | `sign`           | outline |
-| `repeatSignFilled`     | `signFilled`     | filled  |
-| `repeatSegno`          | `segno`          | outline |
-| `repeatSegnoFilled`    | `segnoFilled`    | filled  |
-| `repeatCoda`           | `coda`           | outline |
-| `repeatCodaFilled`     | `codaFilled`     | filled  |
-| `repeatDalSegno`       | `dalSegno`       | outline |
-| `repeatDalSegnoFilled` | `dalSegnoFilled` | filled  |
-| `repeatDaCapo`         | `daCapo`         | outline |
-| `repeatDaCapoFilled`   | `daCapoFilled`   | filled  |
+| Root export                  | Subpath export         | Variant |
+| ---------------------------- | ---------------------- | ------- |
+| `repeatBar`                  | `bar`                  | outline |
+| `repeatBarFilled`            | `barFilled`            | filled  |
+| `repeatSign`                 | `sign`                 | outline |
+| `repeatSignFilled`           | `signFilled`           | filled  |
+| `repeatSegno`                | `segno`                | outline |
+| `repeatSegnoFilled`          | `segnoFilled`          | filled  |
+| `repeatCoda`                 | `coda`                 | outline |
+| `repeatCodaFilled`           | `codaFilled`           | filled  |
+| `repeatDalSegno`             | `dalSegno`             | outline |
+| `repeatDalSegnoFilled`       | `dalSegnoFilled`       | filled  |
+| `repeatDaCapo`               | `daCapo`               | outline |
+| `repeatDaCapoFilled`         | `daCapoFilled`         | filled  |
+| `repeatFine`                 | `fine`                 | outline |
+| `repeatFineFilled`           | `fineFilled`           | filled  |
+| `repeatDaCapoAlFine`         | `daCapoAlFine`         | outline |
+| `repeatDaCapoAlFineFilled`   | `daCapoAlFineFilled`   | filled  |
+| `repeatDalSegnoAlFine`       | `dalSegnoAlFine`       | outline |
+| `repeatDalSegnoAlFineFilled` | `dalSegnoAlFineFilled` | filled  |
+| `repeatSimile`               | `simile`               | outline |
+| `repeatSimileFilled`         | `simileFilled`         | filled  |
 
 </details>
 
@@ -575,30 +641,108 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 </details>
 
 <details>
-<summary>Instruments (20 exports)</summary>
+<summary>Percussion (26 exports)</summary>
 
-| Root export                 | Subpath export    | Variant |
-| --------------------------- | ----------------- | ------- |
-| `instrumentGuitar`          | `guitar`          | outline |
-| `instrumentGuitarFilled`    | `guitarFilled`    | filled  |
-| `instrumentPiano`           | `piano`           | outline |
-| `instrumentPianoFilled`     | `pianoFilled`     | filled  |
-| `instrumentViolin`          | `violin`          | outline |
-| `instrumentViolinFilled`    | `violinFilled`    | filled  |
-| `instrumentDrum`            | `drum`            | outline |
-| `instrumentDrumFilled`      | `drumFilled`      | filled  |
-| `instrumentTrumpet`         | `trumpet`         | outline |
-| `instrumentTrumpetFilled`   | `trumpetFilled`   | filled  |
-| `instrumentSaxophone`       | `saxophone`       | outline |
-| `instrumentSaxophoneFilled` | `saxophoneFilled` | filled  |
-| `instrumentFlute`           | `flute`           | outline |
-| `instrumentFluteFilled`     | `fluteFilled`     | filled  |
-| `instrumentHarp`            | `harp`            | outline |
-| `instrumentHarpFilled`      | `harpFilled`      | filled  |
-| `instrumentDrumKit`         | `drumKit`         | outline |
-| `instrumentDrumKitFilled`   | `drumKitFilled`   | filled  |
-| `instrumentAccordion`       | `accordion`       | outline |
-| `instrumentAccordionFilled` | `accordionFilled` | filled  |
+| Root export                   | Subpath export      | Variant |
+| ----------------------------- | ------------------- | ------- |
+| `percussionKick`              | `kick`              | outline |
+| `percussionKickFilled`        | `kickFilled`        | filled  |
+| `percussionSnare`             | `snare`             | outline |
+| `percussionSnareFilled`       | `snareFilled`       | filled  |
+| `percussionHiHatClosed`       | `hiHatClosed`       | outline |
+| `percussionHiHatClosedFilled` | `hiHatClosedFilled` | filled  |
+| `percussionHiHatOpen`         | `hiHatOpen`         | outline |
+| `percussionHiHatOpenFilled`   | `hiHatOpenFilled`   | filled  |
+| `percussionRide`              | `ride`              | outline |
+| `percussionRideFilled`        | `rideFilled`        | filled  |
+| `percussionCrash`             | `crash`             | outline |
+| `percussionCrashFilled`       | `crashFilled`       | filled  |
+| `percussionTomHigh`           | `tomHigh`           | outline |
+| `percussionTomHighFilled`     | `tomHighFilled`     | filled  |
+| `percussionTomMid`            | `tomMid`            | outline |
+| `percussionTomMidFilled`      | `tomMidFilled`      | filled  |
+| `percussionTomFloor`          | `tomFloor`          | outline |
+| `percussionTomFloorFilled`    | `tomFloorFilled`    | filled  |
+| `percussionCowbell`           | `cowbell`           | outline |
+| `percussionCowbellFilled`     | `cowbellFilled`     | filled  |
+| `percussionWoodblock`         | `woodblock`         | outline |
+| `percussionWoodblockFilled`   | `woodblockFilled`   | filled  |
+| `percussionClaves`            | `claves`            | outline |
+| `percussionClavesFilled`      | `clavesFilled`      | filled  |
+| `percussionGong`              | `gong`              | outline |
+| `percussionGongFilled`        | `gongFilled`        | filled  |
+
+</details>
+
+<details>
+<summary>Instruments (64 exports)</summary>
+
+| Root export                   | Subpath export      | Variant |
+| ----------------------------- | ------------------- | ------- |
+| `instrumentGuitar`            | `guitar`            | outline |
+| `instrumentGuitarFilled`      | `guitarFilled`      | filled  |
+| `instrumentPiano`             | `piano`             | outline |
+| `instrumentPianoFilled`       | `pianoFilled`       | filled  |
+| `instrumentViolin`            | `violin`            | outline |
+| `instrumentViolinFilled`      | `violinFilled`      | filled  |
+| `instrumentDrum`              | `drum`              | outline |
+| `instrumentDrumFilled`        | `drumFilled`        | filled  |
+| `instrumentTrumpet`           | `trumpet`           | outline |
+| `instrumentTrumpetFilled`     | `trumpetFilled`     | filled  |
+| `instrumentSaxophone`         | `saxophone`         | outline |
+| `instrumentSaxophoneFilled`   | `saxophoneFilled`   | filled  |
+| `instrumentFlute`             | `flute`             | outline |
+| `instrumentFluteFilled`       | `fluteFilled`       | filled  |
+| `instrumentHarp`              | `harp`              | outline |
+| `instrumentHarpFilled`        | `harpFilled`        | filled  |
+| `instrumentDrumKit`           | `drumKit`           | outline |
+| `instrumentDrumKitFilled`     | `drumKitFilled`     | filled  |
+| `instrumentAccordion`         | `accordion`         | outline |
+| `instrumentAccordionFilled`   | `accordionFilled`   | filled  |
+| `instrumentCello`             | `cello`             | outline |
+| `instrumentCelloFilled`       | `celloFilled`       | filled  |
+| `instrumentViola`             | `viola`             | outline |
+| `instrumentViolaFilled`       | `violaFilled`       | filled  |
+| `instrumentDoubleBass`        | `doubleBass`        | outline |
+| `instrumentDoubleBassFilled`  | `doubleBassFilled`  | filled  |
+| `instrumentBanjo`             | `banjo`             | outline |
+| `instrumentBanjoFilled`       | `banjoFilled`       | filled  |
+| `instrumentUkulele`           | `ukulele`           | outline |
+| `instrumentUkuleleFilled`     | `ukuleleFilled`     | filled  |
+| `instrumentMandolin`          | `mandolin`          | outline |
+| `instrumentMandolinFilled`    | `mandolinFilled`    | filled  |
+| `instrumentClarinet`          | `clarinet`          | outline |
+| `instrumentClarinetFilled`    | `clarinetFilled`    | filled  |
+| `instrumentOboe`              | `oboe`              | outline |
+| `instrumentOboeFilled`        | `oboeFilled`        | filled  |
+| `instrumentBassoon`           | `bassoon`           | outline |
+| `instrumentBassoonFilled`     | `bassoonFilled`     | filled  |
+| `instrumentTrombone`          | `trombone`          | outline |
+| `instrumentTromboneFilled`    | `tromboneFilled`    | filled  |
+| `instrumentTuba`              | `tuba`              | outline |
+| `instrumentTubaFilled`        | `tubaFilled`        | filled  |
+| `instrumentFrenchHorn`        | `frenchHorn`        | outline |
+| `instrumentFrenchHornFilled`  | `frenchHornFilled`  | filled  |
+| `instrumentTimpani`           | `timpani`           | outline |
+| `instrumentTimpaniFilled`     | `timpaniFilled`     | filled  |
+| `instrumentXylophone`         | `xylophone`         | outline |
+| `instrumentXylophoneFilled`   | `xylophoneFilled`   | filled  |
+| `instrumentMarimba`           | `marimba`           | outline |
+| `instrumentMarimbaFilled`     | `marimbaFilled`     | filled  |
+| `instrumentOrgan`             | `organ`             | outline |
+| `instrumentOrganFilled`       | `organFilled`       | filled  |
+| `instrumentHarpsichord`       | `harpsichord`       | outline |
+| `instrumentHarpsichordFilled` | `harpsichordFilled` | filled  |
+| `instrumentSynthesizer`       | `synthesizer`       | outline |
+| `instrumentSynthesizerFilled` | `synthesizerFilled` | filled  |
+| `instrumentTurntable`         | `turntable`         | outline |
+| `instrumentTurntableFilled`   | `turntableFilled`   | filled  |
+| `instrumentConga`             | `conga`             | outline |
+| `instrumentCongaFilled`       | `congaFilled`       | filled  |
+| `instrumentBongo`             | `bongo`             | outline |
+| `instrumentBongoFilled`       | `bongoFilled`       | filled  |
+| `instrumentTambourine`        | `tambourine`        | outline |
+| `instrumentTambourineFilled`  | `tambourineFilled`  | filled  |
 
 </details>
 
@@ -1922,13 +2066,81 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 
 </details>
 
+<details>
+<summary>Currency (38 exports)</summary>
+
+| Root export                   | Subpath export        | Variant |
+| ----------------------------- | --------------------- | ------- |
+| `currencyEuro`                | `euro`                | outline |
+| `currencyEuroFilled`          | `euroFilled`          | filled  |
+| `currencyPound`               | `pound`               | outline |
+| `currencyPoundFilled`         | `poundFilled`         | filled  |
+| `currencyYen`                 | `yen`                 | outline |
+| `currencyYenFilled`           | `yenFilled`           | filled  |
+| `currencyRupee`               | `rupee`               | outline |
+| `currencyRupeeFilled`         | `rupeeFilled`         | filled  |
+| `currencyRuble`               | `ruble`               | outline |
+| `currencyRubleFilled`         | `rubleFilled`         | filled  |
+| `currencyWon`                 | `won`                 | outline |
+| `currencyWonFilled`           | `wonFilled`           | filled  |
+| `currencyBitcoin`             | `bitcoin`             | outline |
+| `currencyBitcoinFilled`       | `bitcoinFilled`       | filled  |
+| `currencyEthereum`            | `ethereum`            | outline |
+| `currencyEthereumFilled`      | `ethereumFilled`      | filled  |
+| `currencyFrank`               | `frank`               | outline |
+| `currencyFrankFilled`         | `frankFilled`         | filled  |
+| `currencyNaira`               | `naira`               | outline |
+| `currencyNairaFilled`         | `nairaFilled`         | filled  |
+| `currencyPeso`                | `peso`                | outline |
+| `currencyPesoFilled`          | `pesoFilled`          | filled  |
+| `currencyShekel`              | `shekel`              | outline |
+| `currencyShekelFilled`        | `shekelFilled`        | filled  |
+| `currencyCash`                | `cash`                | outline |
+| `currencyCashFilled`          | `cashFilled`          | filled  |
+| `currencyCoins`               | `coins`               | outline |
+| `currencyCoinsFilled`         | `coinsFilled`         | filled  |
+| `currencyMoneybag`            | `moneybag`            | outline |
+| `currencyMoneybagFilled`      | `moneybagFilled`      | filled  |
+| `currencyBarcode`             | `barcode`             | outline |
+| `currencyBarcodeFilled`       | `barcodeFilled`       | filled  |
+| `currencyInvoice`             | `invoice`             | outline |
+| `currencyInvoiceFilled`       | `invoiceFilled`       | filled  |
+| `currencyDiscount`            | `discount`            | outline |
+| `currencyDiscountFilled`      | `discountFilled`      | filled  |
+| `currencyDeliveryTruck`       | `deliveryTruck`       | outline |
+| `currencyDeliveryTruckFilled` | `deliveryTruckFilled` | filled  |
+
+</details>
+
 ## SVG Conventions
 
 - **viewBox**: `0 0 24 24` (default for all icons)
 - **Outline** icons use stroke-based paths. Color maps to `stroke`. `strokeWidth` defaults to `2`.
 - **Filled** icons use filled paths. Color maps to `fill`. `strokeWidth` has no effect.
+- **Filled fallbacks**: when no dedicated filled artwork exists, the filled export uses a heavier solid treatment of the outline geometry. Treat filled variants as experimental.
 - All icons are self-contained `<svg>` elements with no external dependencies.
 - Color defaults to `currentColor`, inheriting from CSS.
+
+## Development
+
+```bash
+vp install
+vp test
+vp run build
+```
+
+Generated files are checked in. After adding upstream icons to
+`scripts/icon-sources.mjs` or changing a category, regenerate everything:
+
+```bash
+node scripts/sync-icons.mjs   # category source + tests
+node scripts/build-index.mjs  # root barrel + package exports
+node scripts/build-docs.mjs   # README tables + gallery
+```
+
+The sync script reads icons from `node_modules` when available and falls back to
+the pinned unpkg versions. `vp run build` verifies that all generated files are
+up to date.
 
 ## Attribution
 

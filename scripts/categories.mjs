@@ -94,6 +94,13 @@ export const categories = [
     comment: "Music — Notation Extended",
   },
   {
+    directory: "percussion",
+    title: "Percussion",
+    group: "music-notation",
+    prefix: "percussion",
+    comment: "Music — Percussion",
+  },
+  {
     directory: "instruments",
     title: "Instruments",
     group: "music-app",
@@ -297,5 +304,12 @@ export const categories = [
     group: "interface",
     prefix: "building",
     comment: "Interface — Buildings",
+  },
+  {
+    directory: "currency",
+    title: "Currency",
+    group: "interface",
+    prefix: "currency",
+    comment: "Interface — Currency",
   },
 ];

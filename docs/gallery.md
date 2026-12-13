@@ -27,6 +27,7 @@ import * as pedals from '../src/icons/pedals/index.ts'
 import * as bows from '../src/icons/bows/index.ts'
 import * as misc from '../src/icons/misc/index.ts'
 import * as notationExtended from '../src/icons/notation-extended/index.ts'
+import * as percussion from '../src/icons/percussion/index.ts'
 import * as instruments from '../src/icons/instruments/index.ts'
 import * as player from '../src/icons/player/index.ts'
 import * as arrows from '../src/icons/arrows/index.ts'
@@ -58,6 +59,7 @@ import * as users from '../src/icons/users/index.ts'
 import * as food from '../src/icons/food/index.ts'
 import * as education from '../src/icons/education/index.ts'
 import * as buildings from '../src/icons/buildings/index.ts'
+import * as currency from '../src/icons/currency/index.ts'
 // END GENERATED IMPORTS
 
 type IconFunction = (options?: Record<string, string | number>) => string
@@ -91,6 +93,7 @@ const categories = [
   { title: 'Bows', path: '@prastavna/icons/bows', module: bows },
   { title: 'Misc', path: '@prastavna/icons/misc', module: misc },
   { title: 'Notation Extended', path: '@prastavna/icons/notation-extended', module: notationExtended },
+  { title: 'Percussion', path: '@prastavna/icons/percussion', module: percussion },
   { title: 'Instruments', path: '@prastavna/icons/instruments', module: instruments },
   { title: 'Player', path: '@prastavna/icons/player', module: player },
   { title: 'Arrows', path: '@prastavna/icons/arrows', module: arrows },
@@ -122,6 +125,7 @@ const categories = [
   { title: 'Food', path: '@prastavna/icons/food', module: food },
   { title: 'Education', path: '@prastavna/icons/education', module: education },
   { title: 'Buildings', path: '@prastavna/icons/buildings', module: buildings },
+  { title: 'Currency', path: '@prastavna/icons/currency', module: currency },
 ]
 // END GENERATED CATEGORIES
 
@@ -131,7 +135,7 @@ const groups = [
     title: 'Music Notation',
     id: 'music-notation',
     description: 'Score symbols for notes, rhythm, expression, and performance marks.',
-    categories: ['Notes', 'Rests', 'Clefs', 'Accidentals', 'Time Signatures', 'Dynamics', 'Articulations', 'Ornaments', 'Repeats', 'Barlines', 'Beams', 'Ties', 'Slurs', 'Pedals', 'Bows', 'Misc', 'Notation Extended'],
+    categories: ['Notes', 'Rests', 'Clefs', 'Accidentals', 'Time Signatures', 'Dynamics', 'Articulations', 'Ornaments', 'Repeats', 'Barlines', 'Beams', 'Ties', 'Slurs', 'Pedals', 'Bows', 'Misc', 'Notation Extended', 'Percussion'],
   },
   {
     title: 'Music App',
@@ -143,7 +147,7 @@ const groups = [
     title: 'Interface',
     id: 'interface',
     description: 'General-purpose icons for actions, navigation, files, media, and products.',
-    categories: ['Arrows', 'Navigation', 'Actions', 'Files', 'Communication', 'UI', 'Shapes', 'Media', 'Data', 'Time', 'Weather', 'Maps', 'Social', 'Dev', 'Commerce', 'Editor', 'Security', 'Devices', 'Layout', 'Transport', 'Health', 'Nature', 'Gaming', 'Math', 'Status', 'Users', 'Food', 'Education', 'Buildings'],
+    categories: ['Arrows', 'Navigation', 'Actions', 'Files', 'Communication', 'UI', 'Shapes', 'Media', 'Data', 'Time', 'Weather', 'Maps', 'Social', 'Dev', 'Commerce', 'Editor', 'Security', 'Devices', 'Layout', 'Transport', 'Health', 'Nature', 'Gaming', 'Math', 'Status', 'Users', 'Food', 'Education', 'Buildings', 'Currency'],
   },
 ]
 // END GENERATED GROUPS

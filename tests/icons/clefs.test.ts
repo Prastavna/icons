@@ -8,6 +8,16 @@ import {
   altoFilled,
   tenor,
   tenorFilled,
+  percussion,
+  percussionFilled,
+  tab,
+  tabFilled,
+  subbass,
+  subbassFilled,
+  trebleOctaveUp,
+  trebleOctaveUpFilled,
+  trebleOctaveDown,
+  trebleOctaveDownFilled,
 } from "../../src/icons/clefs/index.ts";
 
 const outlineIcons = [
@@ -15,6 +25,11 @@ const outlineIcons = [
   { icon: bass, name: "clef-bass" },
   { icon: alto, name: "clef-alto" },
   { icon: tenor, name: "clef-tenor" },
+  { icon: percussion, name: "clef-percussion" },
+  { icon: tab, name: "clef-tab" },
+  { icon: subbass, name: "clef-subbass" },
+  { icon: trebleOctaveUp, name: "clef-treble-octave-up" },
+  { icon: trebleOctaveDown, name: "clef-treble-octave-down" },
 ];
 
 const filledIcons = [
@@ -22,6 +37,11 @@ const filledIcons = [
   { icon: bassFilled, name: "clef-bass-filled" },
   { icon: altoFilled, name: "clef-alto-filled" },
   { icon: tenorFilled, name: "clef-tenor-filled" },
+  { icon: percussionFilled, name: "clef-percussion-filled" },
+  { icon: tabFilled, name: "clef-tab-filled" },
+  { icon: subbassFilled, name: "clef-subbass-filled" },
+  { icon: trebleOctaveUpFilled, name: "clef-treble-octave-up-filled" },
+  { icon: trebleOctaveDownFilled, name: "clef-treble-octave-down-filled" },
 ];
 
 describe("clef icons — outline", () => {

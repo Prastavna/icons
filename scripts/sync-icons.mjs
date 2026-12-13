@@ -42,10 +42,16 @@ function iconContent(svg, { filled, fallback }) {
   if (filled && fallback) {
     // No upstream filled artwork exists. Keep the outline readable and give it
     // a heavier, solid treatment so the filled export is still visible.
-    content = content.replace(
-      /<(path|circle|rect|line|polyline|polygon|ellipse)([^>]*?)\/>/g,
-      `<$1$2 fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
-    );
+    content = content
+      .replace(/\sfill="[^"]*"/g, "")
+      .replace(/\sstroke="[^"]*"/g, "")
+      .replace(/\sstroke-width="[^"]*"/g, "")
+      .replace(/\sstroke-linecap="[^"]*"/g, "")
+      .replace(/\sstroke-linejoin="[^"]*"/g, "")
+      .replace(
+        /<(path|circle|rect|line|polyline|polygon|ellipse)([^>]*?)\/>/g,
+        `<$1$2 fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+      );
   } else if (filled) {
     // Outline geometry turns into a silhouette through the root fill. Drop
     // inherited paint attributes that would hide it.

@@ -1,4 +1,5 @@
 import { createIcon } from "../../core/create-icon.ts";
+import { ringEllipse } from "../../core/notation.ts";
 
 // Time-signature numerals share one grid: 6.2 wide, 7 high on the stroke
 // centre, numerator then denominator separated by 1.5 of clear space.
@@ -224,4 +225,139 @@ export const twoTwoFilled = createIcon({
   category: "time",
   variant: "filled",
   svgContent: twoSolid(NUM_FILL_TOP) + twoSolid(DEN_FILL_TOP),
+});
+
+// Five, seven and nine share the grid. The nine is a bowl with a descending
+// tail; five and seven stay open and use the engraved weight when solid.
+const fiveSkeleton = (y: (f: number) => string): string =>
+  `M14.8 ${y(0)} L9.4 ${y(0)} L9.4 ${y(0.38)} ` +
+  `C10.8 ${y(0.3)} 13.2 ${y(0.36)} 14.4 ${y(0.52)} ` +
+  `C15.5 ${y(0.68)} 14.8 ${y(1)} 12 ${y(1)} ` +
+  `C10.6 ${y(1)} 9.5 ${y(0.93)} 9.3 ${y(0.84)}`;
+
+const sevenSkeleton = (y: (f: number) => string): string =>
+  `M9.3 ${y(0)} L15 ${y(0)} L11.7 ${y(1)}`;
+
+const nineOutline = (top: number): string =>
+  `<ellipse cx="11.9" cy="${num(top + 2.35)}" rx="2.35" ry="2" fill="none" stroke="currentColor" stroke-width="2"/>` +
+  stroked(
+    `M14.25 ${num(top + 2.35)} C14.25 ${num(top + 5.4)} 13.9 ${num(top + 7)} 11.4 ${num(top + 7)}`,
+  );
+
+// Two-digit numerators narrow both digits so the pair still sits in the column.
+const oneNarrow = (y: (f: number) => string): string => `M8.2 ${y(0.24)} L9.4 ${y(0)} L9.4 ${y(1)}`;
+
+const twoNarrow = (y: (f: number) => string): string =>
+  `M10.9 ${y(0.32)} C10.9 ${y(0.12)} 11.9 ${y(0)} 13.2 ${y(0)} ` +
+  `C14.5 ${y(0)} 15.6 ${y(0.12)} 15.6 ${y(0.33)} ` +
+  `C15.6 ${y(0.47)} 15 ${y(0.57)} 13.7 ${y(0.7)} L10.9 ${y(1)} L15.6 ${y(1)}`;
+
+const fiveSolid = (top: number): string => {
+  const y = (v: number) => num(top + v);
+  return stroked(
+    `M14.1 ${y(1.3)} L9.9 ${y(1.3)} L9.9 ${y(2.6)} ` +
+      `C11.3 ${y(2.4)} 13.4 ${y(3)} 14.4 ${y(4.4)} ` +
+      `C15.5 ${y(5.9)} 14.7 ${y(7.9)} 11.9 ${y(7.9)} ` +
+      `C10.7 ${y(7.9)} 9.9 ${y(7.4)} 9.7 ${y(6.6)}`,
+    2.4,
+  );
+};
+
+const sevenSolid = (top: number): string => {
+  const y = (v: number) => num(top + v);
+  return stroked(`M9.8 ${y(1.3)} L14.5 ${y(1.3)} L11.9 ${y(7.9)}`, 2.4);
+};
+
+const nineSolid = (top: number): string => {
+  const y = (v: number) => num(top + v);
+  return (
+    ringEllipse(11.9, num(top + 3.35), 2.5, 2.2, 1.35) +
+    stroked(`M13.95 ${y(3.4)} C13.95 ${y(6.2)} 13.4 ${y(7.9)} 11.2 ${y(7.9)}`, 2.4)
+  );
+};
+
+const oneSolid = (top: number): string => {
+  const y = (v: number) => num(top + v);
+  return stroked(`M8.5 ${y(2.4)} L9.4 ${y(1.3)} L9.4 ${y(7.9)}`, 2.4);
+};
+
+const twoNarrowSolid = (top: number): string => {
+  const y = (v: number) => num(top + v);
+  return stroked(
+    `M10.9 ${y(3.3)} C10.9 ${y(2)} 11.8 ${y(1.2)} 13 ${y(1.2)} ` +
+      `C14.3 ${y(1.2)} 15.3 ${y(2)} 15.3 ${y(3.4)} ` +
+      `C15.3 ${y(4.4)} 14.7 ${y(5)} 13.6 ${y(5.9)} L10.9 ${y(7.9)} L15.3 ${y(7.9)}`,
+    2.4,
+  );
+};
+
+export const fiveFour = createIcon({
+  name: "time-five-four",
+  category: "time",
+  variant: "outline",
+  svgContent: stroked(dig(NUM_TOP, fiveSkeleton)) + stroked(dig(DEN_TOP, fourSkeleton)),
+});
+
+export const fiveFourFilled = createIcon({
+  name: "time-five-four-filled",
+  category: "time",
+  variant: "filled",
+  svgContent: fiveSolid(NUM_FILL_TOP) + fourSolid(DEN_FILL_TOP),
+});
+
+export const threeEight = createIcon({
+  name: "time-three-eight",
+  category: "time",
+  variant: "outline",
+  svgContent: stroked(dig(NUM_TOP, threeSkeleton)) + eightOutline(DEN_TOP),
+});
+
+export const threeEightFilled = createIcon({
+  name: "time-three-eight-filled",
+  category: "time",
+  variant: "filled",
+  svgContent: threeSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
+});
+
+export const sevenEight = createIcon({
+  name: "time-seven-eight",
+  category: "time",
+  variant: "outline",
+  svgContent: stroked(dig(NUM_TOP, sevenSkeleton)) + eightOutline(DEN_TOP),
+});
+
+export const sevenEightFilled = createIcon({
+  name: "time-seven-eight-filled",
+  category: "time",
+  variant: "filled",
+  svgContent: sevenSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
+});
+
+export const nineEight = createIcon({
+  name: "time-nine-eight",
+  category: "time",
+  variant: "outline",
+  svgContent: nineOutline(NUM_TOP) + eightOutline(DEN_TOP),
+});
+
+export const nineEightFilled = createIcon({
+  name: "time-nine-eight-filled",
+  category: "time",
+  variant: "filled",
+  svgContent: nineSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
+});
+
+export const twelveEight = createIcon({
+  name: "time-twelve-eight",
+  category: "time",
+  variant: "outline",
+  svgContent:
+    stroked(dig(NUM_TOP, oneNarrow)) + stroked(dig(NUM_TOP, twoNarrow)) + eightOutline(DEN_TOP),
+});
+
+export const twelveEightFilled = createIcon({
+  name: "time-twelve-eight-filled",
+  category: "time",
+  variant: "filled",
+  svgContent: oneSolid(NUM_FILL_TOP) + twoNarrowSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
 });

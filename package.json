@@ -81,6 +81,10 @@
       "types": "./dist/core.d.mts",
       "default": "./dist/core.mjs"
     },
+    "./currency": {
+      "types": "./dist/currency/index.d.mts",
+      "default": "./dist/currency/index.mjs"
+    },
     "./data": {
       "types": "./dist/data/index.d.mts",
       "default": "./dist/data/index.mjs"
@@ -168,6 +172,10 @@
     "./pedals": {
       "types": "./dist/pedals/index.d.mts",
       "default": "./dist/pedals/index.mjs"
+    },
+    "./percussion": {
+      "types": "./dist/percussion/index.d.mts",
+      "default": "./dist/percussion/index.mjs"
     },
     "./player": {
       "types": "./dist/player/index.d.mts",

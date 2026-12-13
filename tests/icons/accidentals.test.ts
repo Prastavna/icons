@@ -10,6 +10,16 @@ import {
   doubleSharpFilled,
   doubleFlat,
   doubleFlatFilled,
+  quarterSharp,
+  quarterSharpFilled,
+  quarterFlat,
+  quarterFlatFilled,
+  threeQuarterSharp,
+  threeQuarterSharpFilled,
+  threeQuarterFlat,
+  threeQuarterFlatFilled,
+  naturalSharp,
+  naturalSharpFilled,
 } from "../../src/icons/accidentals/index.ts";
 
 const outlineIcons = [
@@ -18,6 +28,11 @@ const outlineIcons = [
   { icon: natural, name: "accidental-natural" },
   { icon: doubleSharp, name: "accidental-double-sharp" },
   { icon: doubleFlat, name: "accidental-double-flat" },
+  { icon: quarterSharp, name: "accidental-quarter-sharp" },
+  { icon: quarterFlat, name: "accidental-quarter-flat" },
+  { icon: threeQuarterSharp, name: "accidental-three-quarter-sharp" },
+  { icon: threeQuarterFlat, name: "accidental-three-quarter-flat" },
+  { icon: naturalSharp, name: "accidental-natural-sharp" },
 ];
 
 const filledIcons = [
@@ -26,6 +41,11 @@ const filledIcons = [
   { icon: naturalFilled, name: "accidental-natural-filled" },
   { icon: doubleSharpFilled, name: "accidental-double-sharp-filled" },
   { icon: doubleFlatFilled, name: "accidental-double-flat-filled" },
+  { icon: quarterSharpFilled, name: "accidental-quarter-sharp-filled" },
+  { icon: quarterFlatFilled, name: "accidental-quarter-flat-filled" },
+  { icon: threeQuarterSharpFilled, name: "accidental-three-quarter-sharp-filled" },
+  { icon: threeQuarterFlatFilled, name: "accidental-three-quarter-flat-filled" },
+  { icon: naturalSharpFilled, name: "accidental-natural-sharp-filled" },
 ];
 
 describe("accidental icons — outline", () => {

@@ -12,6 +12,24 @@ import {
   marcatoFilled,
   staccatissimo,
   staccatissimoFilled,
+  doit,
+  doitFilled,
+  fall,
+  fallFilled,
+  plop,
+  plopFilled,
+  scoop,
+  scoopFilled,
+  rip,
+  ripFilled,
+  bend,
+  bendFilled,
+  shake,
+  shakeFilled,
+  marcatoTenuto,
+  marcatoTenutoFilled,
+  accentStaccato,
+  accentStaccatoFilled,
 } from "../../src/icons/articulations/index.ts";
 
 const outlineIcons = [
@@ -21,6 +39,15 @@ const outlineIcons = [
   { icon: fermata, name: "articulation-fermata" },
   { icon: marcato, name: "articulation-marcato" },
   { icon: staccatissimo, name: "articulation-staccatissimo" },
+  { icon: doit, name: "articulation-doit" },
+  { icon: fall, name: "articulation-fall" },
+  { icon: plop, name: "articulation-plop" },
+  { icon: scoop, name: "articulation-scoop" },
+  { icon: rip, name: "articulation-rip" },
+  { icon: bend, name: "articulation-bend" },
+  { icon: shake, name: "articulation-shake" },
+  { icon: marcatoTenuto, name: "articulation-marcato-tenuto" },
+  { icon: accentStaccato, name: "articulation-accent-staccato" },
 ];
 
 const filledIcons = [
@@ -30,6 +57,15 @@ const filledIcons = [
   { icon: fermataFilled, name: "articulation-fermata-filled" },
   { icon: marcatoFilled, name: "articulation-marcato-filled" },
   { icon: staccatissimoFilled, name: "articulation-staccatissimo-filled" },
+  { icon: doitFilled, name: "articulation-doit-filled" },
+  { icon: fallFilled, name: "articulation-fall-filled" },
+  { icon: plopFilled, name: "articulation-plop-filled" },
+  { icon: scoopFilled, name: "articulation-scoop-filled" },
+  { icon: ripFilled, name: "articulation-rip-filled" },
+  { icon: bendFilled, name: "articulation-bend-filled" },
+  { icon: shakeFilled, name: "articulation-shake-filled" },
+  { icon: marcatoTenutoFilled, name: "articulation-marcato-tenuto-filled" },
+  { icon: accentStaccatoFilled, name: "articulation-accent-staccato-filled" },
 ];
 
 describe("articulation icons — outline", () => {

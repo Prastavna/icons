@@ -12,6 +12,14 @@ import {
   dalSegnoFilled,
   daCapo,
   daCapoFilled,
+  fine,
+  fineFilled,
+  daCapoAlFine,
+  daCapoAlFineFilled,
+  dalSegnoAlFine,
+  dalSegnoAlFineFilled,
+  simile,
+  simileFilled,
 } from "../../src/icons/repeats/index.ts";
 
 const outlineIcons = [
@@ -21,6 +29,10 @@ const outlineIcons = [
   { icon: coda, name: "repeat-coda" },
   { icon: dalSegno, name: "repeat-dal-segno" },
   { icon: daCapo, name: "repeat-da-capo" },
+  { icon: fine, name: "repeat-fine" },
+  { icon: daCapoAlFine, name: "repeat-da-capo-al-fine" },
+  { icon: dalSegnoAlFine, name: "repeat-dal-segno-al-fine" },
+  { icon: simile, name: "repeat-simile" },
 ];
 
 const filledIcons = [
@@ -30,6 +42,10 @@ const filledIcons = [
   { icon: codaFilled, name: "repeat-coda-filled" },
   { icon: dalSegnoFilled, name: "repeat-dal-segno-filled" },
   { icon: daCapoFilled, name: "repeat-da-capo-filled" },
+  { icon: fineFilled, name: "repeat-fine-filled" },
+  { icon: daCapoAlFineFilled, name: "repeat-da-capo-al-fine-filled" },
+  { icon: dalSegnoAlFineFilled, name: "repeat-dal-segno-al-fine-filled" },
+  { icon: simileFilled, name: "repeat-simile-filled" },
 ];
 
 describe("repeat icons — outline", () => {

@@ -20,6 +20,7 @@ export default defineConfig({
       { text: "API", link: "/api" },
       { text: "Integrations", link: "/integrations" },
       { text: "Gallery", link: "/gallery" },
+      { text: "Attribution", link: "/attribution" },
     ],
     sidebar: [
       {
@@ -34,6 +35,7 @@ export default defineConfig({
         items: [
           { text: "API", link: "/api" },
           { text: "Integrations", link: "/integrations" },
+          { text: "Attribution", link: "/attribution" },
           {
             text: "Gallery",
             link: "/gallery",
@@ -60,6 +62,7 @@ export default defineConfig({
                   { text: "Bows", link: "/gallery#bows" },
                   { text: "Misc", link: "/gallery#misc" },
                   { text: "Notation Extended", link: "/gallery#notation-extended" },
+                  { text: "Percussion", link: "/gallery#percussion" },
                 ],
               },
               {
@@ -101,6 +104,7 @@ export default defineConfig({
                   { text: "Gaming", link: "/gallery#gaming" },
                   { text: "Math", link: "/gallery#math" },
                   { text: "Status", link: "/gallery#status" },
+                  { text: "Currency", link: "/gallery#currency" },
                 ],
               },
             ],

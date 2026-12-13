@@ -183,3 +183,239 @@ export const daCapoFilled = createIcon({
   variant: "filled",
   svgContent: repeatText("C", true),
 });
+
+/* --------------------------------------------------- further repeat texts */
+
+// The letters below extend the D.C./D.S. face to the words that direct a
+// player back to a sign. They share one box so every text sits on the same
+// baseline: `top` is the cap line, `base` the baseline, and the cap height
+// drives every measurement (slant 0.13, stroke weight per variant).
+
+const n = (value: number): number => Math.round(value * 100) / 100;
+
+interface Face {
+  top: number;
+  base: number;
+  weight: number;
+  filled: boolean;
+}
+
+function glyphPath(d: string, weight: number): string {
+  return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+function capD(x: number, f: Face): string {
+  const h = f.base - f.top;
+  const t = f.top;
+  const d = [
+    `M${n(x + 0.13 * h)} ${f.base}`,
+    `L${n(x + 0.26 * h)} ${n(t)}`,
+    `C${n(x + 0.6 * h)} ${n(t - 0.014 * h)} ${n(x + 0.76 * h)} ${n(t + 0.167 * h)} ${n(x + 0.75 * h)} ${n(t + 0.444 * h)}`,
+    `C${n(x + 0.736 * h)} ${n(t + 0.792 * h)} ${n(x + 0.528 * h)} ${n(t + 0.972 * h)} ${n(x + 0.13 * h)} ${f.base}`,
+    "Z",
+  ].join(" ");
+  return glyphPath(d, f.weight);
+}
+
+function capC(x: number, f: Face): string {
+  const h = f.base - f.top;
+  const t = f.top;
+  const d = [
+    `M${n(x + 0.625 * h)} ${n(t + 0.181 * h)}`,
+    `C${n(x + 0.514 * h)} ${n(t - 0.083 * h)} ${n(x + 0.167 * h)} ${n(t - 0.083 * h)} ${n(x + 0.069 * h)} ${n(t + 0.236 * h)}`,
+    `C${n(x - 0.014 * h)} ${n(t + 0.556 * h)} ${n(x + 0.083 * h)} ${n(t + 0.917 * h)} ${n(x + 0.403 * h)} ${n(t + 1.014 * h)}`,
+    `C${n(x + 0.514 * h)} ${n(t + 1.042 * h)} ${n(x + 0.597 * h)} ${n(t + 1.014 * h)} ${n(x + 0.639 * h)} ${n(t + 0.972 * h)}`,
+  ].join(" ");
+  return glyphPath(d, f.weight);
+}
+
+function capS(x: number, f: Face): string {
+  const h = f.base - f.top;
+  const t = f.top;
+  const d = [
+    `M${n(x + 0.639 * h)} ${n(t + 0.153 * h)}`,
+    `C${n(x + 0.625 * h)} ${n(t - 0.083 * h)} ${n(x + 0.347 * h)} ${n(t - 0.153 * h)} ${n(x + 0.194 * h)} ${n(t - 0.056 * h)}`,
+    `C${n(x + 0.028 * h)} ${n(t + 0.042 * h)} ${n(x + 0.056 * h)} ${n(t + 0.264 * h)} ${n(x + 0.25 * h)} ${n(t + 0.389 * h)}`,
+    `C${n(x + 0.444 * h)} ${n(t + 0.514 * h)} ${n(x + 0.625 * h)} ${n(t + 0.597 * h)} ${n(x + 0.597 * h)} ${n(t + 0.806 * h)}`,
+    `C${n(x + 0.569 * h)} ${n(t + 1.014 * h)} ${n(x + 0.319 * h)} ${n(t + 1.056 * h)} ${n(x + 0.056 * h)} ${n(t + 0.972 * h)}`,
+  ].join(" ");
+  return glyphPath(d, f.weight);
+}
+
+function capF(x: number, f: Face): string {
+  const h = f.base - f.top;
+  const t = f.top;
+  const s = 0.13 * h;
+  const bar = 0.45 * h;
+  const d = [
+    `M${n(x)} ${f.base}`,
+    `L${n(x + s)} ${n(t)}`,
+    `L${n(x + s + 0.55 * h)} ${n(t)}`,
+    `M${n(x + 0.55 * s)} ${n(t + bar)}`,
+    `L${n(x + 0.55 * s + 0.48 * h)} ${n(t + bar)}`,
+  ].join(" ");
+  return glyphPath(d, f.weight);
+}
+
+function capE(x: number, f: Face): string {
+  const h = f.base - f.top;
+  const t = f.top;
+  const s = 0.13 * h;
+  const mid = t + 0.47 * h;
+  const d = [
+    `M${n(x + 0.06 * h)} ${f.base}`,
+    `L${n(x + 0.06 * h + s)} ${n(t)}`,
+    `L${n(x + 0.06 * h + s + 0.53 * h)} ${n(t)}`,
+    `M${n(x + 0.06 * h + 0.54 * s)} ${n(mid)}`,
+    `L${n(x + 0.06 * h + 0.54 * s + 0.5 * h)} ${n(mid)}`,
+    `M${n(x + 0.06 * h)} ${f.base}`,
+    `L${n(x + 0.06 * h + 0.6 * h)} ${f.base}`,
+  ].join(" ");
+  return glyphPath(d, f.weight);
+}
+
+function capI(x: number, f: Face): string {
+  const h = f.base - f.top;
+  const d = [`M${n(x + 0.05 * h)} ${f.base}`, `L${n(x + 0.18 * h)} ${n(f.top)}`].join(" ");
+  return glyphPath(d, f.weight);
+}
+
+function capN(x: number, f: Face): string {
+  const h = f.base - f.top;
+  const d = [
+    `M${n(x + 0.05 * h)} ${f.base}`,
+    `L${n(x + 0.18 * h)} ${n(f.top)}`,
+    `L${n(x + 0.62 * h)} ${f.base}`,
+    `L${n(x + 0.75 * h)} ${n(f.top)}`,
+  ].join(" ");
+  return glyphPath(d, f.weight);
+}
+
+function capM(x: number, f: Face): string {
+  const h = f.base - f.top;
+  const t = f.top;
+  const d = [
+    `M${n(x + 0.06 * h)} ${f.base}`,
+    `L${n(x + 0.19 * h)} ${n(t)}`,
+    `L${n(x + 0.4 * h)} ${n(t + 0.55 * h)}`,
+    `L${n(x + 0.61 * h)} ${n(t)}`,
+    `L${n(x + 0.74 * h)} ${f.base}`,
+  ].join(" ");
+  return glyphPath(d, f.weight);
+}
+
+function period(cx: number, f: Face): string {
+  const h = f.base - f.top;
+  return dot(n(cx), n(f.base - 0.056 * h), n(h * (f.filled ? 0.132 : 0.111)));
+}
+
+// Widths and glyphs of the shared italic capitals, in cap-height units. A
+// period is its own glyph so "D.C." and "sim." keep tight dot spacing.
+const CAP_WIDTH: Record<string, number> = {
+  ".": 0.26,
+  C: 0.65,
+  D: 0.76,
+  E: 0.77,
+  F: 0.72,
+  I: 0.23,
+  M: 0.8,
+  N: 0.8,
+  S: 0.65,
+};
+
+const CAP_GLYPH: Record<string, (x: number, f: Face) => string> = {
+  C: capC,
+  D: capD,
+  E: capE,
+  F: capF,
+  I: capI,
+  M: capM,
+  N: capN,
+  S: capS,
+};
+
+/** Draw a line of capitals, centered on the canvas width. */
+function capsLine(text: string, f: Face, gap = 0.16): string {
+  const h = f.base - f.top;
+  let total = 0;
+  let index = 0;
+  for (const ch of text) {
+    total += (CAP_WIDTH[ch] ?? 0.6) * h + (index ? gap * h : 0);
+    index += 1;
+  }
+  let cursor = 12 - total / 2;
+  let out = "";
+  for (const ch of text) {
+    const glyph = CAP_GLYPH[ch];
+    out += glyph ? glyph(cursor, f) : period(cursor + 0.13 * h, f);
+    cursor += ((CAP_WIDTH[ch] ?? 0.6) + gap) * h;
+  }
+  return out;
+}
+
+// "D.C. al Fine" / "D.S. al Fine" need two lines to stay legible at 24 px:
+// the direction on top, the stopping word below.
+function alFineText(mark: string, filled: boolean): string {
+  const head: Face = { top: 5.75, base: 11.15, weight: filled ? 2.3 : 2, filled };
+  const tail: Face = { top: 13.9, base: 19.1, weight: filled ? 2.2 : 1.9, filled };
+  return capsLine(mark, head, 0.12) + capsLine("FINE", tail);
+}
+
+const WORD: Face = { top: 9.8, base: 16.4, weight: 2, filled: false };
+const WORD_FILLED: Face = { top: 9.8, base: 16.4, weight: 2.5, filled: true };
+
+export const fine = createIcon({
+  name: "repeat-fine",
+  category: "repeat",
+  variant: "outline",
+  svgContent: capsLine("FINE", WORD),
+});
+
+export const fineFilled = createIcon({
+  name: "repeat-fine-filled",
+  category: "repeat",
+  variant: "filled",
+  svgContent: capsLine("FINE", WORD_FILLED),
+});
+
+export const daCapoAlFine = createIcon({
+  name: "repeat-da-capo-al-fine",
+  category: "repeat",
+  variant: "outline",
+  svgContent: alFineText("D.C.", false),
+});
+
+export const daCapoAlFineFilled = createIcon({
+  name: "repeat-da-capo-al-fine-filled",
+  category: "repeat",
+  variant: "filled",
+  svgContent: alFineText("D.C.", true),
+});
+
+export const dalSegnoAlFine = createIcon({
+  name: "repeat-dal-segno-al-fine",
+  category: "repeat",
+  variant: "outline",
+  svgContent: alFineText("D.S.", false),
+});
+
+export const dalSegnoAlFineFilled = createIcon({
+  name: "repeat-dal-segno-al-fine-filled",
+  category: "repeat",
+  variant: "filled",
+  svgContent: alFineText("D.S.", true),
+});
+
+export const simile = createIcon({
+  name: "repeat-simile",
+  category: "repeat",
+  variant: "outline",
+  svgContent: capsLine("SIM.", WORD),
+});
+
+export const simileFilled = createIcon({
+  name: "repeat-simile-filled",
+  category: "repeat",
+  variant: "filled",
+  svgContent: capsLine("SIM.", WORD_FILLED),
+});
