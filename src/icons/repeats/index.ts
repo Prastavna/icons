@@ -1,19 +1,97 @@
 import { createIcon } from "../../core/create-icon.ts";
+import { dot } from "../../core/notation.ts";
+
+// Repeat dots sit at one third and two thirds of the glyph height.
+const DOT_Y = [9.3, 14.7] as const;
+
+function repeatDots(cx: number, r: number): string {
+  return DOT_Y.map((cy) => dot(cx, cy, r)).join("");
+}
+
+function vertBar(x: number, width: number): string {
+  return `<rect x="${x}" y="4" width="${width}" height="16" fill="currentColor" stroke="none"/>`;
+}
+
+// Italic lettering for D.C. and D.S. The letters are drawn as monoline paths
+// so they stay legible without a font. Cap height 9.2–16.4.
+function letterD(x: number, weight: number): string {
+  const d = [
+    `M${x + 0.95} 16.4`,
+    `L${x + 1.9} 9.2`,
+    `C${x + 4.3} 9.1 ${x + 5.5} 10.4 ${x + 5.4} 12.4`,
+    `C${x + 5.3} 14.9 ${x + 3.8} 16.2 ${x + 0.95} 16.4`,
+    "Z",
+  ].join(" ");
+  return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+function letterC(x: number, weight: number): string {
+  const d = [
+    `M${x + 4.5} 10.5`,
+    `C${x + 3.7} 8.6 ${x + 1.2} 8.6 ${x + 0.5} 10.9`,
+    `C${x - 0.1} 13.2 ${x + 0.6} 15.8 ${x + 2.9} 16.5`,
+    `C${x + 3.7} 16.7 ${x + 4.3} 16.5 ${x + 4.6} 16`,
+  ].join(" ");
+  return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+function letterS(x: number, weight: number): string {
+  const d = [
+    `M${x + 4.6} 10.3`,
+    `C${x + 4.5} 8.6 ${x + 2.5} 8.1 ${x + 1.4} 8.8`,
+    `C${x + 0.2} 9.5 ${x + 0.4} 11.1 ${x + 1.8} 12`,
+    `C${x + 3.2} 12.9 ${x + 4.5} 13.5 ${x + 4.3} 15`,
+    `C${x + 4.1} 16.5 ${x + 2.3} 16.8 ${x + 0.4} 16.2`,
+  ].join(" ");
+  return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+function terminator(cx: number, r: number): string {
+  return `<circle cx="${cx}" cy="16" r="${r}" fill="currentColor" stroke="none"/>`;
+}
+
+function repeatText(second: "C" | "S", filled: boolean): string {
+  const weight = filled ? 2.8 : 2;
+  const first: string = letterD(3.2, weight);
+  const mark = second === "C" ? letterC(13.2, weight) : letterS(13.2, weight);
+  return (
+    first + terminator(10.9, filled ? 0.95 : 0.8) + mark + terminator(20.3, filled ? 0.95 : 0.8)
+  );
+}
+
+function ring(cx: number, cy: number, radius: number, thickness: number): string {
+  const inner = radius - thickness;
+  const d = [
+    `M${cx - radius} ${cy}`,
+    `a${radius} ${radius} 0 1 0 ${radius * 2} 0`,
+    `a${radius} ${radius} 0 1 0 ${-radius * 2} 0`,
+    "Z",
+    `M${cx - inner} ${cy}`,
+    `a${inner} ${inner} 0 1 0 ${inner * 2} 0`,
+    `a${inner} ${inner} 0 1 0 ${-inner * 2} 0`,
+    "Z",
+  ].join(" ");
+  return `<path d="${d}" fill-rule="evenodd" fill="currentColor" stroke="none"/>`;
+}
+
+// Segno: an S whose upper bowl opens right and lower bowl opens left,
+// crossed by a tall rising slash, with a dot in the north-east and
+// south-west quadrants. The dots stand clear of the S and the slash.
+const segnoStem =
+  "M14.6 7.2 C14.6 5.6 12.8 4.8 11.1 5.2 C9.3 5.6 8.6 7.2 9.4 8.7 C10.3 10.3 12.6 10.7 13.6 11.9 C14.6 13.1 14.4 15.4 12.8 16.6 C11.2 17.8 9 17.4 8.2 16";
 
 export const bar = createIcon({
   name: "repeat-bar",
   category: "repeat",
   variant: "outline",
-  svgContent:
-    '<line x1="6" y1="4" x2="6" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/><path d="M9 8 L15 12 L9 16Z"/>',
+  svgContent: vertBar(6.8, 2) + vertBar(10.8, 2) + repeatDots(16, 1.3),
 });
 
 export const barFilled = createIcon({
   name: "repeat-bar-filled",
   category: "repeat",
   variant: "filled",
-  svgContent:
-    '<rect x="5" y="4" width="2" height="16"/><rect x="17" y="4" width="2" height="16"/><polygon points="9,7 16,12 9,17"/>',
+  svgContent: vertBar(6.4, 2.6) + vertBar(11, 2.6) + repeatDots(16.3, 1.45),
 });
 
 export const sign = createIcon({
@@ -21,7 +99,9 @@ export const sign = createIcon({
   category: "repeat",
   variant: "outline",
   svgContent:
-    '<line x1="4" y1="20" x2="20" y2="4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/>',
+    '<line x1="6.2" y1="18.2" x2="17.8" y2="5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+    dot(8.6, 8.4, 1.35) +
+    dot(15.4, 15.6, 1.35),
 });
 
 export const signFilled = createIcon({
@@ -29,7 +109,9 @@ export const signFilled = createIcon({
   category: "repeat",
   variant: "filled",
   svgContent:
-    '<path d="M3 21 L5 21 L21 5 L21 3 L19 3 L3 19Z"/><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/>',
+    '<line x1="6.4" y1="18" x2="17.6" y2="6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>' +
+    dot(8.6, 8.4, 1.55) +
+    dot(15.4, 15.6, 1.55),
 });
 
 export const segno = createIcon({
@@ -37,7 +119,10 @@ export const segno = createIcon({
   category: "repeat",
   variant: "outline",
   svgContent:
-    '<line x1="4" y1="20" x2="20" y2="4"/><path d="M6 14 C6 10, 12 10, 12 12 C12 14, 6 14, 6 14"/><path d="M18 10 C18 14, 12 14, 12 12 C12 10, 18 10, 18 10"/><circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="18" r="1.5"/>',
+    `<path d="${segnoStem}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
+    '<line x1="7.4" y1="20.6" x2="16.6" y2="4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+    dot(19, 6.2, 1.2) +
+    dot(5, 17.8, 1.2),
 });
 
 export const segnoFilled = createIcon({
@@ -45,7 +130,10 @@ export const segnoFilled = createIcon({
   category: "repeat",
   variant: "filled",
   svgContent:
-    '<path d="M3 21 L5 21 L21 5 L21 3 L19 3 L3 19Z"/><path d="M5 15 C5 10, 12 9, 12 12 C12 15, 5 15, 5 15Z"/><path d="M19 9 C19 14, 12 15, 12 12 C12 9, 19 9, 19 9Z"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="18" r="2"/>',
+    `<path d="${segnoStem}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+    '<line x1="7.2" y1="20.8" x2="16.8" y2="4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' +
+    dot(19.2, 6, 1.45) +
+    dot(4.8, 18, 1.45),
 });
 
 export const coda = createIcon({
@@ -53,7 +141,9 @@ export const coda = createIcon({
   category: "repeat",
   variant: "outline",
   svgContent:
-    '<circle cx="12" cy="12" r="6"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 6 C9 6, 6 9, 6 12 C6 15, 9 18, 12 18 C15 18, 18 15, 18 12 C18 9, 15 6, 12 6"/>',
+    '<circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<line x1="12" y1="3.6" x2="12" y2="20.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+    '<line x1="3.6" y1="12" x2="20.4" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
 });
 
 export const codaFilled = createIcon({
@@ -61,37 +151,35 @@ export const codaFilled = createIcon({
   category: "repeat",
   variant: "filled",
   svgContent:
-    '<rect x="11" y="3" width="2" height="18"/><rect x="3" y="11" width="18" height="2"/><path d="M12 5 C8 5, 5 8, 5 12 C5 16, 8 19, 12 19 C16 19, 19 16, 19 12 C19 8, 16 5, 12 5Z M12 7 C15 7, 17 9, 17 12 C17 15, 15 17, 12 17 C9 17, 7 15, 7 12 C7 9, 9 7, 12 7Z"/>',
+    ring(12, 12, 6.4, 2.7) +
+    '<rect x="10.6" y="3.1" width="2.8" height="17.8" fill="currentColor" stroke="none"/>' +
+    '<rect x="3.1" y="10.6" width="17.8" height="2.8" fill="currentColor" stroke="none"/>',
 });
 
 export const dalSegno = createIcon({
   name: "repeat-dal-segno",
   category: "repeat",
   variant: "outline",
-  svgContent:
-    '<path d="M5 6 C5 6, 8 4, 12 4 C16 4, 19 6, 19 9 C19 12, 16 14, 12 14"/><path d="M12 14 L15 11 M12 14 L15 17"/><text x="5" y="20" font-size="8" font-family="serif">D.S.</text>',
+  svgContent: repeatText("S", false),
 });
 
 export const dalSegnoFilled = createIcon({
   name: "repeat-dal-segno-filled",
   category: "repeat",
   variant: "filled",
-  svgContent:
-    '<path d="M5 5 C5 5, 8 3, 12 3 C17 3, 20 5.5, 20 9 C20 12.5, 17 15, 12 15 L15 18 L13 19 L9 14 L13 9 L15 10 L12 13 C16 13, 18 11.5, 18 9 C18 6.5, 15 5, 12 5 C9 5, 7 6, 5 7Z"/><text x="5" y="20" font-size="8" font-family="serif">D.S.</text>',
+  svgContent: repeatText("S", true),
 });
 
 export const daCapo = createIcon({
   name: "repeat-da-capo",
   category: "repeat",
   variant: "outline",
-  svgContent:
-    '<path d="M5 6 C5 6, 8 4, 12 4 C16 4, 19 6, 19 9 C19 12, 16 14, 12 14"/><path d="M12 14 L15 11 M12 14 L15 17"/><text x="5" y="20" font-size="8" font-family="serif">D.C.</text>',
+  svgContent: repeatText("C", false),
 });
 
 export const daCapoFilled = createIcon({
   name: "repeat-da-capo-filled",
   category: "repeat",
   variant: "filled",
-  svgContent:
-    '<path d="M5 5 C5 5, 8 3, 12 3 C17 3, 20 5.5, 20 9 C20 12.5, 17 15, 12 15 L15 18 L13 19 L9 14 L13 9 L15 10 L12 13 C16 13, 18 11.5, 18 9 C18 6.5, 15 5, 12 5 C9 5, 7 6, 5 7Z"/><text x="5" y="20" font-size="8" font-family="serif">D.C.</text>',
+  svgContent: repeatText("C", true),
 });

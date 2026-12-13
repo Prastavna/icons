@@ -1,89 +1,107 @@
 import { createIcon } from "../../core/create-icon.ts";
+import { staffLine } from "../../core/notation.ts";
+
+const restLine = (y: number) => staffLine(y, 5, 19);
+
+const block = (y: number, filled: boolean): string =>
+  `<rect x="${filled ? 6.9 : 7.5}" y="${y}" width="${filled ? 10.2 : 9}" height="2.5" rx="0.5" fill="currentColor" stroke="none"/>`;
+
+const quarterPath =
+  "M10.6 4 C13.8 5.2 11.8 8.6 9.4 9.8 C7.4 10.8 9.4 11.6 11.4 12.6 C14.2 14 12.4 16.6 10 18.2 C9 19 7.8 18.6 7.8 17.4";
+
+const quarterRest = (filled: boolean): string =>
+  `<path d="${quarterPath}" fill="none" stroke="currentColor" stroke-width="${filled ? 3.2 : 2.1}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const hookRest = (hooks: number, filled: boolean): string => {
+  const line = `<line x1="14.2" y1="5" x2="9.2" y2="18" stroke="currentColor" stroke-width="${filled ? 2.4 : 1.9}" stroke-linecap="round"/>`;
+  const balls = Array.from({ length: hooks }, (_, index) => {
+    const y = 6.1 + index * 3.2;
+    const x = 13.8 - index * 1.23;
+    return `<circle cx="${x}" cy="${y}" r="${filled ? 1.5 : 1.35}" fill="currentColor" stroke="none"/>`;
+  }).join("");
+  return line + balls;
+};
 
 export const whole = createIcon({
   name: "rest-whole",
   category: "rest",
   variant: "outline",
-  svgContent: '<rect x="6" y="8" width="12" height="3"/>',
+  svgContent: restLine(9.4) + block(9.4, false),
 });
 
 export const wholeFilled = createIcon({
   name: "rest-whole-filled",
   category: "rest",
   variant: "filled",
-  svgContent: '<rect x="6" y="8" width="12" height="3"/>',
+  svgContent: restLine(9.4) + block(9.4, true),
 });
 
 export const half = createIcon({
   name: "rest-half",
   category: "rest",
   variant: "outline",
-  svgContent: '<rect x="6" y="13" width="12" height="3"/>',
+  svgContent: block(11.5, false) + restLine(14.2),
 });
 
 export const halfFilled = createIcon({
   name: "rest-half-filled",
   category: "rest",
   variant: "filled",
-  svgContent: '<rect x="6" y="13" width="12" height="3"/>',
+  svgContent: block(11.5, true) + restLine(14.2),
 });
 
 export const quarter = createIcon({
   name: "rest-quarter",
   category: "rest",
   variant: "outline",
-  svgContent: '<path d="M10 4 L14 8 L10 12 L14 16 L10 20"/><path d="M14 8 L10 12"/>',
+  svgContent: quarterRest(false),
 });
 
 export const quarterFilled = createIcon({
   name: "rest-quarter-filled",
   category: "rest",
   variant: "filled",
-  svgContent: '<path d="M10 4 L14 8 L10 12 L14 16 L10 20 L12 18 L8 14 L12 10 L8 6Z"/>',
+  svgContent: quarterRest(true),
 });
 
 export const eighth = createIcon({
   name: "rest-eighth",
   category: "rest",
   variant: "outline",
-  svgContent: '<circle cx="12" cy="8" r="1.5"/><line x1="13" y1="9" x2="10" y2="18"/>',
+  svgContent: hookRest(1, false),
 });
 
 export const eighthFilled = createIcon({
   name: "rest-eighth-filled",
   category: "rest",
   variant: "filled",
-  svgContent: '<circle cx="12" cy="8" r="2"/><path d="M13.5 8.5 L10 18 L8.5 17.5 L12 8Z"/>',
+  svgContent: hookRest(1, true),
 });
 
 export const sixteenth = createIcon({
   name: "rest-sixteenth",
   category: "rest",
   variant: "outline",
-  svgContent:
-    '<circle cx="12" cy="7" r="1.5"/><circle cx="14" cy="12" r="1.5"/><line x1="13" y1="8" x2="9" y2="20"/>',
+  svgContent: hookRest(2, false),
 });
 
 export const sixteenthFilled = createIcon({
   name: "rest-sixteenth-filled",
   category: "rest",
   variant: "filled",
-  svgContent:
-    '<circle cx="12" cy="7" r="2"/><circle cx="14" cy="12" r="2"/><path d="M13.5 7.5 L9 20 L7.5 19.5 L12 7Z"/>',
+  svgContent: hookRest(2, true),
 });
 
 export const thirtySecond = createIcon({
   name: "rest-thirty-second",
   category: "rest",
   variant: "outline",
-  svgContent:
-    '<circle cx="12" cy="5" r="1.5"/><circle cx="14" cy="10" r="1.5"/><circle cx="12" cy="15" r="1.5"/><line x1="13" y1="6" x2="9" y2="22"/>',
+  svgContent: hookRest(3, false),
 });
 
 export const thirtySecondFilled = createIcon({
   name: "rest-thirty-second-filled",
   category: "rest",
   variant: "filled",
-  svgContent:
-    '<circle cx="12" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="12" cy="15" r="2"/><path d="M13.5 5.5 L9 22 L7.5 21.5 L12 5Z"/>',
+  svgContent: hookRest(3, true),
 });

@@ -1,140 +1,203 @@
 import { createIcon } from "../../core/create-icon.ts";
 
+// Dynamics are drawn as italic monoline letterforms on a shared baseline.
+// Local coordinates put the baseline at y=0, the x-height at y=-8.8, the
+// ascender at y=-12.9 and the p descender at y=+2.8.
+
+const BASELINE = 17.6;
+const LEAN = 1.3;
+const X_HEIGHT = -8.8;
+
+const fmt = (value: number): string => String(Math.round(value * 100) / 100);
+
+const ink = (d: string, weight: number, x = 0): string =>
+  `<path d="${d}" transform="translate(${x} ${BASELINE})" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// p: a stem that descends below the baseline, plus a bowl on the right.
+const pPath = (bowl: number): string =>
+  `M1.45 ${fmt(X_HEIGHT + 0.2)} L0.15 2.8 ` +
+  `M1.3 -7.3 C4.3 -8.5 ${fmt(bowl)} -6.9 ${fmt(bowl)} -3.8 ` +
+  `C${fmt(bowl)} -0.8 3.9 -0.1 0.5 -0.2`;
+
+// f: an italic stem, a top hook and a crossbar.
+const fPath = (width: number): string =>
+  `M2.35 -12.9 L0.55 0.4 ` +
+  `M2.35 -12.9 C${fmt(width - 1.3)} -13.3 ${fmt(width + 0.05)} -12.1 ${fmt(width - 0.5)} -10.6 ` +
+  `M0.45 -6.4 L${fmt(width - 1)} -6.4`;
+
+// m: three leaning legs joined by two shallow arches.
+const mPath = (spacing: number): string => {
+  const top = (x: number) => x + LEAN;
+  const arch = (x: number) =>
+    `C${fmt(x + 1.05)} -9.5 ${fmt(x + spacing - 1.05)} -9.5 ${fmt(x + spacing)} ${fmt(X_HEIGHT)}`;
+  return (
+    `M${fmt(top(0))} ${fmt(X_HEIGHT)} L0 0 ` +
+    `M${fmt(top(0))} ${fmt(X_HEIGHT)} ${arch(top(0))} ` +
+    `L${fmt(spacing)} 0 ` +
+    `M${fmt(top(spacing))} ${fmt(X_HEIGHT)} ${arch(top(spacing))} ` +
+    `L${fmt(spacing * 2)} 0`
+  );
+};
+
+// s: two stacked bowls with an open axis. sfz uses a smaller s and z so the
+// three letters keep clear space at 24px.
+const sPath =
+  "M3.2 -6.2 C2.8 -7.2 1.4 -7.3 1 -6.4 C0.6 -5.5 1.4 -4.8 2.3 -4.3 " +
+  "C3.1 -3.8 3.8 -2.8 3.3 -1.7 C2.8 -0.6 1.2 -0.5 0.6 -1.4";
+
+// z: flat top stroke, diagonal and flat base stroke.
+const zPath = "M0.5 -6.8 L3.6 -6.8 L0.9 -0.9 L4 -0.9";
+
+const p = (x: number, weight: number, bowl = 6.1) => ink(pPath(bowl), weight, x);
+const f = (x: number, weight: number, width = 5.9) => ink(fPath(width), weight, x);
+const m = (x: number, weight: number, spacing = 3.6) => ink(mPath(spacing), weight, x);
+const s = (x: number, weight: number) => ink(sPath, weight, x);
+const z = (x: number, weight: number) => ink(zPath, weight, x);
+
+// Crescendo and decrescendo are tapered hairpins, not chevrons: each arm is a
+// wedge, thick at the open end and closing to a point at the apex.
+function hairpin(apexX: number, openX: number, half: number, thick: number): string {
+  const y = 12;
+  const yTop = 12 - half;
+  const yBottom = 12 + half;
+  const dy = y - yTop;
+  const dx = apexX - openX;
+  const len = Math.hypot(dx, dy);
+  const px = (thick / 2) * (-dy / len);
+  const py = (thick / 2) * (dx / len);
+  const arm = (x1: number, y1: number, x2: number, y2: number) =>
+    `<polygon points="${fmt(x1)},${fmt(y1)} ${fmt(x2)},${fmt(y2)} ${fmt(apexX)},${fmt(y)}" fill="currentColor" stroke="none"/>`;
+  return (
+    arm(openX + px, yTop + py, openX - px, yTop - py) +
+    arm(openX + px, yBottom - py, openX - px, yBottom + py)
+  );
+}
+
+const crescendoHairpin = (t: number) => hairpin(19.8, 4.5, 5.6, t);
+const decrescendoHairpin = (t: number) => hairpin(4.2, 19.5, 5.6, t);
+
 export const piano = createIcon({
   name: "dynamic-piano",
   category: "dynamic",
   variant: "outline",
-  svgContent: '<path d="M7 6 L7 18 M7 6 C7 6, 14 6, 14 9.5 C14 13, 7 13, 7 13"/>',
+  svgContent: p(8.75, 2),
 });
 
 export const pianoFilled = createIcon({
   name: "dynamic-piano-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent:
-    '<path d="M6 5 L8 5 L8 12 C11 12, 13 11, 13 9.5 C13 8, 11 7, 8 7 L8 5 C12 5, 15 7, 15 9.5 C15 13, 11 14, 8 14 L8 19 L6 19Z"/>',
+  svgContent: p(8.9, 2.6, 6.2),
 });
 
 export const forte = createIcon({
   name: "dynamic-forte",
   category: "dynamic",
   variant: "outline",
-  svgContent:
-    '<path d="M10 4 C10 4, 16 4, 16 4 M10 4 L10 20 C10 20, 6 22, 6 18"/><line x1="7" y1="11" x2="15" y2="11"/>',
+  svgContent: f(9, 2),
 });
 
 export const forteFilled = createIcon({
   name: "dynamic-forte-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent:
-    '<path d="M9 3 L17 3 L17 5 L11 5 L11 10 L15 10 L15 12 L11 12 L11 19 C11 21, 8 23, 6 21 C5 20, 6 18, 7 18 C8 18, 9 19, 9 20 L9 3Z"/>',
+  svgContent: f(9, 2.6),
 });
 
 export const mezzoForte = createIcon({
   name: "dynamic-mezzo-forte",
   category: "dynamic",
   variant: "outline",
-  svgContent:
-    '<path d="M3 18 L3 10 C3 7, 5 6, 7 8 L7 18 M7 10 C7 7, 9 6, 11 8 L11 18"/><path d="M14 5 L20 5 M14 5 L14 20 C14 20, 11 22, 11 19"/><line x1="12" y1="11" x2="18" y2="11"/>',
+  svgContent: m(3.9, 2, 3.4) + f(14.6, 2),
 });
 
 export const mezzoForteFilled = createIcon({
   name: "dynamic-mezzo-forte-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent:
-    '<path d="M2 18 L2 10 C2 6, 5 5, 7 7 C7 5, 10 5, 12 7 L12 18 L10 18 L10 9 C10 8, 9 7, 8 8 L8 18 L6 18 L6 9 C6 8, 5 7, 4 8 L4 18Z"/><path d="M13 4 L21 4 L21 6 L15 6 L15 10 L19 10 L19 12 L15 12 L15 19 C15 21, 12 23, 11 20 L13 19 C13 20, 13 19, 13 4Z"/>',
+  svgContent: m(3.4, 2.6, 3.6) + f(15.35, 2.6, 5.6),
 });
 
 export const mezzoPiano = createIcon({
   name: "dynamic-mezzo-piano",
   category: "dynamic",
   variant: "outline",
-  svgContent:
-    '<path d="M3 18 L3 10 C3 7, 5 6, 7 8 L7 18 M7 10 C7 7, 9 6, 11 8 L11 18"/><path d="M14 6 L14 18 M14 6 C14 6, 20 6, 20 9.5 C20 13, 14 13, 14 13"/>',
+  svgContent: m(3.6, 2, 3.4) + p(14.55, 2, 5.9),
 });
 
 export const mezzoPianoFilled = createIcon({
   name: "dynamic-mezzo-piano-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent:
-    '<path d="M2 18 L2 10 C2 6, 5 5, 7 7 C7 5, 10 5, 12 7 L12 18 L10 18 L10 9 C10 8, 9 7, 8 8 L8 18 L6 18 L6 9 C6 8, 5 7, 4 8 L4 18Z"/><path d="M13 5 L15 5 L15 12 C18 12, 19 11, 19 9.5 C19 8, 17 7, 15 7 L15 5 C18 5, 21 7, 21 9.5 C21 13, 18 14, 15 14 L15 19 L13 19Z"/>',
+  svgContent: m(3.4, 2.6, 3.6) + p(15.2, 2.6, 5.2),
 });
 
 export const fortissimo = createIcon({
   name: "dynamic-fortissimo",
   category: "dynamic",
   variant: "outline",
-  svgContent:
-    '<path d="M6 4 L12 4 M6 4 L6 20 C6 20, 3 22, 3 18"/><line x1="3" y1="11" x2="10" y2="11"/><path d="M14 4 L20 4 M14 4 L14 20 C14 20, 11 22, 11 18"/><line x1="11" y1="11" x2="18" y2="11"/>',
+  svgContent: f(4.83, 2) + f(13.2, 2),
 });
 
 export const fortissimoFilled = createIcon({
   name: "dynamic-fortissimo-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent:
-    '<path d="M5 3 L13 3 L13 5 L7 5 L7 10 L11 10 L11 12 L7 12 L7 19 C7 21, 4 23, 3 20 L5 3Z"/><path d="M13 3 L21 3 L21 5 L15 5 L15 10 L19 10 L19 12 L15 12 L15 19 C15 21, 12 23, 11 20 L13 3Z"/>',
+  svgContent: f(4.53, 2.6) + f(13.5, 2.6),
 });
 
 export const pianissimo = createIcon({
   name: "dynamic-pianissimo",
   category: "dynamic",
   variant: "outline",
-  svgContent:
-    '<path d="M4 6 L4 18 M4 6 C4 6, 10 6, 10 9.5 C10 13, 4 13, 4 13"/><path d="M13 6 L13 18 M13 6 C13 6, 19 6, 19 9.5 C19 13, 13 13, 13 13"/>',
+  svgContent: p(4.35, 2) + p(13.75, 2),
 });
 
 export const pianissimoFilled = createIcon({
   name: "dynamic-pianissimo-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent:
-    '<path d="M3 5 L5 5 L5 12 C8 12, 9 11, 9 9.5 C9 8, 7 7, 5 7 L5 5 C8 5, 11 7, 11 9.5 C11 13, 8 14, 5 14 L5 19 L3 19Z"/><path d="M12 5 L14 5 L14 12 C17 12, 18 11, 18 9.5 C18 8, 16 7, 14 7 L14 5 C17 5, 20 7, 20 9.5 C20 13, 17 14, 14 14 L14 19 L12 19Z"/>',
+  svgContent: p(4, 2.6, 6.2) + p(13.7, 2.6, 6.2),
 });
 
 export const crescendo = createIcon({
   name: "dynamic-crescendo",
   category: "dynamic",
   variant: "outline",
-  svgContent: '<polyline points="4,18 20,12 4,6"/>',
+  svgContent: crescendoHairpin(1.9),
 });
 
 export const crescendoFilled = createIcon({
   name: "dynamic-crescendo-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent: '<polygon points="4,18 20,12 4,6 4,8 17,12 4,16"/>',
+  svgContent: crescendoHairpin(3.2),
 });
 
 export const decrescendo = createIcon({
   name: "dynamic-decrescendo",
   category: "dynamic",
   variant: "outline",
-  svgContent: '<polyline points="20,18 4,12 20,6"/>',
+  svgContent: decrescendoHairpin(1.9),
 });
 
 export const decrescendoFilled = createIcon({
   name: "dynamic-decrescendo-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent: '<polygon points="20,18 4,12 20,6 20,8 7,12 20,16"/>',
+  svgContent: decrescendoHairpin(3.2),
 });
 
 export const sforzando = createIcon({
   name: "dynamic-sforzando",
   category: "dynamic",
   variant: "outline",
-  svgContent:
-    '<path d="M16 6 C12 4, 6 6, 8 9 C10 12, 16 12, 14 15 C12 18, 6 20, 6 18"/><path d="M16 6 L18 4 M16 6 L18 8"/>',
+  svgContent: s(3.1, 2) + f(9.3, 2, 5) + z(16.5, 2),
 });
 
 export const sforzandoFilled = createIcon({
   name: "dynamic-sforzando-filled",
   category: "dynamic",
   variant: "filled",
-  svgContent:
-    '<path d="M16 5 C12 3, 5 5, 7 9 C9 12.5, 17 12.5, 15 16 C13 19, 5 21, 5 18 L7 17 C7 19, 12 17, 13 15 C14 13, 9 12, 8 10 C7 7, 10 5, 14 6Z"/><path d="M15 5 L19 3 L18 7Z"/>',
+  svgContent: s(3.1, 2.6) + f(9.3, 2.6, 5) + z(16.5, 2.6),
 });

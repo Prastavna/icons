@@ -1,155 +1,340 @@
 import { createIcon } from "../../core/create-icon.ts";
 
-const S =
-  'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const strokePath = (d: string, width = 2): string =>
+  `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const solidPath = (d: string, evenOdd = false, transform = ""): string =>
+  `<path d="${d}"${evenOdd ? ' fill-rule="evenodd"' : ""}${
+    transform ? ` transform="${transform}"` : ""
+  } fill="currentColor" stroke="none"/>`;
+
+const line = (x1: number, y1: number, x2: number, y2: number, width = 2): string =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${width}" stroke-linecap="round"/>`;
+
+const circleStroke = (cx: number, cy: number, r: number, width = 2): string =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" stroke-width="${width}"/>`;
+
+const circleSolid = (cx: number, cy: number, r: number): string =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="currentColor" stroke="none"/>`;
+
+const ellipseStroke = (cx: number, cy: number, rx: number, ry: number, width = 2): string =>
+  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="currentColor" stroke-width="${width}"/>`;
+
+const box = (x: number, y: number, w: number, h: number, r = 0, width = 2): string =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}"${r ? ` rx="${r}"` : ""} fill="none" stroke="currentColor" stroke-width="${width}"/>`;
+
+const solidBox = (x: number, y: number, w: number, h: number, r = 0): string =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}"${r ? ` rx="${r}"` : ""} fill="currentColor" stroke="none"/>`;
+
+const roundRect = (x: number, y: number, w: number, h: number, r: number): string =>
+  `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+
+const circleCut = (cx: number, cy: number, r: number): string =>
+  `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+
+/* ------------------------------------------------------------------ guitar */
+
+const guitarBody =
+  "M12 9.2C9.9 9.2 8.4 10.3 8.2 11.7C8.1 12.6 9 13.2 9.4 13.9C8.5 14.7 7 15.3 6.8 17.1C6.6 19.1 8.5 20.8 12 20.8C15.5 20.8 17.4 19.1 17.2 17.1C17 15.3 15.5 14.7 14.6 13.9C15 13.2 15.9 12.6 15.8 11.7C15.6 10.3 14.1 9.2 12 9.2Z";
 
 export const guitar = createIcon({
   name: "instrument-guitar",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<ellipse cx="12" cy="16" rx="5" ry="6"/><rect x="10.5" y="4" width="3" height="10" rx="1"/><rect x="9" y="2" width="6" height="3" rx="1"/><line x1="10" y1="16" x2="10" y2="18"/><line x1="12" y1="16" x2="12" y2="19"/><line x1="14" y1="16" x2="14" y2="18"/><circle cx="12" cy="16" r="1.5"/>',
+    strokePath(guitarBody) +
+    circleStroke(12, 16.6, 1.85) +
+    line(10.6, 19.2, 13.4, 19.2) +
+    line(10.7, 9.2, 10.7, 4.8) +
+    line(13.3, 9.2, 13.3, 4.8) +
+    box(9.2, 2.6, 5.6, 2.2, 1.1),
 });
 
 export const guitarFilled = createIcon({
   name: "instrument-guitar-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<ellipse ${S} cx="12" cy="16" rx="5" ry="6"/><rect ${S} x="10.5" y="4" width="3" height="10" rx="1"/><rect ${S} x="9" y="2" width="6" height="3" rx="1"/><line ${S} x1="10" y1="16" x2="10" y2="18"/><line ${S} x1="12" y1="16" x2="12" y2="19"/><line ${S} x1="14" y1="16" x2="14" y2="18"/><circle cx="12" cy="16" r="1.5"/>`,
+  svgContent:
+    solidPath(guitarBody + circleCut(12, 16.6, 1.9), true) +
+    solidBox(10.6, 4.6, 2.8, 5) +
+    solidBox(9.2, 2.4, 5.6, 2.4, 1.2),
 });
+
+/* ------------------------------------------------------------------- piano */
+
+const pianoCase = roundRect(2.6, 3.6, 18.8, 16.6, 1.2);
+
+const keyLines = [5.29, 7.97, 10.66, 13.34, 16.03, 18.71];
+const blackKeys = keyLines.filter((x) => x !== 10.66);
 
 export const piano = createIcon({
   name: "instrument-piano",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<rect x="2" y="6" width="20" height="14" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="10" y="6" width="3" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="16" y="6" width="3" height="8" rx="1" fill="currentColor" stroke="none"/><line x1="7" y1="14" x2="7" y2="20"/><line x1="12" y1="14" x2="12" y2="20"/><line x1="17" y1="14" x2="17" y2="20"/>',
+    strokePath(pianoCase) +
+    line(2.6, 6.6, 21.4, 6.6) +
+    line(2.6, 13, 21.4, 13) +
+    keyLines.map((x) => line(x, 17.4, x, 20.2, 1.5)).join("") +
+    blackKeys.map((x) => solidBox(x - 0.8, 13, 1.6, 4.4, 0.3)).join(""),
 });
 
 export const pianoFilled = createIcon({
   name: "instrument-piano-filled",
   category: "instrument",
   variant: "filled",
-  svgContent:
-    '<rect x="2" y="6" width="20" height="14" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="10" y="6" width="3" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="16" y="6" width="3" height="8" rx="1" fill="currentColor" stroke="none"/><line x1="7" y1="14" x2="7" y2="20"/><line x1="12" y1="14" x2="12" y2="20"/><line x1="17" y1="14" x2="17" y2="20"/>',
+  svgContent: solidPath(
+    pianoCase + keyLines.map((x) => `M${x - 0.5} 17.4V20.2H${x + 0.5}V17.4Z`).join(""),
+    true,
+  ),
 });
+
+/* ------------------------------------------------------------------ violin */
+
+const violinBody =
+  "M12 8.6C10.1 8.6 8.7 9.9 8.7 11.5C8.7 12.4 9.4 12.8 9.6 13.4L9.9 13.6C8.6 14.4 7.3 15.2 7.3 16.7C7.3 19.3 9.4 20.7 12 20.7C14.6 20.7 16.7 19.3 16.7 16.7C16.7 15.2 15.4 14.4 14.1 13.6L14.4 13.4C14.6 12.8 15.3 12.4 15.3 11.5C15.3 9.9 13.9 8.6 12 8.6Z";
 
 export const violin = createIcon({
   name: "instrument-violin",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<path d="M12 2 C10 2 8 4 9 7 C8 8 6 9 6 12 C6 15 8 18 10 19 L12 22 L14 19 C16 18 18 15 18 12 C18 9 16 8 15 7 C16 4 14 2 12 2Z"/><path d="M9 11 Q8 12 9 13"/><path d="M15 11 Q16 12 15 13"/><line x1="12" y1="2" x2="12" y2="4"/>',
+    strokePath(violinBody) +
+    strokePath("M10.1 15.2C9.7 16 9.9 16.9 10.3 17.6", 1.8) +
+    strokePath("M13.9 15.2C14.3 16 14.1 16.9 13.7 17.6", 1.8) +
+    line(11, 8.6, 11, 6.6) +
+    line(13, 8.6, 13, 6.6) +
+    strokePath("M11 6.6L10.7 5.2H13.3L13 6.6") +
+    circleStroke(12, 4.1, 1.15),
 });
 
 export const violinFilled = createIcon({
   name: "instrument-violin-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<path ${S} d="M12 2 C10 2 8 4 9 7 C8 8 6 9 6 12 C6 15 8 18 10 19 L12 22 L14 19 C16 18 18 15 18 12 C18 9 16 8 15 7 C16 4 14 2 12 2Z"/><path ${S} d="M9 11 Q8 12 9 13"/><path ${S} d="M15 11 Q16 12 15 13"/><line ${S} x1="12" y1="2" x2="12" y2="4"/>`,
+  svgContent:
+    solidPath(
+      violinBody +
+        "M10.1 15.2C9.7 16 9.9 16.9 10.3 17.6C10.6 16.9 10.4 16 10.1 15.2Z" +
+        "M13.9 15.2C14.3 16 14.1 16.9 13.7 17.6C13.4 16.9 13.6 16 13.9 15.2Z",
+      true,
+    ) +
+    solidBox(10.9, 6.2, 2.2, 2.6) +
+    solidPath("M11 6.6L10.6 4.8H13.4L13 6.6Z") +
+    solidPath(
+      "M10.85 4.1a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0Z" + circleCut(12, 4.1, 0.5),
+      true,
+    ),
 });
+
+/* -------------------------------------------------------------------- drum */
 
 export const drum = createIcon({
   name: "instrument-drum",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<ellipse cx="12" cy="14" rx="9" ry="5"/><line x1="3" y1="14" x2="3" y2="10"/><line x1="21" y1="14" x2="21" y2="10"/><ellipse cx="12" cy="10" rx="9" ry="5"/><line x1="8" y1="4" x2="12" y2="9"/><line x1="16" y1="4" x2="12" y2="9"/>',
+    ellipseStroke(12, 7.6, 8, 2.4) +
+    strokePath("M4 17.6A8 2.4 0 0 0 20 17.6") +
+    line(4, 7.6, 4, 17.6) +
+    line(20, 7.6, 20, 17.6) +
+    line(6.8, 9.4, 6.8, 19.4, 1.8) +
+    line(17.2, 9.4, 17.2, 19.4, 1.8),
 });
 
 export const drumFilled = createIcon({
   name: "instrument-drum-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<ellipse ${S} cx="12" cy="14" rx="9" ry="5"/><line ${S} x1="3" y1="14" x2="3" y2="10"/><line ${S} x1="21" y1="14" x2="21" y2="10"/><ellipse ${S} cx="12" cy="10" rx="9" ry="5"/><line ${S} x1="8" y1="4" x2="12" y2="9"/><line ${S} x1="16" y1="4" x2="12" y2="9"/>`,
+  svgContent: solidPath(
+    "M4 7.6V17.6A8 2.4 0 0 0 20 17.6V7.6A8 2.4 0 0 0 4 7.6Z" +
+      "M6.1 7.6a5.9 1.4 0 1 0 11.8 0a5.9 1.4 0 1 0 -11.8 0Z" +
+      "M6.3 9.6h1V17.4h-1Z" +
+      "M16.7 9.6h1V17.4h-1Z",
+    true,
+  ),
 });
+
+/* ----------------------------------------------------------------- trumpet */
 
 export const trumpet = createIcon({
   name: "instrument-trumpet",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<path d="M2 12 L10 12"/><circle cx="10" cy="10" r="1.5"/><circle cx="13" cy="10" r="1.5"/><circle cx="16" cy="10" r="1.5"/><path d="M10 8 L10 6 L16 6 L16 8"/><path d="M16 12 L19 12 Q22 12 22 15 Q22 18 19 18 L15 18"/><path d="M10 12 L10 14 L15 18"/>',
+    box(2.4, 12.1, 11.4, 3, 1.5) +
+    line(4.8, 12.1, 4.8, 15.1, 1.8) +
+    strokePath("M13.8 12.1C16 11.3 18.2 9.5 19.6 7.3") +
+    strokePath("M13.8 15.1C16 15.9 18.2 17.7 19.6 19.9") +
+    strokePath("M19.6 7.3A1.4 6.3 0 0 1 19.6 19.9A1.4 6.3 0 0 1 19.6 7.3Z") +
+    box(5.9, 9.5, 1.5, 2.6, 0.75) +
+    box(8.9, 9.5, 1.5, 2.6, 0.75) +
+    box(11.9, 9.5, 1.5, 2.6, 0.75),
 });
 
 export const trumpetFilled = createIcon({
   name: "instrument-trumpet-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<path ${S} d="M2 12 L10 12"/><circle ${S} cx="10" cy="10" r="1.5"/><circle ${S} cx="13" cy="10" r="1.5"/><circle ${S} cx="16" cy="10" r="1.5"/><path ${S} d="M10 8 L10 6 L16 6 L16 8"/><path ${S} d="M16 12 L19 12 Q22 12 22 15 Q22 18 19 18 L15 18"/><path ${S} d="M10 12 L10 14 L15 18"/>`,
+  svgContent:
+    solidBox(2.4, 12.1, 11.4, 3, 1.5) +
+    solidBox(5.9, 9.3, 1.5, 3.2, 0.75) +
+    solidBox(8.9, 9.3, 1.5, 3.2, 0.75) +
+    solidBox(11.9, 9.3, 1.5, 3.2, 0.75) +
+    solidPath(
+      "M13.8 12.1C16 11.3 18.2 9.5 19.6 7.3A1.4 6.3 0 0 1 19.6 19.9C18.2 17.7 16 15.9 13.8 15.1Z",
+    ),
 });
+
+/* --------------------------------------------------------------- saxophone */
+
+const saxBody =
+  "M15.6 3.2H17.8L18.8 4.8V13.6A5.2 5.2 0 0 1 8.4 13.6L8.54 12.18L3.81 6.3A2.9 2 -26.7 0 1 8.99 3.7L10.86 11.02L11 13.6A2.6 2.6 0 0 0 16.2 13.6V4.8Z";
 
 export const saxophone = createIcon({
   name: "instrument-saxophone",
   category: "instrument",
   variant: "outline",
-  svgContent:
-    '<path d="M13 3 L15 3 Q17 3 17 5 L17 15 Q17 20 12 20 Q7 20 7 15 Q7 12 10 11"/><path d="M10 11 L10 5 Q10 3 12 3 L13 3"/><path d="M7 16 Q5 18 5 20 L8 20"/><circle cx="14" cy="8" r="1"/><circle cx="14" cy="11" r="1"/><circle cx="14" cy="14" r="1"/>',
+  svgContent: strokePath(saxBody) + circleSolid(17.5, 9.2, 0.6) + circleSolid(17.5, 11.8, 0.6),
 });
 
 export const saxophoneFilled = createIcon({
   name: "instrument-saxophone-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<path ${S} d="M13 3 L15 3 Q17 3 17 5 L17 15 Q17 20 12 20 Q7 20 7 15 Q7 12 10 11"/><path ${S} d="M10 11 L10 5 Q10 3 12 3 L13 3"/><path ${S} d="M7 16 Q5 18 5 20 L8 20"/><circle cx="14" cy="8" r="1"/><circle cx="14" cy="11" r="1"/><circle cx="14" cy="14" r="1"/>`,
+  svgContent: solidPath(saxBody + circleCut(17.5, 9.2, 0.6) + circleCut(17.5, 11.8, 0.6), true),
 });
+
+/* ------------------------------------------------------------------- flute */
 
 export const flute = createIcon({
   name: "instrument-flute",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<line x1="2" y1="12" x2="22" y2="12"/><circle cx="6" cy="12" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="14" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/><path d="M2 10 L2 14 Q3 15 4 14 L4 10 Q3 9 2 10Z"/>',
+    box(2.6, 10.4, 18.8, 3.2, 1.6) +
+    line(5.4, 10.4, 5.4, 13.6) +
+    circleStroke(9.4, 12, 1.1, 1.6) +
+    circleStroke(13, 12, 1.1, 1.6) +
+    circleStroke(16.6, 12, 1.1, 1.6),
 });
 
 export const fluteFilled = createIcon({
   name: "instrument-flute-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<line ${S} x1="2" y1="12" x2="22" y2="12"/><circle cx="6" cy="12" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="14" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/><path d="M2 10 L2 14 Q3 15 4 14 L4 10 Q3 9 2 10Z"/>`,
+  svgContent: solidPath(
+    roundRect(2.6, 10.4, 18.8, 3.2, 1.6) +
+      circleCut(9.4, 12, 1.1) +
+      circleCut(13, 12, 1.1) +
+      circleCut(16.6, 12, 1.1),
+    true,
+  ),
 });
+
+/* -------------------------------------------------------------------- harp */
 
 export const harp = createIcon({
   name: "instrument-harp",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<path d="M5 20 L5 6 Q5 2 10 2 Q16 2 18 8"/><line x1="5" y1="20" x2="18" y2="20"/><line x1="18" y1="8" x2="18" y2="20"/><line x1="8" y1="5" x2="8" y2="20"/><line x1="11" y1="3" x2="11" y2="20"/><line x1="14" y1="4" x2="14" y2="20"/><line x1="17" y1="7" x2="17" y2="20"/>',
+    line(5.6, 4.8, 5.6, 20.2) +
+    strokePath("M5.6 4.8C9.2 3.6 14.2 5.2 17.8 9.4") +
+    strokePath("M17.8 9.4L7.2 20.2") +
+    line(4.4, 20.2, 8.4, 20.2) +
+    line(9.2, 4.6, 9.2, 18.2, 1.6) +
+    line(12.4, 5.3, 12.4, 14.9, 1.6) +
+    line(15.6, 7.4, 15.6, 11.6, 1.6),
 });
 
 export const harpFilled = createIcon({
   name: "instrument-harp-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<path ${S} d="M5 20 L5 6 Q5 2 10 2 Q16 2 18 8"/><line ${S} x1="5" y1="20" x2="18" y2="20"/><line ${S} x1="18" y1="8" x2="18" y2="20"/><line ${S} x1="8" y1="5" x2="8" y2="20"/><line ${S} x1="11" y1="3" x2="11" y2="20"/><line ${S} x1="14" y1="4" x2="14" y2="20"/><line ${S} x1="17" y1="7" x2="17" y2="20"/>`,
+  svgContent:
+    solidBox(4.6, 4.6, 2.2, 15.8, 1.1) +
+    solidBox(3.4, 19.2, 5.4, 2.2, 1.1) +
+    strokePath("M5.7 5.8C9.3 4.6 14.3 6.2 17.8 10.4", 3) +
+    strokePath("M17.8 10.4L7.4 21", 3) +
+    solidBox(8.5, 5, 1.5, 13.6) +
+    solidBox(11.7, 5.7, 1.5, 9.6) +
+    solidBox(14.9, 7.6, 1.5, 4.2),
 });
+
+/* ---------------------------------------------------------------- drum kit */
 
 export const drumKit = createIcon({
   name: "instrument-drum-kit",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<ellipse cx="9" cy="13" rx="5" ry="3"/><line x1="4" y1="13" x2="4" y2="10"/><line x1="14" y1="13" x2="14" y2="10"/><ellipse cx="9" cy="10" rx="5" ry="3"/><ellipse cx="18" cy="16" rx="3" ry="2"/><line x1="15" y1="16" x2="15" y2="14"/><line x1="21" y1="16" x2="21" y2="14"/><ellipse cx="18" cy="14" rx="3" ry="2"/><line x1="9" y1="7" x2="7" y2="3"/><line x1="9" y1="7" x2="11" y2="3"/>',
+    circleStroke(8.4, 14.8, 4.8) +
+    circleStroke(8.4, 14.8, 3.9, 1.3) +
+    `<ellipse cx="17.2" cy="5.4" rx="3.7" ry="0.8" transform="rotate(-12 17.2 5.4)" fill="none" stroke="currentColor" stroke-width="1.8"/>` +
+    line(17.2, 6.2, 17.2, 13.6) +
+    ellipseStroke(18, 15, 3.1, 1.1, 1.8) +
+    line(14.9, 15, 14.9, 17.8) +
+    line(21.1, 15, 21.1, 17.8) +
+    strokePath("M14.9 17.8A3.1 1.1 0 0 0 21.1 17.8"),
 });
 
 export const drumKitFilled = createIcon({
   name: "instrument-drum-kit-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<ellipse ${S} cx="9" cy="13" rx="5" ry="3"/><line ${S} x1="4" y1="13" x2="4" y2="10"/><line ${S} x1="14" y1="13" x2="14" y2="10"/><ellipse ${S} cx="9" cy="10" rx="5" ry="3"/><ellipse ${S} cx="18" cy="16" rx="3" ry="2"/><line ${S} x1="15" y1="16" x2="15" y2="14"/><line ${S} x1="21" y1="16" x2="21" y2="14"/><ellipse ${S} cx="18" cy="14" rx="3" ry="2"/><line ${S} x1="9" y1="7" x2="7" y2="3"/><line ${S} x1="9" y1="7" x2="11" y2="3"/>`,
+  svgContent:
+    solidPath(
+      `M8.4 10A4.8 4.8 0 1 0 8.4 19.6A4.8 4.8 0 1 0 8.4 10Z${circleCut(8.4, 14.8, 3.5)}`,
+      true,
+    ) +
+    solidPath(
+      "M13.5 5.4a3.7 0.8 0 1 0 7.4 0a3.7 0.8 0 1 0 -7.4 0Z",
+      false,
+      "rotate(-12 17.2 5.4)",
+    ) +
+    solidPath("M16.9 5.4V13.6H17.5V5.4Z") +
+    solidPath(
+      "M14.9 15V17.8A3.1 1.1 0 0 0 21.1 17.8V15A3.1 1.1 0 0 0 14.9 15Z" + circleCut(18, 15, 1.6),
+      true,
+    ),
 });
+
+/* --------------------------------------------------------------- accordion */
+
+const buttonRows = [7.2, 10.4, 13.6, 16.8];
+
+const bellows = "M7.6 6.6L16.4 9.3L7.6 12L16.4 14.7L7.6 17.4";
 
 export const accordion = createIcon({
   name: "instrument-accordion",
   category: "instrument",
   variant: "outline",
   svgContent:
-    '<rect x="2" y="4" width="6" height="16" rx="1"/><rect x="16" y="4" width="6" height="16" rx="1"/><path d="M8 6 L16 6"/><path d="M8 9 L16 9"/><path d="M8 12 L16 12"/><path d="M8 15 L16 15"/><path d="M8 18 L16 18"/><circle cx="5" cy="8" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="16" r="1"/><circle cx="19" cy="8" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="19" cy="16" r="1"/>',
+    box(2.4, 4.6, 4.6, 14.8, 1.2) +
+    box(17, 4.6, 4.6, 14.8, 1.2) +
+    line(7, 5.4, 17, 5.4, 1.8) +
+    line(7, 18.6, 17, 18.6, 1.8) +
+    strokePath(bellows) +
+    buttonRows.map((y) => circleSolid(4.7, y, 0.8)).join("") +
+    buttonRows.map((y) => circleSolid(19.3, y, 0.8)).join(""),
 });
 
 export const accordionFilled = createIcon({
   name: "instrument-accordion-filled",
   category: "instrument",
   variant: "filled",
-  svgContent: `<rect ${S} x="2" y="4" width="6" height="16" rx="1"/><rect ${S} x="16" y="4" width="6" height="16" rx="1"/><path ${S} d="M8 6 L16 6"/><path ${S} d="M8 9 L16 9"/><path ${S} d="M8 12 L16 12"/><path ${S} d="M8 15 L16 15"/><path ${S} d="M8 18 L16 18"/><circle cx="5" cy="8" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="16" r="1"/><circle cx="19" cy="8" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="19" cy="16" r="1"/>`,
+  svgContent:
+    solidPath(
+      roundRect(2.4, 4.6, 4.6, 14.8, 1.2) +
+        roundRect(17, 4.6, 4.6, 14.8, 1.2) +
+        buttonRows.map((y) => circleCut(4.7, y, 0.8)).join("") +
+        buttonRows.map((y) => circleCut(19.3, y, 0.8)).join(""),
+      true,
+    ) +
+    solidPath(
+      "M7 5.6H17V18.4H7Z" +
+        "M7.1 6L16.9 8.7L7.1 11.4L16.9 14.1L7.1 16.8V17.6L16.9 14.9L7.1 12.2L16.9 9.5L7.1 6.8Z",
+      true,
+    ),
 });

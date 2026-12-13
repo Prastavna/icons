@@ -1,11 +1,15 @@
 import { createIcon } from "../../core/create-icon.ts";
+import { solidNotehead, staffLine } from "../../core/notation.ts";
 
 export const metronome = createIcon({
   name: "misc-metronome",
   category: "misc",
   variant: "outline",
   svgContent:
-    '<path d="M7 20 L10 4 L14 4 L17 20Z"/><line x1="12" y1="18" x2="16" y2="6"/><circle cx="16" cy="6" r="1.5"/>',
+    '<path d="M8.5 3.8 H15.5 L18.9 19.8 H5.1Z"/>' +
+    '<line x1="12" y1="18.6" x2="14.2" y2="3.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<circle cx="12.7" cy="13.6" r="1.8" fill="currentColor" stroke="none"/>' +
+    '<rect x="4.2" y="19.8" width="15.6" height="1.9" rx="0.6" fill="currentColor" stroke="none"/>',
 });
 
 export const metronomeFilled = createIcon({
@@ -13,7 +17,10 @@ export const metronomeFilled = createIcon({
   category: "misc",
   variant: "filled",
   svgContent:
-    '<path d="M6 20 L10 3 L14 3 L18 20Z"/><path d="M11.5 17 L15.5 6 L17 6.5 L13 17.5Z"/><circle cx="16" cy="5.5" r="2"/>',
+    '<path fill-rule="evenodd" d="M8.1 3.4 H15.9 L19.3 20 H4.7Z M9.9 6.6 H14.1 L16.9 17.8 H7.1Z"/>' +
+    '<line x1="12" y1="18.8" x2="14.3" y2="3.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<circle cx="12.75" cy="13.8" r="1.95" fill="currentColor" stroke="none"/>' +
+    '<rect x="3.8" y="19.8" width="16.4" height="2" rx="0.6" fill="currentColor" stroke="none"/>',
 });
 
 export const tuningFork = createIcon({
@@ -21,7 +28,9 @@ export const tuningFork = createIcon({
   category: "misc",
   variant: "outline",
   svgContent:
-    '<path d="M8 3 L8 12 C8 15, 12 15, 12 12"/><path d="M16 3 L16 12 C16 15, 12 15, 12 12"/><line x1="12" y1="12" x2="12" y2="21"/>',
+    '<path d="M8.2 4.4 V10.4 C8.2 12.6 15.8 12.6 15.8 10.4 V4.4"/>' +
+    '<line x1="12" y1="12.7" x2="12" y2="17.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<rect x="8.5" y="18.2" width="7" height="1.9" rx="0.7" fill="currentColor" stroke="none"/>',
 });
 
 export const tuningForkFilled = createIcon({
@@ -29,44 +38,54 @@ export const tuningForkFilled = createIcon({
   category: "misc",
   variant: "filled",
   svgContent:
-    '<path d="M7 3 L9 3 L9 12 C9 14, 11 14, 11 12 L11 21 L13 21 L13 12 C13 14, 15 14, 15 12 L15 3 L17 3 L17 12 C17 16, 13 17, 13 15 L13 21 L11 21 L11 15 C11 17, 7 16, 7 12Z"/>',
+    '<path d="M7.2 4.4 H9.2 V10.4 C9.2 12.6 14.8 12.6 14.8 10.4 V4.4 H16.8 V10.8 C16.8 14.2 13.9 15.2 13.1 15.35 V17.9 H15.5 V20.1 H8.5 V17.9 H10.9 V15.35 C10.1 15.2 7.2 14.2 7.2 10.8Z"/>',
 });
+
+const staffYs = [5, 8.5, 12, 15.5, 19];
 
 export const staff = createIcon({
   name: "misc-staff",
   category: "misc",
   variant: "outline",
-  svgContent:
-    '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="3" y1="13" x2="21" y2="13"/><line x1="3" y1="16.5" x2="21" y2="16.5"/><line x1="3" y1="20" x2="21" y2="20"/>',
+  svgContent: staffYs.map((y) => staffLine(y, 3, 21)).join(""),
 });
 
 export const staffFilled = createIcon({
   name: "misc-staff-filled",
   category: "misc",
   variant: "filled",
-  svgContent:
-    '<rect x="3" y="5.5" width="18" height="1"/><rect x="3" y="9" width="18" height="1"/><rect x="3" y="12.5" width="18" height="1"/><rect x="3" y="16" width="18" height="1"/><rect x="3" y="19.5" width="18" height="1"/>',
+  svgContent: staffYs
+    .map(
+      (y) =>
+        `<rect x="3" y="${(y - 0.95).toFixed(2)}" width="18" height="1.9" rx="0.5" fill="currentColor" stroke="none"/>`,
+    )
+    .join(""),
 });
 
 export const ledgerLine = createIcon({
   name: "misc-ledger-line",
   category: "misc",
   variant: "outline",
-  svgContent: '<line x1="6" y1="12" x2="18" y2="12"/>',
+  svgContent:
+    '<line x1="5.5" y1="12" x2="18.5" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+    solidNotehead({ cx: 12, cy: 12, rx: 4, ry: 3 }),
 });
 
 export const ledgerLineFilled = createIcon({
   name: "misc-ledger-line-filled",
   category: "misc",
   variant: "filled",
-  svgContent: '<rect x="6" y="11" width="12" height="2"/>',
+  svgContent:
+    '<rect x="4.8" y="10.8" width="14.4" height="2.4" rx="0.6" fill="currentColor" stroke="none"/>' +
+    solidNotehead({ cx: 12, cy: 12, rx: 4.3, ry: 3.2 }),
 });
 
 export const brace = createIcon({
   name: "misc-brace",
   category: "misc",
   variant: "outline",
-  svgContent: '<path d="M16 3 C10 3, 14 10, 8 12 C14 14, 10 21, 16 21"/>',
+  svgContent:
+    '<path d="M15.9 3.2 C13.2 3.2 12.2 4.8 12.2 7.2 V9.6 C12.2 11.2 11.4 12 9 12 C11.4 12 12.2 12.8 12.2 14.4 V16.8 C12.2 19.2 13.2 20.8 15.9 20.8"/>',
 });
 
 export const braceFilled = createIcon({
@@ -74,19 +93,19 @@ export const braceFilled = createIcon({
   category: "misc",
   variant: "filled",
   svgContent:
-    '<path d="M17 3 C10 3, 15 9, 8 11 L8 13 C15 15, 10 21, 17 21 L15 21 C10 21, 13 15, 7 12 C13 9, 10 3, 15 3Z"/>',
+    '<path d="M15.9 3.8 C13.4 3.8 12.2 5.3 12.2 7.4 V9.6 C12.2 11.2 11.4 12 9 12 C11.4 12 12.2 12.8 12.2 14.4 V16.6 C12.2 18.7 13.4 20.2 15.9 20.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const bracket = createIcon({
   name: "misc-bracket",
   category: "misc",
   variant: "outline",
-  svgContent: '<polyline points="16,3 8,3 8,21 16,21"/>',
+  svgContent: '<polyline points="15.7,3.2 8.2,3.2 8.2,20.8 15.7,20.8"/>',
 });
 
 export const bracketFilled = createIcon({
   name: "misc-bracket-filled",
   category: "misc",
   variant: "filled",
-  svgContent: '<path d="M16,2 L7,2 L7,22 L16,22 L16,20 L9,20 L9,4 L16,4Z"/>',
+  svgContent: '<path d="M16.6 3 H7.2 V21 H16.6 V18.4 H9.8 V5.6 H16.6Z"/>',
 });

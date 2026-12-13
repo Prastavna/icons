@@ -1,25 +1,11 @@
 import { createIcon } from "../../core/create-icon.ts";
 
-export const up = createIcon({
-  name: "bow-up",
-  category: "bow",
-  variant: "outline",
-  svgContent: '<polyline points="6,20 12,4 18,20"/>',
-});
-
-export const upFilled = createIcon({
-  name: "bow-up-filled",
-  category: "bow",
-  variant: "filled",
-  svgContent: '<polygon points="5,20 12,3 19,20 16,20 12,8 8,20"/>',
-});
-
+// Down-bow: a square bracket over the note, opening downward.
 export const down = createIcon({
   name: "bow-down",
   category: "bow",
   variant: "outline",
-  svgContent:
-    '<rect x="5" y="4" width="14" height="4"/><line x1="5" y1="8" x2="5" y2="20"/><line x1="19" y1="8" x2="19" y2="20"/>',
+  svgContent: '<polyline points="4,19.6 4,4.4 20,4.4 20,19.6"/>',
 });
 
 export const downFilled = createIcon({
@@ -27,5 +13,20 @@ export const downFilled = createIcon({
   category: "bow",
   variant: "filled",
   svgContent:
-    '<rect x="4" y="4" width="16" height="4"/><rect x="4" y="8" width="2" height="12"/><rect x="18" y="8" width="2" height="12"/>',
+    '<path d="M3.2 20 V5.4 A1.2 1.2 0 0 1 4.4 4.2 H19.6 A1.2 1.2 0 0 1 20.8 5.4 V20 H17.4 V7.6 H6.6 V20Z"/>',
+});
+
+// Up-bow: a V chevron under the note.
+export const up = createIcon({
+  name: "bow-up",
+  category: "bow",
+  variant: "outline",
+  svgContent: '<polyline points="4.6,5 12,19.4 19.4,5"/>',
+});
+
+export const upFilled = createIcon({
+  name: "bow-up-filled",
+  category: "bow",
+  variant: "filled",
+  svgContent: '<polygon points="3.4,4.4 7,4.4 12,13.5 17,4.4 20.6,4.4 13.7,19.6 10.3,19.6"/>',
 });
