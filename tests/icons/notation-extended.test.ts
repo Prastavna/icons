@@ -27,39 +27,39 @@ import {
 } from "../../src/icons/notation-extended/index.ts";
 
 const outlineIcons = [
-  { icon: breathMark, name: "notation-extended-breath-mark" },
-  { icon: caesura, name: "notation-extended-caesura" },
-  { icon: glissando, name: "notation-extended-glissando" },
-  { icon: arpeggio, name: "notation-extended-arpeggio" },
-  { icon: portamento, name: "notation-extended-portamento" },
-  { icon: vibrato, name: "notation-extended-vibrato" },
-  { icon: harmonics, name: "notation-extended-harmonics" },
-  { icon: snapPizzicato, name: "notation-extended-snap-pizzicato" },
-  { icon: bartokPizzicato, name: "notation-extended-bartok-pizzicato" },
-  { icon: colLegno, name: "notation-extended-col-legno" },
-  { icon: sulPonticello, name: "notation-extended-sul-ponticello" },
-  { icon: trillExtended, name: "notation-extended-trill-extended" },
+  { icon: breathMark, name: "notation-breath-mark" },
+  { icon: caesura, name: "notation-caesura" },
+  { icon: glissando, name: "notation-glissando" },
+  { icon: arpeggio, name: "notation-arpeggio" },
+  { icon: portamento, name: "notation-portamento" },
+  { icon: vibrato, name: "notation-vibrato" },
+  { icon: harmonics, name: "notation-harmonics" },
+  { icon: snapPizzicato, name: "notation-snap-pizzicato" },
+  { icon: bartokPizzicato, name: "notation-bartok-pizzicato" },
+  { icon: colLegno, name: "notation-col-legno" },
+  { icon: sulPonticello, name: "notation-sul-ponticello" },
+  { icon: trillExtended, name: "notation-trill-extended" },
 ];
 
 const filledIcons = [
-  { icon: breathMarkFilled, name: "notation-extended-breath-mark-filled" },
-  { icon: caesuraFilled, name: "notation-extended-caesura-filled" },
-  { icon: glissandoFilled, name: "notation-extended-glissando-filled" },
-  { icon: arpeggioFilled, name: "notation-extended-arpeggio-filled" },
-  { icon: portamentoFilled, name: "notation-extended-portamento-filled" },
-  { icon: vibratoFilled, name: "notation-extended-vibrato-filled" },
-  { icon: harmonicsFilled, name: "notation-extended-harmonics-filled" },
-  { icon: snapPizzicatoFilled, name: "notation-extended-snap-pizzicato-filled" },
-  { icon: bartokPizzicatoFilled, name: "notation-extended-bartok-pizzicato-filled" },
-  { icon: colLegnoFilled, name: "notation-extended-col-legno-filled" },
-  { icon: sulPonticelloFilled, name: "notation-extended-sul-ponticello-filled" },
-  { icon: trillExtendedFilled, name: "notation-extended-trill-extended-filled" },
+  { icon: breathMarkFilled, name: "notation-breath-mark-filled" },
+  { icon: caesuraFilled, name: "notation-caesura-filled" },
+  { icon: glissandoFilled, name: "notation-glissando-filled" },
+  { icon: arpeggioFilled, name: "notation-arpeggio-filled" },
+  { icon: portamentoFilled, name: "notation-portamento-filled" },
+  { icon: vibratoFilled, name: "notation-vibrato-filled" },
+  { icon: harmonicsFilled, name: "notation-harmonics-filled" },
+  { icon: snapPizzicatoFilled, name: "notation-snap-pizzicato-filled" },
+  { icon: bartokPizzicatoFilled, name: "notation-bartok-pizzicato-filled" },
+  { icon: colLegnoFilled, name: "notation-col-legno-filled" },
+  { icon: sulPonticelloFilled, name: "notation-sul-ponticello-filled" },
+  { icon: trillExtendedFilled, name: "notation-trill-extended-filled" },
 ];
 
 describe("notation-extended icons — outline", () => {
   test.each(outlineIcons)("$name has correct metadata", ({ icon, name }) => {
     expect(icon.iconName).toBe(name);
-    expect(icon.category).toBe("notation-extended");
+    expect(icon.category).toBe("notation");
     expect(icon.variant).toBe("outline");
     expect(icon.viewBox).toBe("0 0 24 24");
   });
@@ -76,7 +76,7 @@ describe("notation-extended icons — outline", () => {
 describe("notation-extended icons — filled", () => {
   test.each(filledIcons)("$name has correct metadata", ({ icon, name }) => {
     expect(icon.iconName).toBe(name);
-    expect(icon.category).toBe("notation-extended");
+    expect(icon.category).toBe("notation");
     expect(icon.variant).toBe("filled");
     expect(icon.viewBox).toBe("0 0 24 24");
   });

@@ -59,7 +59,7 @@ const filledIcons = [
 describe("time icons — outline", () => {
   test.each(outlineIcons)("$name has correct metadata", ({ icon, name }) => {
     expect(icon.iconName).toBe(name);
-    expect(icon.category).toBe("time");
+    expect(icon.category).toBe("time-signature");
     expect(icon.variant).toBe("outline");
     expect(icon.viewBox).toBe("0 0 24 24");
   });
@@ -76,7 +76,7 @@ describe("time icons — outline", () => {
 describe("time icons — filled", () => {
   test.each(filledIcons)("$name has correct metadata", ({ icon, name }) => {
     expect(icon.iconName).toBe(name);
-    expect(icon.category).toBe("time");
+    expect(icon.category).toBe("time-signature");
     expect(icon.variant).toBe("filled");
     expect(icon.viewBox).toBe("0 0 24 24");
   });

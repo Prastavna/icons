@@ -264,10 +264,10 @@ export const tomHigh = createIcon({
   category: "percussion",
   variant: "outline",
   svgContent:
-    circleStroke(9.2, 6.8, 4.2) +
-    circleStroke(9.2, 6.8, 3.0, 1.6) +
-    line(12.6, 5.2, 18.0, 3.0, 1.7) +
-    circleSolid(18.8, 3.0, 0.9),
+    circleStroke(9.4, 8.2, 4.8) +
+    circleStroke(9.4, 8.2, 3.5, 1.6) +
+    line(13.6, 6.9, 18.4, 4.2, 1.7) +
+    circleSolid(19.0, 4.0, 1.0),
 });
 
 export const tomHighFilled = createIcon({

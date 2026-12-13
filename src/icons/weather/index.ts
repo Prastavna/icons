@@ -62,19 +62,23 @@ export const cloudRainFilled = createIcon({
   svgContent: `<path ${S} d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/><line ${S} x1="8" x2="8.01" y1="19" y2="19"/><line ${S} x1="8" x2="8.01" y1="23" y2="23"/><line ${S} x1="12" x2="12.01" y1="21" y2="21"/><line ${S} x1="12" x2="12.01" y1="17" y2="17"/><line ${S} x1="16" x2="16.01" y1="19" y2="19"/><line ${S} x1="16" x2="16.01" y1="23" y2="23"/>`,
 });
 
+const snowFlakeMark = (cx: number, cy: number): string =>
+  `<path d="M${cx} ${cy - 1.3}v2.6M${cx - 1.15} ${cy - 0.65}l2.3 1.3M${cx - 1.15} ${cy + 0.65}l2.3-1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`;
+
+const snow = snowFlakeMark(8, 20.5) + snowFlakeMark(12, 22) + snowFlakeMark(16, 20.5);
+
 export const cloudSnow = createIcon({
   name: "cloud-snow",
   category: "weather",
   variant: "outline",
-  svgContent:
-    '<path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/><line x1="8" x2="8.01" y1="19" y2="19"/><line x1="8" x2="8.01" y1="23" y2="23"/><line x1="12" x2="12.01" y1="21" y2="21"/><line x1="12" x2="12.01" y1="17" y2="17"/><line x1="16" x2="16.01" y1="19" y2="19"/><line x1="16" x2="16.01" y1="23" y2="23"/>',
+  svgContent: '<path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/>' + snow,
 });
 
 export const cloudSnowFilled = createIcon({
   name: "cloud-snow-filled",
   category: "weather",
   variant: "filled",
-  svgContent: `<path ${S} d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/><line ${S} x1="8" x2="8.01" y1="19" y2="19"/><line ${S} x1="8" x2="8.01" y1="23" y2="23"/><line ${S} x1="12" x2="12.01" y1="21" y2="21"/><line ${S} x1="12" x2="12.01" y1="17" y2="17"/><line ${S} x1="16" x2="16.01" y1="19" y2="19"/><line ${S} x1="16" x2="16.01" y1="23" y2="23"/>`,
+  svgContent: `<path ${S} d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/>` + snow,
 });
 
 export const wind = createIcon({

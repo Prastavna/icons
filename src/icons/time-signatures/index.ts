@@ -127,21 +127,21 @@ const commonBand = "M16.9 7.7 A6.2 7 0 1 0 16.9 16.3 L14.4 14.2 A3 3.6 0 1 1 14.
 
 export const common = createIcon({
   name: "time-common",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(commonArc, 2),
 });
 
 export const commonFilled = createIcon({
   name: "time-common-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: solid(commonBand),
 });
 
 export const cut = createIcon({
   name: "time-cut",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent:
     stroked(commonArc, 2) +
@@ -150,7 +150,7 @@ export const cut = createIcon({
 
 export const cutFilled = createIcon({
   name: "time-cut-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent:
     solid(commonBand) +
@@ -159,70 +159,70 @@ export const cutFilled = createIcon({
 
 export const fourFour = createIcon({
   name: "time-four-four",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(dig(NUM_TOP, fourSkeleton)) + stroked(dig(DEN_TOP, fourSkeleton)),
 });
 
 export const fourFourFilled = createIcon({
   name: "time-four-four-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: fourSolid(NUM_FILL_TOP) + fourSolid(DEN_FILL_TOP),
 });
 
 export const threeFour = createIcon({
   name: "time-three-four",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(dig(NUM_TOP, threeSkeleton)) + stroked(dig(DEN_TOP, fourSkeleton)),
 });
 
 export const threeFourFilled = createIcon({
   name: "time-three-four-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: threeSolid(NUM_FILL_TOP) + fourSolid(DEN_FILL_TOP),
 });
 
 export const sixEight = createIcon({
   name: "time-six-eight",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(dig(NUM_TOP, sixSkeleton)) + eightOutline(DEN_TOP),
 });
 
 export const sixEightFilled = createIcon({
   name: "time-six-eight-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: sixSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
 });
 
 export const twoFour = createIcon({
   name: "time-two-four",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(dig(NUM_TOP, twoSkeleton)) + stroked(dig(DEN_TOP, fourSkeleton)),
 });
 
 export const twoFourFilled = createIcon({
   name: "time-two-four-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: twoSolid(NUM_FILL_TOP) + fourSolid(DEN_FILL_TOP),
 });
 
 export const twoTwo = createIcon({
   name: "time-two-two",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(dig(NUM_TOP, twoSkeleton)) + stroked(dig(DEN_TOP, twoSkeleton)),
 });
 
 export const twoTwoFilled = createIcon({
   name: "time-two-two-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: twoSolid(NUM_FILL_TOP) + twoSolid(DEN_FILL_TOP),
 });
@@ -293,63 +293,63 @@ const twoNarrowSolid = (top: number): string => {
 
 export const fiveFour = createIcon({
   name: "time-five-four",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(dig(NUM_TOP, fiveSkeleton)) + stroked(dig(DEN_TOP, fourSkeleton)),
 });
 
 export const fiveFourFilled = createIcon({
   name: "time-five-four-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: fiveSolid(NUM_FILL_TOP) + fourSolid(DEN_FILL_TOP),
 });
 
 export const threeEight = createIcon({
   name: "time-three-eight",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(dig(NUM_TOP, threeSkeleton)) + eightOutline(DEN_TOP),
 });
 
 export const threeEightFilled = createIcon({
   name: "time-three-eight-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: threeSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
 });
 
 export const sevenEight = createIcon({
   name: "time-seven-eight",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: stroked(dig(NUM_TOP, sevenSkeleton)) + eightOutline(DEN_TOP),
 });
 
 export const sevenEightFilled = createIcon({
   name: "time-seven-eight-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: sevenSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
 });
 
 export const nineEight = createIcon({
   name: "time-nine-eight",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent: nineOutline(NUM_TOP) + eightOutline(DEN_TOP),
 });
 
 export const nineEightFilled = createIcon({
   name: "time-nine-eight-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: nineSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
 });
 
 export const twelveEight = createIcon({
   name: "time-twelve-eight",
-  category: "time",
+  category: "time-signature",
   variant: "outline",
   svgContent:
     stroked(dig(NUM_TOP, oneNarrow)) + stroked(dig(NUM_TOP, twoNarrow)) + eightOutline(DEN_TOP),
@@ -357,7 +357,7 @@ export const twelveEight = createIcon({
 
 export const twelveEightFilled = createIcon({
   name: "time-twelve-eight-filled",
-  category: "time",
+  category: "time-signature",
   variant: "filled",
   svgContent: oneSolid(NUM_FILL_TOP) + twoNarrowSolid(NUM_FILL_TOP) + eightSolid(DEN_FILL_TOP),
 });

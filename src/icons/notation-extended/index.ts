@@ -46,8 +46,8 @@ const commaHead = (r: number, cy: number): string =>
   `<circle cx="12.9" cy="${cy}" r="${r}" ${solid}/>`;
 
 export const breathMark = createIcon({
-  name: "notation-extended-breath-mark",
-  category: "notation-extended",
+  name: "notation-breath-mark",
+  category: "notation",
   variant: "outline",
   svgContent:
     commaHead(1.5, 8.6) +
@@ -56,8 +56,8 @@ export const breathMark = createIcon({
 });
 
 export const breathMarkFilled = createIcon({
-  name: "notation-extended-breath-mark-filled",
-  category: "notation-extended",
+  name: "notation-breath-mark-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     commaHead(1.95, 8.6) +
@@ -66,8 +66,8 @@ export const breathMarkFilled = createIcon({
 });
 
 export const caesura = createIcon({
-  name: "notation-extended-caesura",
-  category: "notation-extended",
+  name: "notation-caesura",
+  category: "notation",
   variant: "outline",
   svgContent:
     `<line x1="11.2" y1="4.4" x2="7.6" y2="19.6" stroke="currentColor" stroke-width="${OUTLINE}" stroke-linecap="round"/>` +
@@ -75,8 +75,8 @@ export const caesura = createIcon({
 });
 
 export const caesuraFilled = createIcon({
-  name: "notation-extended-caesura-filled",
-  category: "notation-extended",
+  name: "notation-caesura-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     `<polygon points="9.6,4.2 12.2,4.2 8.6,19.8 6,19.8" ${solid}/>` +
@@ -84,8 +84,8 @@ export const caesuraFilled = createIcon({
 });
 
 export const glissando = createIcon({
-  name: "notation-extended-glissando",
-  category: "notation-extended",
+  name: "notation-glissando",
+  category: "notation",
   variant: "outline",
   svgContent:
     `<line x1="4.6" y1="19.4" x2="19.4" y2="6.9" stroke="currentColor" stroke-width="${OUTLINE}" stroke-linecap="round"/>` +
@@ -93,8 +93,8 @@ export const glissando = createIcon({
 });
 
 export const glissandoFilled = createIcon({
-  name: "notation-extended-glissando-filled",
-  category: "notation-extended",
+  name: "notation-glissando-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     `<polygon points="3.6,18.3 16.6,7.4 18.6,9.7 5.6,20.5" ${solid}/>` +
@@ -102,8 +102,8 @@ export const glissandoFilled = createIcon({
 });
 
 export const arpeggio = createIcon({
-  name: "notation-extended-arpeggio",
-  category: "notation-extended",
+  name: "notation-arpeggio",
+  category: "notation",
   variant: "outline",
   svgContent:
     `<path d="M12 20 C5.4 17.8 18.6 15.4 12 13.2 C5.4 10.8 18.6 8.6 12 7.2" ${stroke(OUTLINE)}/>` +
@@ -111,8 +111,8 @@ export const arpeggio = createIcon({
 });
 
 export const arpeggioFilled = createIcon({
-  name: "notation-extended-arpeggio-filled",
-  category: "notation-extended",
+  name: "notation-arpeggio-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     `<path d="M12 20 C3.4 17.6 20.6 15.4 12 13.2 C3.4 10.8 20.6 8.6 12 7.2" ${stroke(3.2)}/>` +
@@ -120,50 +120,50 @@ export const arpeggioFilled = createIcon({
 });
 
 export const portamento = createIcon({
-  name: "notation-extended-portamento",
-  category: "notation-extended",
+  name: "notation-portamento",
+  category: "notation",
   variant: "outline",
   svgContent: `<path d="M4.4 15.6 C7.8 9.9 14.2 8.9 19.6 10.8 C14.2 11.4 7.8 12.2 4.4 15.6 Z" ${stroke(2)}/>`,
 });
 
 export const portamentoFilled = createIcon({
-  name: "notation-extended-portamento-filled",
-  category: "notation-extended",
+  name: "notation-portamento-filled",
+  category: "notation",
   variant: "filled",
   svgContent: `<path d="M4 16.2 C7.6 9.4 14.4 8.2 20 10.8 C14.4 11.8 7.6 13.2 4 16.2 Z" ${solid}/>`,
 });
 
 export const vibrato = createIcon({
-  name: "notation-extended-vibrato",
-  category: "notation-extended",
+  name: "notation-vibrato",
+  category: "notation",
   variant: "outline",
   svgContent: `<path d="${wavePath(3.4, 12, 3.5, 2, 5)}" ${stroke(2)}/>`,
 });
 
 export const vibratoFilled = createIcon({
-  name: "notation-extended-vibrato-filled",
-  category: "notation-extended",
+  name: "notation-vibrato-filled",
+  category: "notation",
   variant: "filled",
   svgContent: `<path d="${wavePath(3.4, 12, 3.5, 2.2, 5)}" ${stroke(3)}/>`,
 });
 
 export const harmonics = createIcon({
-  name: "notation-extended-harmonics",
-  category: "notation-extended",
+  name: "notation-harmonics",
+  category: "notation",
   variant: "outline",
   svgContent: `<path d="M12 6.6 L18.2 12 L12 17.4 L5.8 12 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
 });
 
 export const harmonicsFilled = createIcon({
-  name: "notation-extended-harmonics-filled",
-  category: "notation-extended",
+  name: "notation-harmonics-filled",
+  category: "notation",
   variant: "filled",
   svgContent: `<path d="M12 5 L19.2 12 L12 19 L4.8 12 Z M12 8.9 L15.6 12 L12 15.1 L8.4 12 Z" fill-rule="evenodd" ${solid}/>`,
 });
 
 export const snapPizzicato = createIcon({
-  name: "notation-extended-snap-pizzicato",
-  category: "notation-extended",
+  name: "notation-snap-pizzicato",
+  category: "notation",
   variant: "outline",
   svgContent:
     `<circle cx="12" cy="15" r="4.8" fill="none" stroke="currentColor" stroke-width="2"/>` +
@@ -171,16 +171,16 @@ export const snapPizzicato = createIcon({
 });
 
 export const snapPizzicatoFilled = createIcon({
-  name: "notation-extended-snap-pizzicato-filled",
-  category: "notation-extended",
+  name: "notation-snap-pizzicato-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     ring(12, 15, 5.4, 2.7) + `<path d="M12 11.9 L12 7.4 C12 5.4 14 4.8 15 5.9" ${stroke(2.8)}/>`,
 });
 
 export const bartokPizzicato = createIcon({
-  name: "notation-extended-bartok-pizzicato",
-  category: "notation-extended",
+  name: "notation-bartok-pizzicato",
+  category: "notation",
   variant: "outline",
   svgContent:
     `<circle cx="12" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/>` +
@@ -188,16 +188,16 @@ export const bartokPizzicato = createIcon({
 });
 
 export const bartokPizzicatoFilled = createIcon({
-  name: "notation-extended-bartok-pizzicato-filled",
-  category: "notation-extended",
+  name: "notation-bartok-pizzicato-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     ring(12, 15, 5.5, 2.8) + `<rect x="10.65" y="4" width="2.7" height="7.3" rx="0.6" ${solid}/>`,
 });
 
 export const colLegno = createIcon({
-  name: "notation-extended-col-legno",
-  category: "notation-extended",
+  name: "notation-col-legno",
+  category: "notation",
   variant: "outline",
   svgContent:
     `<path d="M11.47 9.14 A4 4 0 1 0 11.47 15.26" fill="none" stroke="currentColor" stroke-width="${OUTLINE}" stroke-linecap="round"/>` +
@@ -205,8 +205,8 @@ export const colLegno = createIcon({
 });
 
 export const colLegnoFilled = createIcon({
-  name: "notation-extended-col-legno-filled",
-  category: "notation-extended",
+  name: "notation-col-legno-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     `<path d="M11.86 8.68 A4.6 4.6 0 1 0 11.86 15.72 L10.31 13.89 A2.2 2.2 0 1 1 10.31 10.52 Z" ${solid}/>` +
@@ -216,8 +216,8 @@ export const colLegnoFilled = createIcon({
 const bridge = "M4.9 19.6 C5.3 13.6 7.8 8.8 12 8.8 C16.2 8.8 18.7 13.6 19.1 19.6";
 
 export const sulPonticello = createIcon({
-  name: "notation-extended-sul-ponticello",
-  category: "notation-extended",
+  name: "notation-sul-ponticello",
+  category: "notation",
   variant: "outline",
   svgContent:
     `<line x1="3.8" y1="6.6" x2="20.2" y2="6.6" stroke="currentColor" stroke-width="${OUTLINE}" stroke-linecap="round"/>` +
@@ -225,8 +225,8 @@ export const sulPonticello = createIcon({
 });
 
 export const sulPonticelloFilled = createIcon({
-  name: "notation-extended-sul-ponticello-filled",
-  category: "notation-extended",
+  name: "notation-sul-ponticello-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     `<rect x="3.4" y="5.5" width="17.2" height="2.4" rx="0.7" ${solid}/>` +
@@ -236,8 +236,8 @@ export const sulPonticelloFilled = createIcon({
 const trillWave = wavePath(12.4, 13.4, 2, 1.15, 4);
 
 export const trillExtended = createIcon({
-  name: "notation-extended-trill-extended",
-  category: "notation-extended",
+  name: "notation-trill-extended",
+  category: "notation",
   variant: "outline",
   svgContent:
     `<line x1="4" y1="7.8" x2="4" y2="15.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>` +
@@ -247,8 +247,8 @@ export const trillExtended = createIcon({
 });
 
 export const trillExtendedFilled = createIcon({
-  name: "notation-extended-trill-extended-filled",
-  category: "notation-extended",
+  name: "notation-trill-extended-filled",
+  category: "notation",
   variant: "filled",
   svgContent:
     `<rect x="3" y="7.4" width="2.8" height="8.8" rx="0.6" ${solid}/>` +
