@@ -13,8 +13,14 @@ adapted from third-party open-source projects. Their licenses are reproduced in
 - Used by: Editor, Security, Devices, Layout, Transport, Health, Nature, Gaming,
   Math, Status, Users, Food, Education, Buildings, Currency, Animals, Astronomy,
   Business, Cloud, Design, Electrical, Gestures, Holidays, Home, Legal and
-  Government, Letters, Mood, Numbers, Photography, Science, Sports, Tools, and
-  Vehicles icon categories.
+  Government, Letters, Mood, Numbers, Photography, Science, Sports, Tools,
+  Vehicles, and Brands icon categories.
+
+## Trademarks
+
+Brand icons reproduce third-party logos. The path data is licensed under MIT
+with the rest of the Tabler set, but the names and logos remain trademarks of
+their respective owners. Their inclusion does not imply endorsement.
 
 ## Lucide
 

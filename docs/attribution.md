@@ -30,7 +30,11 @@ Used by the Editor, Security, Devices, Layout, Transport, Vehicles, Health,
 Nature, Gaming, Math, Status, Users, Food, Education, Buildings, Currency,
 Animals, Astronomy, Business, Cloud, Design, Electrical, Gestures, Holidays,
 Home, Legal and Government, Letters, Mood, Numbers, Photography, Science,
-Sports, and Tools categories.
+Sports, Tools, Vehicles, and Brands categories.
+
+Brand icons reproduce third-party logos. The path data is MIT-licensed with the
+rest of the Tabler set, but the names and logos remain trademarks of their
+respective owners. Their inclusion does not imply endorsement.
 
 ## License texts
 

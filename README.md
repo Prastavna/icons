@@ -2,7 +2,7 @@
 
 Framework-agnostic SVG icon library for interfaces, commerce, places, and lifestyle. The optional Music group adds score notation, instruments, and playback.
 
-1133 outline icons and 1133 filled icons across 68 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
+1194 outline icons and 1194 filled icons across 69 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
 
 ## Install
 
@@ -239,6 +239,12 @@ export const check = createIcon({
 | Electrical  | `@prastavna/icons/electrical`  | 25                  | `bolt`, `plug`, `plugConnected`, `plugX`, `battery`, `battery1`, `battery2`                                             |
 | Tools       | `@prastavna/icons/tools`       | 20                  | `tool`, `tools`, `hammer`, `hammerDrill`, `axe`, `shovel`, `shovelPitchforks`                                           |
 | Gaming      | `@prastavna/icons/gaming`      | 27                  | `gamepad`, `gamepad2`, `gamepad3`, `dice`, `dice1`, `dice2`, `dice3`                                                    |
+
+### Brands (1 categories)
+
+| Category | Subpath                   | Icons (per variant) | Examples                                                                 |
+| -------- | ------------------------- | ------------------- | ------------------------------------------------------------------------ |
+| Brands   | `@prastavna/icons/brands` | 61                  | `github`, `githubCopilot`, `gitlab`, `git`, `google`, `apple`, `android` |
 
 ### Music (20 categories)
 
@@ -2542,6 +2548,136 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 </details>
 
 <details>
+<summary>Brands (122 exports)</summary>
+
+| Root export                | Subpath export        | Variant |
+| -------------------------- | --------------------- | ------- |
+| `brandGithub`              | `github`              | outline |
+| `brandGithubFilled`        | `githubFilled`        | filled  |
+| `brandGithubCopilot`       | `githubCopilot`       | outline |
+| `brandGithubCopilotFilled` | `githubCopilotFilled` | filled  |
+| `brandGitlab`              | `gitlab`              | outline |
+| `brandGitlabFilled`        | `gitlabFilled`        | filled  |
+| `brandGit`                 | `git`                 | outline |
+| `brandGitFilled`           | `gitFilled`           | filled  |
+| `brandGoogle`              | `google`              | outline |
+| `brandGoogleFilled`        | `googleFilled`        | filled  |
+| `brandApple`               | `apple`               | outline |
+| `brandAppleFilled`         | `appleFilled`         | filled  |
+| `brandAndroid`             | `android`             | outline |
+| `brandAndroidFilled`       | `androidFilled`       | filled  |
+| `brandWindows`             | `windows`             | outline |
+| `brandWindowsFilled`       | `windowsFilled`       | filled  |
+| `brandLinux`               | `linux`               | outline |
+| `brandLinuxFilled`         | `linuxFilled`         | filled  |
+| `brandChrome`              | `chrome`              | outline |
+| `brandChromeFilled`        | `chromeFilled`        | filled  |
+| `brandFirefox`             | `firefox`             | outline |
+| `brandFirefoxFilled`       | `firefoxFilled`       | filled  |
+| `brandSafari`              | `safari`              | outline |
+| `brandSafariFilled`        | `safariFilled`        | filled  |
+| `brandNodejs`              | `nodejs`              | outline |
+| `brandNodejsFilled`        | `nodejsFilled`        | filled  |
+| `brandNpm`                 | `npm`                 | outline |
+| `brandNpmFilled`           | `npmFilled`           | filled  |
+| `brandPnpm`                | `pnpm`                | outline |
+| `brandPnpmFilled`          | `pnpmFilled`          | filled  |
+| `brandYarn`                | `yarn`                | outline |
+| `brandYarnFilled`          | `yarnFilled`          | filled  |
+| `brandDeno`                | `deno`                | outline |
+| `brandDenoFilled`          | `denoFilled`          | filled  |
+| `brandTypescript`          | `typescript`          | outline |
+| `brandTypescriptFilled`    | `typescriptFilled`    | filled  |
+| `brandJavascript`          | `javascript`          | outline |
+| `brandJavascriptFilled`    | `javascriptFilled`    | filled  |
+| `brandReact`               | `react`               | outline |
+| `brandReactFilled`         | `reactFilled`         | filled  |
+| `brandVue`                 | `vue`                 | outline |
+| `brandVueFilled`           | `vueFilled`           | filled  |
+| `brandSvelte`              | `svelte`              | outline |
+| `brandSvelteFilled`        | `svelteFilled`        | filled  |
+| `brandAngular`             | `angular`             | outline |
+| `brandAngularFilled`       | `angularFilled`       | filled  |
+| `brandNextjs`              | `nextjs`              | outline |
+| `brandNextjsFilled`        | `nextjsFilled`        | filled  |
+| `brandNuxt`                | `nuxt`                | outline |
+| `brandNuxtFilled`          | `nuxtFilled`          | filled  |
+| `brandVite`                | `vite`                | outline |
+| `brandViteFilled`          | `viteFilled`          | filled  |
+| `brandTailwind`            | `tailwind`            | outline |
+| `brandTailwindFilled`      | `tailwindFilled`      | filled  |
+| `brandDocker`              | `docker`              | outline |
+| `brandDockerFilled`        | `dockerFilled`        | filled  |
+| `brandAws`                 | `aws`                 | outline |
+| `brandAwsFilled`           | `awsFilled`           | filled  |
+| `brandAzure`               | `azure`               | outline |
+| `brandAzureFilled`         | `azureFilled`         | filled  |
+| `brandCloudflare`          | `cloudflare`          | outline |
+| `brandCloudflareFilled`    | `cloudflareFilled`    | filled  |
+| `brandVercel`              | `vercel`              | outline |
+| `brandVercelFilled`        | `vercelFilled`        | filled  |
+| `brandFigma`               | `figma`               | outline |
+| `brandFigmaFilled`         | `figmaFilled`         | filled  |
+| `brandNotion`              | `notion`              | outline |
+| `brandNotionFilled`        | `notionFilled`        | filled  |
+| `brandSlack`               | `slack`               | outline |
+| `brandSlackFilled`         | `slackFilled`         | filled  |
+| `brandDiscord`             | `discord`             | outline |
+| `brandDiscordFilled`       | `discordFilled`       | filled  |
+| `brandZoom`                | `zoom`                | outline |
+| `brandZoomFilled`          | `zoomFilled`          | filled  |
+| `brandSpotify`             | `spotify`             | outline |
+| `brandSpotifyFilled`       | `spotifyFilled`       | filled  |
+| `brandNetflix`             | `netflix`             | outline |
+| `brandNetflixFilled`       | `netflixFilled`       | filled  |
+| `brandYoutube`             | `youtube`             | outline |
+| `brandYoutubeFilled`       | `youtubeFilled`       | filled  |
+| `brandInstagram`           | `instagram`           | outline |
+| `brandInstagramFilled`     | `instagramFilled`     | filled  |
+| `brandFacebook`            | `facebook`            | outline |
+| `brandFacebookFilled`      | `facebookFilled`      | filled  |
+| `brandLinkedin`            | `linkedin`            | outline |
+| `brandLinkedinFilled`      | `linkedinFilled`      | filled  |
+| `brandTiktok`              | `tiktok`              | outline |
+| `brandTiktokFilled`        | `tiktokFilled`        | filled  |
+| `brandX`                   | `x`                   | outline |
+| `brandXFilled`             | `xFilled`             | filled  |
+| `brandTelegram`            | `telegram`            | outline |
+| `brandTelegramFilled`      | `telegramFilled`      | filled  |
+| `brandWhatsapp`            | `whatsapp`            | outline |
+| `brandWhatsappFilled`      | `whatsappFilled`      | filled  |
+| `brandReddit`              | `reddit`              | outline |
+| `brandRedditFilled`        | `redditFilled`        | filled  |
+| `brandPinterest`           | `pinterest`           | outline |
+| `brandPinterestFilled`     | `pinterestFilled`     | filled  |
+| `brandMedium`              | `medium`              | outline |
+| `brandMediumFilled`        | `mediumFilled`        | filled  |
+| `brandDribbble`            | `dribbble`            | outline |
+| `brandDribbbleFilled`      | `dribbbleFilled`      | filled  |
+| `brandBehance`             | `behance`             | outline |
+| `brandBehanceFilled`       | `behanceFilled`       | filled  |
+| `brandStackoverflow`       | `stackoverflow`       | outline |
+| `brandStackoverflowFilled` | `stackoverflowFilled` | filled  |
+| `brandOpenai`              | `openai`              | outline |
+| `brandOpenaiFilled`        | `openaiFilled`        | filled  |
+| `brandAnthropic`           | `anthropic`           | outline |
+| `brandAnthropicFilled`     | `anthropicFilled`     | filled  |
+| `brandDeepseek`            | `deepseek`            | outline |
+| `brandDeepseekFilled`      | `deepseekFilled`      | filled  |
+| `brandHuggingFace`         | `huggingFace`         | outline |
+| `brandHuggingFaceFilled`   | `huggingFaceFilled`   | filled  |
+| `brandPython`              | `python`              | outline |
+| `brandPythonFilled`        | `pythonFilled`        | filled  |
+| `brandRust`                | `rust`                | outline |
+| `brandRustFilled`          | `rustFilled`          | filled  |
+| `brandGolang`              | `golang`              | outline |
+| `brandGolangFilled`        | `golangFilled`        | filled  |
+| `brandPhp`                 | `php`                 | outline |
+| `brandPhpFilled`           | `phpFilled`           | filled  |
+
+</details>
+
+<details>
 <summary>Notes (28 exports)</summary>
 
 | Root export                  | Subpath export           | Variant |
@@ -3105,7 +3241,7 @@ node scripts/build-index.mjs  # root barrel + package exports
 node scripts/build-docs.mjs   # README tables + gallery
 ```
 
-The sync script manages the 33 Tabler-backed categories and reads icons from
+The sync script manages the 34 Tabler-backed categories and reads icons from
 `node_modules` (falling back to the pinned unpkg versions). Lucide-derived
 categories and the original Music glyphs are maintained directly in `src/icons`.
 `vp run build` verifies that all generated files are up to date.
@@ -3117,7 +3253,7 @@ Music notation and instrument glyphs are original geometry drawn for this librar
 General interface icons are adapted from these open-source icon sets:
 
 - [Lucide](https://lucide.dev) — ISC License, with some icons derived from [Feather](https://feathericons.com) — MIT License. Used by the Arrows, Navigation, Actions, Files, Communication, UI, Shapes, Media, Data, Time, Weather, Maps, Social, Dev, Commerce, and Player categories.
-- [Tabler Icons](https://tabler.io/icons) — MIT License. Used by the Editor, Security, Devices, Layout, Transport, Health, Nature, Gaming, Math, Status, Users, Food, Education, Buildings, Currency, Animals, Astronomy, Business, Cloud, Design, Electrical, Gestures, Holidays, Home, Legal and Government, Letters, Mood, Numbers, Photography, Science, Sports, Tools, and Vehicles categories.
+- [Tabler Icons](https://tabler.io/icons) — MIT License. Used by the Editor, Security, Devices, Layout, Transport, Health, Nature, Gaming, Math, Status, Users, Food, Education, Buildings, Currency, Animals, Astronomy, Business, Cloud, Design, Electrical, Gestures, Holidays, Home, Legal and Government, Letters, Mood, Numbers, Photography, Science, Sports, Tools, Vehicles, and Brands categories. Brand names and logos are trademarks of their respective owners; no endorsement is implied.
 
 Full license texts are in [`LICENSES/`](./LICENSES). Per-file headers identify the source of each category.
 

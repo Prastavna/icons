@@ -99,6 +99,7 @@ const svg = uiAlertTriangle({ "aria-label": "Warning" });
 | Commerce and Work |          5 |                93 |
 | Places and Travel |          8 |               155 |
 | Lifestyle         |         12 |               279 |
+| Brands            |          1 |                61 |
 | Music             |         20 |               189 |
 
 Each category also has its own subpath, such as `@prastavna/icons/home` or

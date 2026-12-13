@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "@prastavna/icons"
   text: "General-purpose icons as raw SVG strings"
-  tagline: "1133 outline and 1133 filled icons across 68 categories, with a small callable API and structured nodes for safe rendering."
+  tagline: "1194 outline and 1194 filled icons across 69 categories, with a small callable API and structured nodes for safe rendering."
   actions:
     - theme: brand
       text: Get Started
@@ -71,7 +71,7 @@ element.innerHTML = svg;
 
 ## Included Categories
 
-Interface, Commerce and Work, Places and Travel, and Lifestyle cover controls, cloud infrastructure, money, law, learning, buildings, homes, maps, transport, vehicles, weather, nature, food, health, science, design, sport, animals, mood, photography, astronomy, holidays, electrical, tools, and gaming. Music is a single optional group for score notation, instruments, and playback.
+Interface, Commerce and Work, Places and Travel, and Lifestyle cover controls, cloud infrastructure, money, law, learning, buildings, homes, maps, transport, vehicles, weather, nature, food, health, science, design, sport, animals, mood, photography, astronomy, holidays, electrical, tools, and gaming. Brands cover common product and platform logos. Music is a single optional group for score notation, instruments, and playback.
 
 ## Why this library
 

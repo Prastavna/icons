@@ -28,6 +28,11 @@ export const groups = [
     description: "Health, sport, animals, free time, and hardware.",
   },
   {
+    title: "Brands",
+    id: "brands",
+    description: "Product and platform logos. Trademarks remain with their owners.",
+  },
+  {
     title: "Music",
     id: "music",
     description: "Score notation, instruments, and playback, kept as an opt-in set.",
@@ -377,6 +382,15 @@ export const categories = [
     group: "lifestyle",
     prefix: "gaming",
     comment: "Lifestyle — Gaming",
+  },
+
+  // Brands
+  {
+    directory: "brands",
+    title: "Brands",
+    group: "brands",
+    prefix: "brand",
+    comment: "Brands — Logos",
   },
 
   // Music

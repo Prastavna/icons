@@ -58,6 +58,7 @@ import * as holidays from '../src/icons/holidays/index.ts'
 import * as electrical from '../src/icons/electrical/index.ts'
 import * as tools from '../src/icons/tools/index.ts'
 import * as gaming from '../src/icons/gaming/index.ts'
+import * as brands from '../src/icons/brands/index.ts'
 import * as notes from '../src/icons/notes/index.ts'
 import * as rests from '../src/icons/rests/index.ts'
 import * as clefs from '../src/icons/clefs/index.ts'
@@ -142,6 +143,7 @@ const categories = [
   { title: 'Electrical', path: '@prastavna/icons/electrical', module: electrical },
   { title: 'Tools', path: '@prastavna/icons/tools', module: tools },
   { title: 'Gaming', path: '@prastavna/icons/gaming', module: gaming },
+  { title: 'Brands', path: '@prastavna/icons/brands', module: brands },
   { title: 'Notes', path: '@prastavna/icons/notes', module: notes },
   { title: 'Rests', path: '@prastavna/icons/rests', module: rests },
   { title: 'Clefs', path: '@prastavna/icons/clefs', module: clefs },
@@ -190,6 +192,12 @@ const groups = [
     id: 'lifestyle',
     description: 'Health, sport, animals, free time, and hardware.',
     categories: ['Health', 'Design', 'Sports', 'Science', 'Animals', 'Mood', 'Photography', 'Astronomy', 'Holidays', 'Electrical', 'Tools', 'Gaming'],
+  },
+  {
+    title: 'Brands',
+    id: 'brands',
+    description: 'Product and platform logos. Trademarks remain with their owners.',
+    categories: ['Brands'],
   },
   {
     title: 'Music',

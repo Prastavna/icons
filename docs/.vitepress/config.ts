@@ -118,6 +118,12 @@ export default defineConfig({
                 ],
               },
               {
+                text: "Brands",
+                link: "/gallery#brands",
+                collapsed: true,
+                items: [{ text: "Brands", link: "/gallery#brands" }],
+              },
+              {
                 text: "Music",
                 link: "/gallery#music",
                 collapsed: true,
