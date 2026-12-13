@@ -6,9 +6,23 @@ Framework-agnostic SVG icon library for music score notation and general interfa
 
 ## Install
 
+The package is hosted on GitHub Packages. The registry needs a token, even for public packages.
+
+1. Create a GitHub token with the `read:packages` scope.
+2. Add these lines to `~/.npmrc`:
+
+```ini
+@prastavna:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+3. Install:
+
 ```bash
 npm install @prastavna/icons
 ```
+
+pnpm and Yarn read the same `.npmrc`.
 
 ## Usage
 
