@@ -2149,7 +2149,7 @@ Music notation and instrument glyphs are original geometry drawn for this librar
 General interface icons are adapted from these open-source icon sets:
 
 - [Lucide](https://lucide.dev) — ISC License, with some icons derived from [Feather](https://feathericons.com) — MIT License. Used by the Arrows, Navigation, Actions, Files, Communication, UI, Shapes, Media, Data, Time, Weather, Maps, Social, Dev, and Commerce categories.
-- [Tabler Icons](https://tabler.io/icons) — MIT License. Used by the Editor, Security, Devices, Layout, Transport, Health, Nature, Gaming, Math, and Status categories.
+- [Tabler Icons](https://tabler.io/icons) — MIT License. Used by the Editor, Security, Devices, Layout, Transport, Health, Nature, Gaming, Math, Status, Users, Food, Education, Buildings, and Currency categories.
 
 Full license texts are in [`LICENSES/`](./LICENSES). Per-file headers identify the source of each category.
 

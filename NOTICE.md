@@ -11,7 +11,7 @@ adapted from third-party open-source projects. Their licenses are reproduced in
 - License: MIT
 - Copyright: 2020-2026 Paweł Kuna
 - Used by: Editor, Security, Devices, Layout, Transport, Health, Nature, Gaming,
-  Math, and Status icon categories.
+  Math, Status, Users, Food, Education, Buildings, and Currency icon categories.
 
 ## Lucide
 
