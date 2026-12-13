@@ -20,7 +20,7 @@ adapted from third-party open-source projects. Their licenses are reproduced in
 - License: ISC
 - Copyright: Lucide Icons and Contributors
 - Used by: Arrows, Navigation, Actions, Files, Communication, UI, Shapes, Media,
-  Data, Time, Weather, Maps, Social, Dev, and Commerce icon categories.
+  Data, Time, Weather, Maps, Social, Dev, Commerce, and Player icon categories.
 - Lucide derives some icons from Feather (MIT, Copyright 2013-present Cole
   Bemis). The Feather-derived list is included in the Lucide license text.
 

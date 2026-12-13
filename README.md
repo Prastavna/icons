@@ -90,7 +90,7 @@ Pass `aria-label` or `aria-labelledby` when the icon carries meaning on its own.
 The function then adds `role="img"` and drops the decorative default:
 
 ```ts
-const svg = warning({ "aria-label": "Warning" });
+const svg = uiAlertTriangle({ "aria-label": "Warning" });
 ```
 
 ### Structured nodes
@@ -108,9 +108,10 @@ nested markup and event-handler attributes. This keeps the data safe to render.
 
 ### Filled variants
 
-Every category exposes `-filled` exports for compatibility. Some of these are
-still outline geometry with a fill applied, so they may not look like a true
-solid icon. Treat filled variants as experimental until the redesign lands.
+Every category exposes `-filled` exports for compatibility. Many of these,
+especially in the Lucide-derived interface categories, reuse outline geometry
+with a heavier solid treatment rather than dedicated solid artwork. Treat
+filled variants as experimental until the redesign lands.
 
 ## API Reference
 
@@ -2148,7 +2149,7 @@ Music notation and instrument glyphs are original geometry drawn for this librar
 
 General interface icons are adapted from these open-source icon sets:
 
-- [Lucide](https://lucide.dev) — ISC License, with some icons derived from [Feather](https://feathericons.com) — MIT License. Used by the Arrows, Navigation, Actions, Files, Communication, UI, Shapes, Media, Data, Time, Weather, Maps, Social, Dev, and Commerce categories.
+- [Lucide](https://lucide.dev) — ISC License, with some icons derived from [Feather](https://feathericons.com) — MIT License. Used by the Arrows, Navigation, Actions, Files, Communication, UI, Shapes, Media, Data, Time, Weather, Maps, Social, Dev, Commerce, and Player categories.
 - [Tabler Icons](https://tabler.io/icons) — MIT License. Used by the Editor, Security, Devices, Layout, Transport, Health, Nature, Gaming, Math, Status, Users, Food, Education, Buildings, and Currency categories.
 
 Full license texts are in [`LICENSES/`](./LICENSES). Per-file headers identify the source of each category.

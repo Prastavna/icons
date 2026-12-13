@@ -13,7 +13,7 @@ General interface icon paths are adapted from these open-source icon sets.
 - Copyright: Lucide Icons and Contributors
 
 Used by the Arrows, Navigation, Actions, Files, Communication, UI, Shapes,
-Media, Data, Time, Weather, Maps, Social, Dev, and Commerce categories.
+Media, Data, Time, Weather, Maps, Social, Dev, Commerce, and Player categories.
 
 Lucide is a fork of [Feather](https://feathericons.com) (MIT, Copyright
 2013-present Cole Bemis). Some Lucide icons are derived from Feather; the full

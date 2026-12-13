@@ -6,7 +6,6 @@
 // outline geometry with a fill, matching the existing library convention.
 
 export const TABLER_VERSION = "3.58.0";
-export const LUCIDE_VERSION = "1.91.0";
 
 export const tablerCategories = [
   {

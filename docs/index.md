@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "@prastavna/icons"
   text: "Music notation icons as raw SVG strings"
-  tagline: "303 outline and 303 filled exports across 34 categories, with a small callable API and structured nodes for safe rendering."
+  tagline: "736 outline and 736 filled exports across 50 categories, with a small callable API and structured nodes for safe rendering."
   actions:
     - theme: brand
       text: Get Started
@@ -71,7 +71,7 @@ element.innerHTML = svg;
 
 ## Included Categories
 
-Notes, rests, clefs, accidentals, time signatures, dynamics, articulations, ornaments, repeats, barlines, beams, ties, slurs, pedals, bows, miscellaneous notation symbols, notation extended, instruments, player controls, arrows, navigation, actions, files, communication, UI, shapes, media, data, time, weather, maps, social, dev, and commerce.
+Notes, rests, clefs, accidentals, time signatures, dynamics, articulations, ornaments, repeats, barlines, beams, ties, slurs, pedals, bows, percussion, miscellaneous notation symbols, notation extended, instruments, player controls, arrows, navigation, actions, files, communication, UI, shapes, media, data, time, weather, maps, social, dev, commerce, editor, security, devices, layout, transport, health, nature, gaming, math, status, users, food, education, buildings, and currency.
 
 ## Why this library
 

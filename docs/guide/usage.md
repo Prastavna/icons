@@ -79,7 +79,7 @@ Icons are decorative by default. Output includes `aria-hidden="true"` and
 `focusable="false"`. Pass `aria-label` for a meaningful icon:
 
 ```ts
-const svg = warning({ "aria-label": "Warning" });
+const svg = uiAlertTriangle({ "aria-label": "Warning" });
 // <svg … role="img" aria-label="Warning" focusable="false">…</svg>
 ```
 

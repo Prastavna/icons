@@ -89,7 +89,7 @@ Pass `aria-label` or `aria-labelledby` when the icon carries meaning. The
 function adds `role="img"` and drops `aria-hidden`:
 
 ```ts
-const svg = warning({ "aria-label": "Warning" });
+const svg = uiAlertTriangle({ "aria-label": "Warning" });
 ```
 
 An explicit `aria-hidden` value always wins.
