@@ -171,7 +171,7 @@ export const check = createIcon({
 
 ## Icon Categories
 
-### Music Notation (19 categories)
+### Music Notation (17 categories)
 
 | Category          | Subpath                              | Icons (per variant) | Examples                                                                                                          |
 | ----------------- | ------------------------------------ | ------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -192,10 +192,15 @@ export const check = createIcon({
 | Bows              | `@prastavna/icons/bows`              | 2                   | `up`, `down`                                                                                                      |
 | Misc              | `@prastavna/icons/misc`              | 6                   | `metronome`, `tuningFork`, `staff`, `ledgerLine`, `brace`, `bracket`                                              |
 | Notation Extended | `@prastavna/icons/notation-extended` | 12                  | `breathMark`, `caesura`, `glissando`, `arpeggio`, `portamento`, `vibrato`, `harmonics`, `snapPizzicato`           |
-| Instruments       | `@prastavna/icons/instruments`       | 10                  | `guitar`, `piano`, `violin`, `drum`, `trumpet`, `saxophone`, `flute`, `harp`, `drumKit`, `accordion`              |
-| Player            | `@prastavna/icons/player`            | 12                  | `play`, `pause`, `stop`, `skipForward`, `skipBack`, `shuffle`, `repeat`, `repeatOnce`, `volume`, `volumeMute`     |
 
-### Generic UI (15 categories) — Sourced from Lucide (https://lucide.dev — MIT License)
+### Music App (2 categories)
+
+| Category    | Subpath                        | Icons (per variant) | Examples                                                                                                      |
+| ----------- | ------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Instruments | `@prastavna/icons/instruments` | 10                  | `guitar`, `piano`, `violin`, `drum`, `trumpet`, `saxophone`, `flute`, `harp`, `drumKit`, `accordion`          |
+| Player      | `@prastavna/icons/player`      | 12                  | `play`, `pause`, `stop`, `skipForward`, `skipBack`, `shuffle`, `repeat`, `repeatOnce`, `volume`, `volumeMute` |
+
+### Interface (15 categories) — Sourced from Lucide (https://lucide.dev — MIT License)
 
 | Category      | Subpath                          | Icons (per variant) | Examples                                                                                               |
 | ------------- | -------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------ |
