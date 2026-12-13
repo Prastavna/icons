@@ -137,7 +137,8 @@ export const loader2Filled = createIcon({
   name: "status-loader2-filled",
   category: "status",
   variant: "filled",
-  svgContent: '<path d="M12 3a9 9 0 1 0 9 9"/>',
+  svgContent:
+    '<path d="M12 3a9 9 0 1 0 9 9" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const progress = createIcon({
@@ -153,7 +154,7 @@ export const progressFilled = createIcon({
   category: "status",
   variant: "filled",
   svgContent:
-    '<path d="M10 20.777a8.942 8.942 0 0 1 -2.48 -.969"/><path d="M14 3.223a9.003 9.003 0 0 1 0 17.554"/><path d="M4.579 17.093a8.961 8.961 0 0 1 -1.227 -2.592"/><path d="M3.124 10.5c.16 -.95 .468 -1.85 .9 -2.675l.169 -.305"/><path d="M6.907 4.579a8.954 8.954 0 0 1 3.093 -1.356"/>',
+    '<path d="M10 20.777a8.942 8.942 0 0 1 -2.48 -.969" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3.223a9.003 9.003 0 0 1 0 17.554" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.579 17.093a8.961 8.961 0 0 1 -1.227 -2.592" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.124 10.5c.16 -.95 .468 -1.85 .9 -2.675l.169 -.305" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.907 4.579a8.954 8.954 0 0 1 3.093 -1.356" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const moodSmile = createIcon({
@@ -249,5 +250,5 @@ export const clockCheckFilled = createIcon({
   category: "status",
   variant: "filled",
   svgContent:
-    '<path d="M20.942 13.021a9 9 0 1 0 -9.407 7.967"/><path d="M12 7v5l3 3"/><path d="M15 19l2 2l4 -4"/>',
+    '<path d="M20.942 13.021a9 9 0 1 0 -9.407 7.967" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7v5l3 3" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 19l2 2l4 -4" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });

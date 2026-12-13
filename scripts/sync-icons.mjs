@@ -30,7 +30,7 @@ function readSvg(kind, name) {
   });
 }
 
-function iconContent(svg, { filled }) {
+function iconContent(svg, { filled, fallback }) {
   const inner = svg.match(/<svg\b[^>]*>([\s\S]*)<\/svg>/)?.[1] ?? "";
   let content = inner
     .replace(/<path\b[^>]*d="M0 0h24v24H0z"[^>]*\/>/g, "")
@@ -39,7 +39,14 @@ function iconContent(svg, { filled }) {
     .replace(/\s+\/>/g, "/>")
     .trim();
 
-  if (filled) {
+  if (filled && fallback) {
+    // No upstream filled artwork exists. Keep the outline readable and give it
+    // a heavier, solid treatment so the filled export is still visible.
+    content = content.replace(
+      /<(path|circle|rect|line|polyline|polygon|ellipse)([^>]*?)\/>/g,
+      `<$1$2 fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    );
+  } else if (filled) {
     // Outline geometry turns into a silhouette through the root fill. Drop
     // inherited paint attributes that would hide it.
     content = content
@@ -74,8 +81,13 @@ function renderCategory(category) {
 
   return Promise.all(
     blocks.map(async (block) => {
-      block.svg =
-        (await readSvg(block.kind, block.upstream)) ?? (await readSvg("outline", block.upstream));
+      const requested = await readSvg(block.kind, block.upstream);
+      if (requested) {
+        block.svg = requested;
+      } else {
+        block.svg = await readSvg("outline", block.upstream);
+        block.fallback = true;
+      }
       return block;
     }),
   ).then((resolved) => {
@@ -86,7 +98,10 @@ function renderCategory(category) {
     ];
 
     for (const block of resolved) {
-      const content = iconContent(block.svg, { filled: block.kind === "filled" });
+      const content = iconContent(block.svg, {
+        filled: block.kind === "filled",
+        fallback: block.fallback === true,
+      });
       const iconName = `${category.prefix}-${kebab(block.localName.replace(/Filled$/, ""))}`;
       const fullName = block.kind === "filled" ? `${iconName}-filled` : iconName;
       const inline = `  svgContent: '${content}',`;

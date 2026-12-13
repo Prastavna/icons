@@ -30,7 +30,7 @@ export const divideFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M11 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" fill="currentColor"/><path d="M11 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" fill="currentColor"/><path d="M5 12l14 0"/>',
+    '<path d="M11 6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" fill="currentColor" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" fill="currentColor" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12l14 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const equal = createIcon({
@@ -44,7 +44,8 @@ export const equalFilled = createIcon({
   name: "math-equal-filled",
   category: "math",
   variant: "filled",
-  svgContent: '<path d="M5 10h14"/><path d="M5 14h14"/>',
+  svgContent:
+    '<path d="M5 10h14" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14h14" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const infinity = createIcon({
@@ -60,7 +61,7 @@ export const infinityFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M9.828 9.172a4 4 0 1 0 0 5.656a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828"/>',
+    '<path d="M9.828 9.172a4 4 0 1 0 0 5.656a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const mathFunction = createIcon({
@@ -76,7 +77,7 @@ export const mathFunctionFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M3 19a2 2 0 0 0 2 2c2 0 2 -4 3 -9s1 -9 3 -9a2 2 0 0 1 2 2"/><path d="M5 12h6"/><path d="M15 12l6 6"/><path d="M15 18l6 -6"/>',
+    '<path d="M3 19a2 2 0 0 0 2 2c2 0 2 -4 3 -9s1 -9 3 -9a2 2 0 0 1 2 2" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12h6" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12l6 6" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 18l6 -6" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const squareRoot = createIcon({
@@ -90,7 +91,8 @@ export const squareRootFilled = createIcon({
   name: "math-square-root-filled",
   category: "math",
   variant: "filled",
-  svgContent: '<path d="M3 12h2l4 8l4 -16h8"/>',
+  svgContent:
+    '<path d="M3 12h2l4 8l4 -16h8" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const ruler = createIcon({
@@ -138,7 +140,7 @@ export const vectorFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M3 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2"/><path d="M17 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2"/><path d="M17 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2"/><path d="M3 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2"/><path d="M5 7l0 10"/><path d="M19 7l0 10"/><path d="M7 5l10 0"/><path d="M7 19l10 0"/>',
+    '<path d="M3 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7l0 10" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 7l0 10" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5l10 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 19l10 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const matrix = createIcon({
@@ -154,7 +156,7 @@ export const matrixFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M8 16h.013"/><path d="M12.01 16h.005"/><path d="M16.015 16h.005"/><path d="M16.015 12h.005"/><path d="M8.01 12h.005"/><path d="M12.01 12h.005"/><path d="M16.02 8h.005"/><path d="M8.015 8h.005"/><path d="M12.015 8h.005"/><path d="M7 4h-1a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h1"/><path d="M17 4h1a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-1"/>',
+    '<path d="M8 16h.013" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.01 16h.005" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.015 16h.005" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.015 12h.005" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.01 12h.005" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.01 12h.005" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.02 8h.005" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.015 8h.005" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.015 8h.005" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 4h-1a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h1" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 4h1a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-1" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const angle = createIcon({
@@ -170,7 +172,7 @@ export const angleFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M21 19h-18l9 -15"/><path d="M20.615 15.171h.015"/><path d="M19.515 11.771h.015"/><path d="M17.715 8.671h.015"/><path d="M15.415 5.971h.015"/>',
+    '<path d="M21 19h-18l9 -15" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.615 15.171h.015" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.515 11.771h.015" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.715 8.671h.015" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.415 5.971h.015" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const omega = createIcon({
@@ -184,7 +186,8 @@ export const omegaFilled = createIcon({
   name: "math-omega-filled",
   category: "math",
   variant: "filled",
-  svgContent: '<path d="M4 19h5v-1a7.35 7.35 0 1 1 6 0v1h5"/>',
+  svgContent:
+    '<path d="M4 19h5v-1a7.35 7.35 0 1 1 6 0v1h5" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const delta = createIcon({
@@ -198,7 +201,8 @@ export const deltaFilled = createIcon({
   name: "math-delta-filled",
   category: "math",
   variant: "filled",
-  svgContent: '<path d="M4 20h16l-8 -16l-8 16"/>',
+  svgContent:
+    '<path d="M4 20h16l-8 -16l-8 16" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const variable = createIcon({
@@ -214,7 +218,7 @@ export const variableFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M5 4c-2.5 5 -2.5 10 0 16m14 -16c2.5 5 2.5 10 0 16m-10 -11h1c1 0 1 1 2.016 3.527c.984 2.473 .984 3.473 1.984 3.473h1"/><path d="M8 16c1.5 0 3 -2 4 -3.5s2.5 -3.5 4 -3.5"/>',
+    '<path d="M5 4c-2.5 5 -2.5 10 0 16m14 -16c2.5 5 2.5 10 0 16m-10 -11h1c1 0 1 1 2.016 3.527c.984 2.473 .984 3.473 1.984 3.473h1" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16c1.5 0 3 -2 4 -3.5s2.5 -3.5 4 -3.5" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const sum = createIcon({
@@ -228,7 +232,8 @@ export const sumFilled = createIcon({
   name: "math-sum-filled",
   category: "math",
   variant: "filled",
-  svgContent: '<path d="M18 16v2a1 1 0 0 1 -1 1h-11l6 -7l-6 -7h11a1 1 0 0 1 1 1v2"/>',
+  svgContent:
+    '<path d="M18 16v2a1 1 0 0 1 -1 1h-11l6 -7l-6 -7h11a1 1 0 0 1 1 1v2" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const pi = createIcon({
@@ -242,7 +247,8 @@ export const piFilled = createIcon({
   name: "math-pi-filled",
   category: "math",
   variant: "filled",
-  svgContent: '<path d="M7 20v-16"/><path d="M17 4v16"/><path d="M20 4h-16"/>',
+  svgContent:
+    '<path d="M7 20v-16" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 4v16" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 4h-16" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const integral = createIcon({
@@ -256,7 +262,8 @@ export const integralFilled = createIcon({
   name: "math-integral-filled",
   category: "math",
   variant: "filled",
-  svgContent: '<path d="M7 19a2 2 0 0 0 2 2c2 0 2 -4 3 -9s1 -9 3 -9a2 2 0 0 1 2 2"/>',
+  svgContent:
+    '<path d="M7 19a2 2 0 0 0 2 2c2 0 2 -4 3 -9s1 -9 3 -9a2 2 0 0 1 2 2" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const symbols = createIcon({
@@ -272,7 +279,7 @@ export const symbolsFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M3 12l18 0"/><path d="M12 3l0 18"/><path d="M16.5 4.5l3 3"/><path d="M19.5 4.5l-3 3"/><path d="M6 4l0 4"/><path d="M4 6l4 0"/><path d="M18 16l.01 0"/><path d="M18 20l.01 0"/><path d="M4 18l4 0"/>',
+    '<path d="M3 12l18 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3l0 18" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 4.5l3 3" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4.5l-3 3" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 4l0 4" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 6l4 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 16l.01 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20l.01 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18l4 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const average = createIcon({
@@ -286,7 +293,8 @@ export const averageFilled = createIcon({
   name: "math-average-filled",
   category: "math",
   variant: "filled",
-  svgContent: '<path d="M3 21l18 -18"/><path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/>',
+  svgContent:
+    '<path d="M3 21l18 -18" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const maximum = createIcon({
@@ -302,7 +310,7 @@ export const maximumFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M5 6a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M3 15s.616 -5.544 2.332 -7.93"/><path d="M8.637 7.112c2.717 3.313 5.882 12.888 8.363 12.888c2 0 3.333 -3 4 -9"/>',
+    '<path d="M5 6a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15s.616 -5.544 2.332 -7.93" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.637 7.112c2.717 3.313 5.882 12.888 8.363 12.888c2 0 3.333 -3 4 -9" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
 
 export const minimum = createIcon({
@@ -318,5 +326,5 @@ export const minimumFilled = createIcon({
   category: "math",
   variant: "filled",
   svgContent:
-    '<path d="M15 18a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M3 13s1 -9 4 -9c2.48 0 5.643 9.565 8.36 12.883"/><path d="M18.748 17.038c.702 -.88 1.452 -3.56 2.252 -8.038"/>',
+    '<path d="M15 18a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13s1 -9 4 -9c2.48 0 5.643 9.565 8.36 12.883" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.748 17.038c.702 -.88 1.452 -3.56 2.252 -8.038" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 });
