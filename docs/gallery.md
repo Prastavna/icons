@@ -8,6 +8,8 @@ Browse all exported icons by group and category. Each card shows the outline and
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+
+// BEGIN GENERATED IMPORTS
 import * as notes from '../src/icons/notes/index.ts'
 import * as rests from '../src/icons/rests/index.ts'
 import * as clefs from '../src/icons/clefs/index.ts'
@@ -42,6 +44,17 @@ import * as maps from '../src/icons/maps/index.ts'
 import * as social from '../src/icons/social/index.ts'
 import * as dev from '../src/icons/dev/index.ts'
 import * as commerce from '../src/icons/commerce/index.ts'
+import * as editor from '../src/icons/editor/index.ts'
+import * as security from '../src/icons/security/index.ts'
+import * as devices from '../src/icons/devices/index.ts'
+import * as layout from '../src/icons/layout/index.ts'
+import * as transport from '../src/icons/transport/index.ts'
+import * as health from '../src/icons/health/index.ts'
+import * as nature from '../src/icons/nature/index.ts'
+import * as gaming from '../src/icons/gaming/index.ts'
+import * as math from '../src/icons/math/index.ts'
+import * as status from '../src/icons/status/index.ts'
+// END GENERATED IMPORTS
 
 type IconFunction = (options?: Record<string, string | number>) => string
 
@@ -55,6 +68,7 @@ type IconPair = {
 
 type IconModule = Record<string, IconFunction>
 
+// BEGIN GENERATED CATEGORIES
 const categories = [
   { title: 'Notes', path: '@prastavna/icons/notes', module: notes },
   { title: 'Rests', path: '@prastavna/icons/rests', module: rests },
@@ -90,32 +104,26 @@ const categories = [
   { title: 'Social', path: '@prastavna/icons/social', module: social },
   { title: 'Dev', path: '@prastavna/icons/dev', module: dev },
   { title: 'Commerce', path: '@prastavna/icons/commerce', module: commerce },
+  { title: 'Editor', path: '@prastavna/icons/editor', module: editor },
+  { title: 'Security', path: '@prastavna/icons/security', module: security },
+  { title: 'Devices', path: '@prastavna/icons/devices', module: devices },
+  { title: 'Layout', path: '@prastavna/icons/layout', module: layout },
+  { title: 'Transport', path: '@prastavna/icons/transport', module: transport },
+  { title: 'Health', path: '@prastavna/icons/health', module: health },
+  { title: 'Nature', path: '@prastavna/icons/nature', module: nature },
+  { title: 'Gaming', path: '@prastavna/icons/gaming', module: gaming },
+  { title: 'Math', path: '@prastavna/icons/math', module: math },
+  { title: 'Status', path: '@prastavna/icons/status', module: status },
 ]
+// END GENERATED CATEGORIES
 
+// BEGIN GENERATED GROUPS
 const groups = [
   {
     title: 'Music Notation',
     id: 'music-notation',
     description: 'Score symbols for notes, rhythm, expression, and performance marks.',
-    categories: [
-      'Notes',
-      'Rests',
-      'Clefs',
-      'Accidentals',
-      'Time Signatures',
-      'Dynamics',
-      'Articulations',
-      'Ornaments',
-      'Repeats',
-      'Barlines',
-      'Beams',
-      'Ties',
-      'Slurs',
-      'Pedals',
-      'Bows',
-      'Misc',
-      'Notation Extended',
-    ],
+    categories: ['Notes', 'Rests', 'Clefs', 'Accidentals', 'Time Signatures', 'Dynamics', 'Articulations', 'Ornaments', 'Repeats', 'Barlines', 'Beams', 'Ties', 'Slurs', 'Pedals', 'Bows', 'Misc', 'Notation Extended'],
   },
   {
     title: 'Music App',
@@ -127,25 +135,10 @@ const groups = [
     title: 'Interface',
     id: 'interface',
     description: 'General-purpose icons for actions, navigation, files, media, and products.',
-    categories: [
-      'Arrows',
-      'Navigation',
-      'Actions',
-      'Files',
-      'Communication',
-      'UI',
-      'Shapes',
-      'Media',
-      'Data',
-      'Time',
-      'Weather',
-      'Maps',
-      'Social',
-      'Dev',
-      'Commerce',
-    ],
+    categories: ['Arrows', 'Navigation', 'Actions', 'Files', 'Communication', 'UI', 'Shapes', 'Media', 'Data', 'Time', 'Weather', 'Maps', 'Social', 'Dev', 'Commerce', 'Editor', 'Security', 'Devices', 'Layout', 'Transport', 'Health', 'Nature', 'Gaming', 'Math', 'Status'],
   },
 ]
+// END GENERATED GROUPS
 
 function slugify(value: string): string {
   return value

@@ -21,7 +21,9 @@
     "url": "git+https://github.com/Prastavna/icons.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "NOTICE.md",
+    "LICENSES"
   ],
   "type": "module",
   "sideEffects": false,
@@ -30,10 +32,6 @@
     ".": {
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
-    },
-    "./core": {
-      "types": "./dist/core.d.mts",
-      "default": "./dist/core.mjs"
     },
     "./accidentals": {
       "types": "./dist/accidentals/index.d.mts",
@@ -75,6 +73,10 @@
       "types": "./dist/communication/index.d.mts",
       "default": "./dist/communication/index.mjs"
     },
+    "./core": {
+      "types": "./dist/core.d.mts",
+      "default": "./dist/core.mjs"
+    },
     "./data": {
       "types": "./dist/data/index.d.mts",
       "default": "./dist/data/index.mjs"
@@ -83,21 +85,45 @@
       "types": "./dist/dev/index.d.mts",
       "default": "./dist/dev/index.mjs"
     },
+    "./devices": {
+      "types": "./dist/devices/index.d.mts",
+      "default": "./dist/devices/index.mjs"
+    },
     "./dynamics": {
       "types": "./dist/dynamics/index.d.mts",
       "default": "./dist/dynamics/index.mjs"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.mts",
+      "default": "./dist/editor/index.mjs"
     },
     "./files": {
       "types": "./dist/files/index.d.mts",
       "default": "./dist/files/index.mjs"
     },
+    "./gaming": {
+      "types": "./dist/gaming/index.d.mts",
+      "default": "./dist/gaming/index.mjs"
+    },
+    "./health": {
+      "types": "./dist/health/index.d.mts",
+      "default": "./dist/health/index.mjs"
+    },
     "./instruments": {
       "types": "./dist/instruments/index.d.mts",
       "default": "./dist/instruments/index.mjs"
     },
+    "./layout": {
+      "types": "./dist/layout/index.d.mts",
+      "default": "./dist/layout/index.mjs"
+    },
     "./maps": {
       "types": "./dist/maps/index.d.mts",
       "default": "./dist/maps/index.mjs"
+    },
+    "./math": {
+      "types": "./dist/math/index.d.mts",
+      "default": "./dist/math/index.mjs"
     },
     "./media": {
       "types": "./dist/media/index.d.mts",
@@ -106,6 +132,10 @@
     "./misc": {
       "types": "./dist/misc/index.d.mts",
       "default": "./dist/misc/index.mjs"
+    },
+    "./nature": {
+      "types": "./dist/nature/index.d.mts",
+      "default": "./dist/nature/index.mjs"
     },
     "./navigation": {
       "types": "./dist/navigation/index.d.mts",
@@ -123,6 +153,7 @@
       "types": "./dist/ornaments/index.d.mts",
       "default": "./dist/ornaments/index.mjs"
     },
+    "./package.json": "./package.json",
     "./pedals": {
       "types": "./dist/pedals/index.d.mts",
       "default": "./dist/pedals/index.mjs"
@@ -139,6 +170,10 @@
       "types": "./dist/rests/index.d.mts",
       "default": "./dist/rests/index.mjs"
     },
+    "./security": {
+      "types": "./dist/security/index.d.mts",
+      "default": "./dist/security/index.mjs"
+    },
     "./shapes": {
       "types": "./dist/shapes/index.d.mts",
       "default": "./dist/shapes/index.mjs"
@@ -150,6 +185,10 @@
     "./social": {
       "types": "./dist/social/index.d.mts",
       "default": "./dist/social/index.mjs"
+    },
+    "./status": {
+      "types": "./dist/status/index.d.mts",
+      "default": "./dist/status/index.mjs"
     },
     "./ties": {
       "types": "./dist/ties/index.d.mts",
@@ -163,6 +202,10 @@
       "types": "./dist/time-signatures/index.d.mts",
       "default": "./dist/time-signatures/index.mjs"
     },
+    "./transport": {
+      "types": "./dist/transport/index.d.mts",
+      "default": "./dist/transport/index.mjs"
+    },
     "./ui": {
       "types": "./dist/ui/index.d.mts",
       "default": "./dist/ui/index.mjs"
@@ -170,15 +213,14 @@
     "./weather": {
       "types": "./dist/weather/index.d.mts",
       "default": "./dist/weather/index.mjs"
-    },
-    "./package.json": "./package.json"
+    }
   },
   "publishConfig": {
     "access": "public",
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "vp pack && node ./scripts/check-dist.mjs",
+    "build": "node ./scripts/sync-icons.mjs --check && node ./scripts/build-docs.mjs --check && vp pack && node ./scripts/check-dist.mjs",
     "dev": "vp pack --watch",
     "test": "vp test",
     "check": "vp check",
@@ -187,7 +229,11 @@
     "prepare": "vp config",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "sync:icons": "node ./scripts/sync-icons.mjs",
+    "check:icons": "node ./scripts/sync-icons.mjs --check",
+    "docs:data": "node ./scripts/build-docs.mjs",
+    "check:docs": "node ./scripts/build-docs.mjs --check"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",

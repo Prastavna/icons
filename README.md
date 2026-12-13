@@ -2,7 +2,7 @@
 
 Framework-agnostic SVG icon library for music score notation and general interfaces.
 
-303 outline icons and 303 filled exports across 34 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
+560 outline icons and 560 filled exports across 44 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
 
 ## Install
 
@@ -173,52 +173,62 @@ export const check = createIcon({
 
 ### Music Notation (17 categories)
 
-| Category          | Subpath                              | Icons (per variant) | Examples                                                                                                          |
-| ----------------- | ------------------------------------ | ------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Notes             | `@prastavna/icons/notes`             | 9                   | `whole`, `half`, `quarter`, `eighth`, `sixteenth`, `thirtySecond`, `dottedHalf`, `dottedQuarter`, `dottedEighth`  |
-| Rests             | `@prastavna/icons/rests`             | 6                   | `whole`, `half`, `quarter`, `eighth`, `sixteenth`, `thirtySecond`                                                 |
-| Clefs             | `@prastavna/icons/clefs`             | 4                   | `treble`, `bass`, `alto`, `tenor`                                                                                 |
-| Accidentals       | `@prastavna/icons/accidentals`       | 5                   | `sharp`, `flat`, `natural`, `doubleSharp`, `doubleFlat`                                                           |
-| Time Signatures   | `@prastavna/icons/time-signatures`   | 7                   | `common`, `cut`, `fourFour`, `threeFour`, `sixEight`, `twoFour`, `twoTwo`                                         |
-| Dynamics          | `@prastavna/icons/dynamics`          | 9                   | `piano`, `forte`, `mezzoForte`, `mezzoPiano`, `fortissimo`, `pianissimo`, `crescendo`, `decrescendo`, `sforzando` |
-| Articulations     | `@prastavna/icons/articulations`     | 6                   | `staccato`, `accent`, `tenuto`, `fermata`, `marcato`, `staccatissimo`                                             |
-| Ornaments         | `@prastavna/icons/ornaments`         | 5                   | `trill`, `mordent`, `turn`, `tremolo`, `graceNote`                                                                |
-| Repeats           | `@prastavna/icons/repeats`           | 6                   | `bar`, `sign`, `segno`, `coda`, `dalSegno`, `daCapo`                                                              |
-| Barlines          | `@prastavna/icons/barlines`          | 5                   | `single`, `double`, `final`, `repeatStart`, `repeatEnd`                                                           |
-| Beams             | `@prastavna/icons/beams`             | 3                   | `single`, `double`, `triple`                                                                                      |
-| Ties              | `@prastavna/icons/ties`              | 2                   | `above`, `below`                                                                                                  |
-| Slurs             | `@prastavna/icons/slurs`             | 2                   | `above`, `below`                                                                                                  |
-| Pedals            | `@prastavna/icons/pedals`            | 2                   | `down`, `up`                                                                                                      |
-| Bows              | `@prastavna/icons/bows`              | 2                   | `up`, `down`                                                                                                      |
-| Misc              | `@prastavna/icons/misc`              | 6                   | `metronome`, `tuningFork`, `staff`, `ledgerLine`, `brace`, `bracket`                                              |
-| Notation Extended | `@prastavna/icons/notation-extended` | 12                  | `breathMark`, `caesura`, `glissando`, `arpeggio`, `portamento`, `vibrato`, `harmonics`, `snapPizzicato`           |
+| Category          | Subpath                              | Icons (per variant) | Examples                                                                               |
+| ----------------- | ------------------------------------ | ------------------- | -------------------------------------------------------------------------------------- |
+| Notes             | `@prastavna/icons/notes`             | 9                   | `whole`, `half`, `quarter`, `eighth`, `sixteenth`, `thirtySecond`, `dottedHalf`        |
+| Rests             | `@prastavna/icons/rests`             | 6                   | `whole`, `half`, `quarter`, `eighth`, `sixteenth`, `thirtySecond`                      |
+| Clefs             | `@prastavna/icons/clefs`             | 4                   | `treble`, `bass`, `alto`, `tenor`                                                      |
+| Accidentals       | `@prastavna/icons/accidentals`       | 5                   | `sharp`, `flat`, `natural`, `doubleSharp`, `doubleFlat`                                |
+| Time Signatures   | `@prastavna/icons/time-signatures`   | 7                   | `common`, `cut`, `fourFour`, `threeFour`, `sixEight`, `twoFour`, `twoTwo`              |
+| Dynamics          | `@prastavna/icons/dynamics`          | 9                   | `piano`, `forte`, `mezzoForte`, `mezzoPiano`, `fortissimo`, `pianissimo`, `crescendo`  |
+| Articulations     | `@prastavna/icons/articulations`     | 6                   | `staccato`, `accent`, `tenuto`, `fermata`, `marcato`, `staccatissimo`                  |
+| Ornaments         | `@prastavna/icons/ornaments`         | 5                   | `trill`, `mordent`, `turn`, `tremolo`, `graceNote`                                     |
+| Repeats           | `@prastavna/icons/repeats`           | 6                   | `bar`, `sign`, `segno`, `coda`, `dalSegno`, `daCapo`                                   |
+| Barlines          | `@prastavna/icons/barlines`          | 5                   | `single`, `double`, `final`, `repeatStart`, `repeatEnd`                                |
+| Beams             | `@prastavna/icons/beams`             | 3                   | `single`, `double`, `triple`                                                           |
+| Ties              | `@prastavna/icons/ties`              | 2                   | `above`, `below`                                                                       |
+| Slurs             | `@prastavna/icons/slurs`             | 2                   | `above`, `below`                                                                       |
+| Pedals            | `@prastavna/icons/pedals`            | 2                   | `down`, `up`                                                                           |
+| Bows              | `@prastavna/icons/bows`              | 2                   | `down`, `up`                                                                           |
+| Misc              | `@prastavna/icons/misc`              | 6                   | `metronome`, `tuningFork`, `staff`, `ledgerLine`, `brace`, `bracket`                   |
+| Notation Extended | `@prastavna/icons/notation-extended` | 12                  | `breathMark`, `caesura`, `glissando`, `arpeggio`, `portamento`, `vibrato`, `harmonics` |
 
 ### Music App (2 categories)
 
-| Category    | Subpath                        | Icons (per variant) | Examples                                                                                                      |
-| ----------- | ------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Instruments | `@prastavna/icons/instruments` | 10                  | `guitar`, `piano`, `violin`, `drum`, `trumpet`, `saxophone`, `flute`, `harp`, `drumKit`, `accordion`          |
-| Player      | `@prastavna/icons/player`      | 12                  | `play`, `pause`, `stop`, `skipForward`, `skipBack`, `shuffle`, `repeat`, `repeatOnce`, `volume`, `volumeMute` |
+| Category    | Subpath                        | Icons (per variant) | Examples                                                                |
+| ----------- | ------------------------------ | ------------------- | ----------------------------------------------------------------------- |
+| Instruments | `@prastavna/icons/instruments` | 10                  | `guitar`, `piano`, `violin`, `drum`, `trumpet`, `saxophone`, `flute`    |
+| Player      | `@prastavna/icons/player`      | 12                  | `play`, `pause`, `stop`, `skipForward`, `skipBack`, `shuffle`, `repeat` |
 
-### Interface (15 categories) — Sourced from Lucide (https://lucide.dev — MIT License)
+### Interface (25 categories)
 
-| Category      | Subpath                          | Icons (per variant) | Examples                                                                                               |
-| ------------- | -------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------ |
-| Arrows        | `@prastavna/icons/arrows`        | 26                  | `arrowRight`, `arrowLeft`, `arrowUp`, `arrowDown`, `chevronRight`, `chevronLeft`, `rotateCw`, `expand` |
-| Navigation    | `@prastavna/icons/navigation`    | 10                  | `home`, `menu`, `grid`, `list`, `sidebar`, `externalLink`, `anchor`, `compass`                         |
-| Actions       | `@prastavna/icons/actions`       | 18                  | `edit`, `trash`, `copy`, `save`, `share`, `upload`, `download`, `search`, `plus`, `check`              |
-| Files         | `@prastavna/icons/files`         | 10                  | `file`, `folder`, `folderOpen`, `image`, `video`, `audio`, `fileText`, `fileCode`                      |
-| Communication | `@prastavna/icons/communication` | 10                  | `mail`, `bell`, `bellOff`, `user`, `users`, `phone`, `messageCircle`, `messageSquare`                  |
-| UI            | `@prastavna/icons/ui`            | 16                  | `settings`, `eye`, `eyeOff`, `lock`, `unlock`, `star`, `heart`, `bookmark`, `flag`, `tag`              |
-| Shapes        | `@prastavna/icons/shapes`        | 8                   | `circle`, `square`, `triangle`, `diamond`, `hexagon`, `octagon`, `star`, `pentagon`                    |
-| Media         | `@prastavna/icons/media`         | 10                  | `camera`, `mic`, `micOff`, `speaker`, `monitor`, `tv`, `headphones`, `radio`                           |
-| Data          | `@prastavna/icons/data`          | 10                  | `barChart`, `lineChart`, `pieChart`, `table`, `database`, `server`, `activity`, `trendingUp`           |
-| Time          | `@prastavna/icons/time`          | 6                   | `clock`, `calendar`, `timer`, `hourglass`, `alarm`, `calendarDays`                                     |
-| Weather       | `@prastavna/icons/weather`       | 8                   | `sun`, `moon`, `cloud`, `cloudRain`, `cloudSnow`, `wind`, `lightning`, `snowflake`                     |
-| Maps          | `@prastavna/icons/maps`          | 5                   | `mapPin`, `map`, `globe`, `navigation`, `route`                                                        |
-| Social        | `@prastavna/icons/social`        | 7                   | `link`, `link2`, `rss`, `qrCode`, `share2`, `thumbsUp`, `thumbsDown`                                   |
-| Dev           | `@prastavna/icons/dev`           | 10                  | `code`, `terminal`, `bug`, `pkg`, `gitCommit`, `gitMerge`, `gitPullRequest`, `brackets`                |
-| Commerce      | `@prastavna/icons/commerce`      | 8                   | `shoppingCart`, `shoppingBag`, `creditCard`, `receipt`, `wallet`, `dollarSign`, `percent`, `gift`      |
+| Category      | Subpath                          | Icons (per variant) | Examples                                                                                                   |
+| ------------- | -------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Arrows        | `@prastavna/icons/arrows`        | 23                  | `arrowRight`, `arrowLeft`, `arrowUp`, `arrowDown`, `arrowUpRight`, `arrowDownLeft`, `chevronRight`         |
+| Navigation    | `@prastavna/icons/navigation`    | 15                  | `home`, `menu`, `grid`, `list`, `sidebar`, `externalLink`, `anchor`                                        |
+| Actions       | `@prastavna/icons/actions`       | 29                  | `edit`, `trash`, `copy`, `save`, `share`, `upload`, `download`                                             |
+| Files         | `@prastavna/icons/files`         | 10                  | `file`, `folder`, `folderOpen`, `image`, `video`, `audio`, `fileText`                                      |
+| Communication | `@prastavna/icons/communication` | 16                  | `mail`, `bell`, `bellOff`, `user`, `users`, `phone`, `messageCircle`                                       |
+| UI            | `@prastavna/icons/ui`            | 21                  | `settings`, `eye`, `eyeOff`, `lock`, `unlock`, `star`, `heart`                                             |
+| Shapes        | `@prastavna/icons/shapes`        | 8                   | `circleShape`, `squareShape`, `triangleShape`, `diamondShape`, `hexagonShape`, `octagonShape`, `starShape` |
+| Media         | `@prastavna/icons/media`         | 10                  | `camera`, `mic`, `micOff`, `speaker`, `monitor`, `tv`, `headphones`                                        |
+| Data          | `@prastavna/icons/data`          | 10                  | `barChart`, `lineChart`, `pieChart`, `table`, `database`, `server`, `activity`                             |
+| Time          | `@prastavna/icons/time`          | 6                   | `clock`, `calendar`, `timer`, `hourglass`, `alarm`, `calendarDays`                                         |
+| Weather       | `@prastavna/icons/weather`       | 8                   | `sun`, `moon`, `cloud`, `cloudRain`, `cloudSnow`, `wind`, `lightning`                                      |
+| Maps          | `@prastavna/icons/maps`          | 5                   | `mapPin`, `map`, `globe`, `navigation`, `route`                                                            |
+| Social        | `@prastavna/icons/social`        | 7                   | `link`, `link2`, `rss`, `qrCode`, `share2`, `thumbsUp`, `thumbsDown`                                       |
+| Dev           | `@prastavna/icons/dev`           | 14                  | `code`, `terminal`, `bug`, `pkg`, `gitCommit`, `gitMerge`, `gitPullRequest`                                |
+| Commerce      | `@prastavna/icons/commerce`      | 8                   | `shoppingCart`, `shoppingBag`, `creditCard`, `receipt`, `wallet`, `dollarSign`, `percent`                  |
+| Editor        | `@prastavna/icons/editor`        | 30                  | `bold`, `italic`, `underline`, `strikethrough`, `alignLeft`, `alignCenter`, `alignRight`                   |
+| Security      | `@prastavna/icons/security`      | 19                  | `shield`, `shieldCheck`, `shieldX`, `shieldOff`, `shieldHalf`, `shieldLock`, `shieldPlus`                  |
+| Devices       | `@prastavna/icons/devices`       | 30                  | `mobile`, `desktop`, `laptop`, `tablet`, `smartwatch`, `imac`, `keyboard`                                  |
+| Layout        | `@prastavna/icons/layout`        | 36                  | `layout`, `layout2`, `dashboard`, `grid`, `list`, `kanban`, `sidebar`                                      |
+| Transport     | `@prastavna/icons/transport`     | 28                  | `car`, `carSuv`, `bus`, `train`, `plane`, `planeDeparture`, `planeArrival`                                 |
+| Health        | `@prastavna/icons/health`        | 27                  | `heartBroken`, `pill`, `pills`, `stethoscope`, `thermometer`, `firstAidKit`, `medicalCross`                |
+| Nature        | `@prastavna/icons/nature`        | 23                  | `leaf`, `trees`, `plant`, `flower`, `mountain`, `flame`, `droplet`                                         |
+| Gaming        | `@prastavna/icons/gaming`        | 27                  | `gamepad`, `gamepad2`, `gamepad3`, `dice`, `dice1`, `dice2`, `dice3`                                       |
+| Math          | `@prastavna/icons/math`          | 21                  | `calculator`, `divide`, `equal`, `infinity`, `mathFunction`, `squareRoot`, `ruler`                         |
+| Status        | `@prastavna/icons/status`        | 16                  | `circleCheck`, `circleX`, `alertCircle`, `squareCheck`, `squareX`, `circleDot`, `ban`                      |
 
 Each category has outline + filled variants. Root imports use category-prefixed names (e.g. `noteQuarter`, `clefTreble`); subpath imports use short names (e.g. `quarter`, `treble`).
 
@@ -483,10 +493,10 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 
 | Root export     | Subpath export | Variant |
 | --------------- | -------------- | ------- |
-| `bowUp`         | `up`           | outline |
-| `bowUpFilled`   | `upFilled`     | filled  |
 | `bowDown`       | `down`         | outline |
 | `bowDownFilled` | `downFilled`   | filled  |
+| `bowUp`         | `up`           | outline |
+| `bowUpFilled`   | `upFilled`     | filled  |
 
 </details>
 
@@ -510,6 +520,1192 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 
 </details>
 
+<details>
+<summary>Notation Extended (24 exports)</summary>
+
+| Root export                     | Subpath export          | Variant |
+| ------------------------------- | ----------------------- | ------- |
+| `notationBreathMark`            | `breathMark`            | outline |
+| `notationBreathMarkFilled`      | `breathMarkFilled`      | filled  |
+| `notationCaesura`               | `caesura`               | outline |
+| `notationCaesuraFilled`         | `caesuraFilled`         | filled  |
+| `notationGlissando`             | `glissando`             | outline |
+| `notationGlissandoFilled`       | `glissandoFilled`       | filled  |
+| `notationArpeggio`              | `arpeggio`              | outline |
+| `notationArpeggioFilled`        | `arpeggioFilled`        | filled  |
+| `notationPortamento`            | `portamento`            | outline |
+| `notationPortamentoFilled`      | `portamentoFilled`      | filled  |
+| `notationVibrato`               | `vibrato`               | outline |
+| `notationVibratoFilled`         | `vibratoFilled`         | filled  |
+| `notationHarmonics`             | `harmonics`             | outline |
+| `notationHarmonicsFilled`       | `harmonicsFilled`       | filled  |
+| `notationSnapPizzicato`         | `snapPizzicato`         | outline |
+| `notationSnapPizzicatoFilled`   | `snapPizzicatoFilled`   | filled  |
+| `notationBartokPizzicato`       | `bartokPizzicato`       | outline |
+| `notationBartokPizzicatoFilled` | `bartokPizzicatoFilled` | filled  |
+| `notationColLegno`              | `colLegno`              | outline |
+| `notationColLegnoFilled`        | `colLegnoFilled`        | filled  |
+| `notationSulPonticello`         | `sulPonticello`         | outline |
+| `notationSulPonticelloFilled`   | `sulPonticelloFilled`   | filled  |
+| `notationTrillExtended`         | `trillExtended`         | outline |
+| `notationTrillExtendedFilled`   | `trillExtendedFilled`   | filled  |
+
+</details>
+
+<details>
+<summary>Instruments (20 exports)</summary>
+
+| Root export                 | Subpath export    | Variant |
+| --------------------------- | ----------------- | ------- |
+| `instrumentGuitar`          | `guitar`          | outline |
+| `instrumentGuitarFilled`    | `guitarFilled`    | filled  |
+| `instrumentPiano`           | `piano`           | outline |
+| `instrumentPianoFilled`     | `pianoFilled`     | filled  |
+| `instrumentViolin`          | `violin`          | outline |
+| `instrumentViolinFilled`    | `violinFilled`    | filled  |
+| `instrumentDrum`            | `drum`            | outline |
+| `instrumentDrumFilled`      | `drumFilled`      | filled  |
+| `instrumentTrumpet`         | `trumpet`         | outline |
+| `instrumentTrumpetFilled`   | `trumpetFilled`   | filled  |
+| `instrumentSaxophone`       | `saxophone`       | outline |
+| `instrumentSaxophoneFilled` | `saxophoneFilled` | filled  |
+| `instrumentFlute`           | `flute`           | outline |
+| `instrumentFluteFilled`     | `fluteFilled`     | filled  |
+| `instrumentHarp`            | `harp`            | outline |
+| `instrumentHarpFilled`      | `harpFilled`      | filled  |
+| `instrumentDrumKit`         | `drumKit`         | outline |
+| `instrumentDrumKitFilled`   | `drumKitFilled`   | filled  |
+| `instrumentAccordion`       | `accordion`       | outline |
+| `instrumentAccordionFilled` | `accordionFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Player (24 exports)</summary>
+
+| Root export               | Subpath export      | Variant |
+| ------------------------- | ------------------- | ------- |
+| `playerPlay`              | `play`              | outline |
+| `playerPlayFilled`        | `playFilled`        | filled  |
+| `playerPause`             | `pause`             | outline |
+| `playerPauseFilled`       | `pauseFilled`       | filled  |
+| `playerStop`              | `stop`              | outline |
+| `playerStopFilled`        | `stopFilled`        | filled  |
+| `playerSkipForward`       | `skipForward`       | outline |
+| `playerSkipForwardFilled` | `skipForwardFilled` | filled  |
+| `playerSkipBack`          | `skipBack`          | outline |
+| `playerSkipBackFilled`    | `skipBackFilled`    | filled  |
+| `playerShuffle`           | `shuffle`           | outline |
+| `playerShuffleFilled`     | `shuffleFilled`     | filled  |
+| `playerRepeat`            | `repeat`            | outline |
+| `playerRepeatFilled`      | `repeatFilled`      | filled  |
+| `playerRepeatOnce`        | `repeatOnce`        | outline |
+| `playerRepeatOnceFilled`  | `repeatOnceFilled`  | filled  |
+| `playerVolume`            | `volume`            | outline |
+| `playerVolumeFilled`      | `volumeFilled`      | filled  |
+| `playerVolumeMute`        | `volumeMute`        | outline |
+| `playerVolumeMuteFilled`  | `volumeMuteFilled`  | filled  |
+| `playerVolumeLow`         | `volumeLow`         | outline |
+| `playerVolumeLowFilled`   | `volumeLowFilled`   | filled  |
+| `playerWaveform`          | `waveform`          | outline |
+| `playerWaveformFilled`    | `waveformFilled`    | filled  |
+
+</details>
+
+<details>
+<summary>Arrows (46 exports)</summary>
+
+| Root export             | Subpath export          | Variant |
+| ----------------------- | ----------------------- | ------- |
+| `arrowRight`            | `arrowRight`            | outline |
+| `arrowRightFilled`      | `arrowRightFilled`      | filled  |
+| `arrowLeft`             | `arrowLeft`             | outline |
+| `arrowLeftFilled`       | `arrowLeftFilled`       | filled  |
+| `arrowUp`               | `arrowUp`               | outline |
+| `arrowUpFilled`         | `arrowUpFilled`         | filled  |
+| `arrowDown`             | `arrowDown`             | outline |
+| `arrowDownFilled`       | `arrowDownFilled`       | filled  |
+| `arrowUpRight`          | `arrowUpRight`          | outline |
+| `arrowUpRightFilled`    | `arrowUpRightFilled`    | filled  |
+| `arrowDownLeft`         | `arrowDownLeft`         | outline |
+| `arrowDownLeftFilled`   | `arrowDownLeftFilled`   | filled  |
+| `chevronRight`          | `chevronRight`          | outline |
+| `chevronRightFilled`    | `chevronRightFilled`    | filled  |
+| `chevronLeft`           | `chevronLeft`           | outline |
+| `chevronLeftFilled`     | `chevronLeftFilled`     | filled  |
+| `chevronUp`             | `chevronUp`             | outline |
+| `chevronUpFilled`       | `chevronUpFilled`       | filled  |
+| `chevronDown`           | `chevronDown`           | outline |
+| `chevronDownFilled`     | `chevronDownFilled`     | filled  |
+| `chevronsRight`         | `chevronsRight`         | outline |
+| `chevronsRightFilled`   | `chevronsRightFilled`   | filled  |
+| `chevronsLeft`          | `chevronsLeft`          | outline |
+| `chevronsLeftFilled`    | `chevronsLeftFilled`    | filled  |
+| `chevronsUpDown`        | `chevronsUpDown`        | outline |
+| `chevronsUpDownFilled`  | `chevronsUpDownFilled`  | filled  |
+| `moveRight`             | `moveRight`             | outline |
+| `moveRightFilled`       | `moveRightFilled`       | filled  |
+| `moveLeft`              | `moveLeft`              | outline |
+| `moveLeftFilled`        | `moveLeftFilled`        | filled  |
+| `cornerDownRight`       | `cornerDownRight`       | outline |
+| `cornerDownRightFilled` | `cornerDownRightFilled` | filled  |
+| `cornerUpLeft`          | `cornerUpLeft`          | outline |
+| `cornerUpLeftFilled`    | `cornerUpLeftFilled`    | filled  |
+| `arrowUpDown`           | `arrowUpDown`           | outline |
+| `arrowUpDownFilled`     | `arrowUpDownFilled`     | filled  |
+| `arrowLeftRight`        | `arrowLeftRight`        | outline |
+| `arrowLeftRightFilled`  | `arrowLeftRightFilled`  | filled  |
+| `rotateCw`              | `rotateCw`              | outline |
+| `rotateCwFilled`        | `rotateCwFilled`        | filled  |
+| `rotateCcw`             | `rotateCcw`             | outline |
+| `rotateCcwFilled`       | `rotateCcwFilled`       | filled  |
+| `expand`                | `expand`                | outline |
+| `expandFilled`          | `expandFilled`          | filled  |
+| `shrink`                | `shrink`                | outline |
+| `shrinkFilled`          | `shrinkFilled`          | filled  |
+
+</details>
+
+<details>
+<summary>Navigation (30 exports)</summary>
+
+| Root export                      | Subpath export         | Variant |
+| -------------------------------- | ---------------------- | ------- |
+| `navigationHome`                 | `home`                 | outline |
+| `navigationHomeFilled`           | `homeFilled`           | filled  |
+| `navigationMenu`                 | `menu`                 | outline |
+| `navigationMenuFilled`           | `menuFilled`           | filled  |
+| `navigationGrid`                 | `grid`                 | outline |
+| `navigationGridFilled`           | `gridFilled`           | filled  |
+| `navigationList`                 | `list`                 | outline |
+| `navigationListFilled`           | `listFilled`           | filled  |
+| `navigationSidebar`              | `sidebar`              | outline |
+| `navigationSidebarFilled`        | `sidebarFilled`        | filled  |
+| `navigationExternalLink`         | `externalLink`         | outline |
+| `navigationExternalLinkFilled`   | `externalLinkFilled`   | filled  |
+| `navigationAnchor`               | `anchor`               | outline |
+| `navigationAnchorFilled`         | `anchorFilled`         | filled  |
+| `navigationCompass`              | `compass`              | outline |
+| `navigationCompassFilled`        | `compassFilled`        | filled  |
+| `navigationMoreHorizontal`       | `moreHorizontal`       | outline |
+| `navigationMoreHorizontalFilled` | `moreHorizontalFilled` | filled  |
+| `navigationMoreVertical`         | `moreVertical`         | outline |
+| `navigationMoreVerticalFilled`   | `moreVerticalFilled`   | filled  |
+| `navigationPanelLeft`            | `panelLeft`            | outline |
+| `navigationPanelLeftFilled`      | `panelLeftFilled`      | filled  |
+| `navigationPanelRight`           | `panelRight`           | outline |
+| `navigationPanelRightFilled`     | `panelRightFilled`     | filled  |
+| `navigationPanelBottom`          | `panelBottom`          | outline |
+| `navigationPanelBottomFilled`    | `panelBottomFilled`    | filled  |
+| `navigationColumns`              | `columns`              | outline |
+| `navigationColumnsFilled`        | `columnsFilled`        | filled  |
+| `navigationRows`                 | `rows`                 | outline |
+| `navigationRowsFilled`           | `rowsFilled`           | filled  |
+
+</details>
+
+<details>
+<summary>Actions (58 exports)</summary>
+
+| Root export            | Subpath export   | Variant |
+| ---------------------- | ---------------- | ------- |
+| `actionEdit`           | `edit`           | outline |
+| `actionEditFilled`     | `editFilled`     | filled  |
+| `actionTrash`          | `trash`          | outline |
+| `actionTrashFilled`    | `trashFilled`    | filled  |
+| `actionCopy`           | `copy`           | outline |
+| `actionCopyFilled`     | `copyFilled`     | filled  |
+| `actionSave`           | `save`           | outline |
+| `actionSaveFilled`     | `saveFilled`     | filled  |
+| `actionShare`          | `share`          | outline |
+| `actionShareFilled`    | `shareFilled`    | filled  |
+| `actionUpload`         | `upload`         | outline |
+| `actionUploadFilled`   | `uploadFilled`   | filled  |
+| `actionDownload`       | `download`       | outline |
+| `actionDownloadFilled` | `downloadFilled` | filled  |
+| `actionRefresh`        | `refresh`        | outline |
+| `actionRefreshFilled`  | `refreshFilled`  | filled  |
+| `actionFilter`         | `filter`         | outline |
+| `actionFilterFilled`   | `filterFilled`   | filled  |
+| `actionSort`           | `sort`           | outline |
+| `actionSortFilled`     | `sortFilled`     | filled  |
+| `actionSearch`         | `search`         | outline |
+| `actionSearchFilled`   | `searchFilled`   | filled  |
+| `actionPlus`           | `plus`           | outline |
+| `actionPlusFilled`     | `plusFilled`     | filled  |
+| `actionMinus`          | `minus`          | outline |
+| `actionMinusFilled`    | `minusFilled`    | filled  |
+| `actionCheck`          | `check`          | outline |
+| `actionCheckFilled`    | `checkFilled`    | filled  |
+| `actionX`              | `x`              | outline |
+| `actionXFilled`        | `xFilled`        | filled  |
+| `actionZoomIn`         | `zoomIn`         | outline |
+| `actionZoomInFilled`   | `zoomInFilled`   | filled  |
+| `actionZoomOut`        | `zoomOut`        | outline |
+| `actionZoomOutFilled`  | `zoomOutFilled`  | filled  |
+| `actionScissors`       | `scissors`       | outline |
+| `actionScissorsFilled` | `scissorsFilled` | filled  |
+| `actionPin`            | `pin`            | outline |
+| `actionPinFilled`      | `pinFilled`      | filled  |
+| `actionSend`           | `send`           | outline |
+| `actionSendFilled`     | `sendFilled`     | filled  |
+| `actionUndo`           | `undo`           | outline |
+| `actionUndoFilled`     | `undoFilled`     | filled  |
+| `actionRedo`           | `redo`           | outline |
+| `actionRedoFilled`     | `redoFilled`     | filled  |
+| `actionCut`            | `cut`            | outline |
+| `actionCutFilled`      | `cutFilled`      | filled  |
+| `actionPaste`          | `paste`          | outline |
+| `actionPasteFilled`    | `pasteFilled`    | filled  |
+| `actionBookmark`       | `bookmark`       | outline |
+| `actionBookmarkFilled` | `bookmarkFilled` | filled  |
+| `actionStar`           | `star`           | outline |
+| `actionStarFilled`     | `starFilled`     | filled  |
+| `actionHeart`          | `heart`          | outline |
+| `actionHeartFilled`    | `heartFilled`    | filled  |
+| `actionLink`           | `link`           | outline |
+| `actionLinkFilled`     | `linkFilled`     | filled  |
+| `actionUnlink`         | `unlink`         | outline |
+| `actionUnlinkFilled`   | `unlinkFilled`   | filled  |
+
+</details>
+
+<details>
+<summary>Files (20 exports)</summary>
+
+| Root export            | Subpath export     | Variant |
+| ---------------------- | ------------------ | ------- |
+| `fileFile`             | `file`             | outline |
+| `fileFileFilled`       | `fileFilled`       | filled  |
+| `fileFolder`           | `folder`           | outline |
+| `fileFolderFilled`     | `folderFilled`     | filled  |
+| `fileFolderOpen`       | `folderOpen`       | outline |
+| `fileFolderOpenFilled` | `folderOpenFilled` | filled  |
+| `fileImage`            | `image`            | outline |
+| `fileImageFilled`      | `imageFilled`      | filled  |
+| `fileVideo`            | `video`            | outline |
+| `fileVideoFilled`      | `videoFilled`      | filled  |
+| `fileAudio`            | `audio`            | outline |
+| `fileAudioFilled`      | `audioFilled`      | filled  |
+| `fileFileText`         | `fileText`         | outline |
+| `fileFileTextFilled`   | `fileTextFilled`   | filled  |
+| `fileFileCode`         | `fileCode`         | outline |
+| `fileFileCodeFilled`   | `fileCodeFilled`   | filled  |
+| `fileArchive`          | `archive`          | outline |
+| `fileArchiveFilled`    | `archiveFilled`    | filled  |
+| `fileHardDrive`        | `hardDrive`        | outline |
+| `fileHardDriveFilled`  | `hardDriveFilled`  | filled  |
+
+</details>
+
+<details>
+<summary>Communication (32 exports)</summary>
+
+| Root export                        | Subpath export        | Variant |
+| ---------------------------------- | --------------------- | ------- |
+| `communicationMail`                | `mail`                | outline |
+| `communicationMailFilled`          | `mailFilled`          | filled  |
+| `communicationBell`                | `bell`                | outline |
+| `communicationBellFilled`          | `bellFilled`          | filled  |
+| `communicationBellOff`             | `bellOff`             | outline |
+| `communicationBellOffFilled`       | `bellOffFilled`       | filled  |
+| `communicationUser`                | `user`                | outline |
+| `communicationUserFilled`          | `userFilled`          | filled  |
+| `communicationUsers`               | `users`               | outline |
+| `communicationUsersFilled`         | `usersFilled`         | filled  |
+| `communicationPhone`               | `phone`               | outline |
+| `communicationPhoneFilled`         | `phoneFilled`         | filled  |
+| `communicationMessageCircle`       | `messageCircle`       | outline |
+| `communicationMessageCircleFilled` | `messageCircleFilled` | filled  |
+| `communicationMessageSquare`       | `messageSquare`       | outline |
+| `communicationMessageSquareFilled` | `messageSquareFilled` | filled  |
+| `communicationInbox`               | `inbox`               | outline |
+| `communicationInboxFilled`         | `inboxFilled`         | filled  |
+| `communicationAtSign`              | `atSign`              | outline |
+| `communicationAtSignFilled`        | `atSignFilled`        | filled  |
+| `communicationMailOpen`            | `mailOpen`            | outline |
+| `communicationMailOpenFilled`      | `mailOpenFilled`      | filled  |
+| `communicationContact`             | `contact`             | outline |
+| `communicationContactFilled`       | `contactFilled`       | filled  |
+| `communicationPhoneOff`            | `phoneOff`            | outline |
+| `communicationPhoneOffFilled`      | `phoneOffFilled`      | filled  |
+| `communicationUserPlus`            | `userPlus`            | outline |
+| `communicationUserPlusFilled`      | `userPlusFilled`      | filled  |
+| `communicationUserMinus`           | `userMinus`           | outline |
+| `communicationUserMinusFilled`     | `userMinusFilled`     | filled  |
+| `communicationVoicemail`           | `voicemail`           | outline |
+| `communicationVoicemailFilled`     | `voicemailFilled`     | filled  |
+
+</details>
+
+<details>
+<summary>UI (42 exports)</summary>
+
+| Root export           | Subpath export        | Variant |
+| --------------------- | --------------------- | ------- |
+| `settings`            | `settings`            | outline |
+| `settingsFilled`      | `settingsFilled`      | filled  |
+| `eye`                 | `eye`                 | outline |
+| `eyeFilled`           | `eyeFilled`           | filled  |
+| `eyeOff`              | `eyeOff`              | outline |
+| `eyeOffFilled`        | `eyeOffFilled`        | filled  |
+| `lock`                | `lock`                | outline |
+| `lockFilled`          | `lockFilled`          | filled  |
+| `unlock`              | `unlock`              | outline |
+| `unlockFilled`        | `unlockFilled`        | filled  |
+| `star`                | `star`                | outline |
+| `starFilled`          | `starFilled`          | filled  |
+| `heart`               | `heart`               | outline |
+| `heartFilled`         | `heartFilled`         | filled  |
+| `bookmark`            | `bookmark`            | outline |
+| `bookmarkFilled`      | `bookmarkFilled`      | filled  |
+| `flag`                | `flag`                | outline |
+| `flagFilled`          | `flagFilled`          | filled  |
+| `tag`                 | `tag`                 | outline |
+| `tagFilled`           | `tagFilled`           | filled  |
+| `badge`               | `badge`               | outline |
+| `badgeFilled`         | `badgeFilled`         | filled  |
+| `circle`              | `circle`              | outline |
+| `circleFilled`        | `circleFilled`        | filled  |
+| `slash`               | `slash`               | outline |
+| `slashFilled`         | `slashFilled`         | filled  |
+| `info`                | `info`                | outline |
+| `infoFilled`          | `infoFilled`          | filled  |
+| `alertTriangle`       | `alertTriangle`       | outline |
+| `alertTriangleFilled` | `alertTriangleFilled` | filled  |
+| `helpCircle`          | `helpCircle`          | outline |
+| `helpCircleFilled`    | `helpCircleFilled`    | filled  |
+| `loader`              | `loader`              | outline |
+| `loaderFilled`        | `loaderFilled`        | filled  |
+| `toggle`              | `toggle`              | outline |
+| `toggleFilled`        | `toggleFilled`        | filled  |
+| `toggleOff`           | `toggleOff`           | outline |
+| `toggleOffFilled`     | `toggleOffFilled`     | filled  |
+| `slider`              | `slider`              | outline |
+| `sliderFilled`        | `sliderFilled`        | filled  |
+| `tooltip`             | `tooltip`             | outline |
+| `tooltipFilled`       | `tooltipFilled`       | filled  |
+
+</details>
+
+<details>
+<summary>Shapes (16 exports)</summary>
+
+| Root export                | Subpath export        | Variant |
+| -------------------------- | --------------------- | ------- |
+| `shapeCircleShape`         | `circleShape`         | outline |
+| `shapeCircleShapeFilled`   | `circleShapeFilled`   | filled  |
+| `shapeSquareShape`         | `squareShape`         | outline |
+| `shapeSquareShapeFilled`   | `squareShapeFilled`   | filled  |
+| `shapeTriangleShape`       | `triangleShape`       | outline |
+| `shapeTriangleShapeFilled` | `triangleShapeFilled` | filled  |
+| `shapeDiamondShape`        | `diamondShape`        | outline |
+| `shapeDiamondShapeFilled`  | `diamondShapeFilled`  | filled  |
+| `shapeHexagonShape`        | `hexagonShape`        | outline |
+| `shapeHexagonShapeFilled`  | `hexagonShapeFilled`  | filled  |
+| `shapeOctagonShape`        | `octagonShape`        | outline |
+| `shapeOctagonShapeFilled`  | `octagonShapeFilled`  | filled  |
+| `shapeStarShape`           | `starShape`           | outline |
+| `shapeStarShapeFilled`     | `starShapeFilled`     | filled  |
+| `shapePentagonShape`       | `pentagonShape`       | outline |
+| `shapePentagonShapeFilled` | `pentagonShapeFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Media (20 exports)</summary>
+
+| Root export              | Subpath export      | Variant |
+| ------------------------ | ------------------- | ------- |
+| `mediaCamera`            | `camera`            | outline |
+| `mediaCameraFilled`      | `cameraFilled`      | filled  |
+| `mediaMic`               | `mic`               | outline |
+| `mediaMicFilled`         | `micFilled`         | filled  |
+| `mediaMicOff`            | `micOff`            | outline |
+| `mediaMicOffFilled`      | `micOffFilled`      | filled  |
+| `mediaSpeaker`           | `speaker`           | outline |
+| `mediaSpeakerFilled`     | `speakerFilled`     | filled  |
+| `mediaMonitor`           | `monitor`           | outline |
+| `mediaMonitorFilled`     | `monitorFilled`     | filled  |
+| `mediaTv`                | `tv`                | outline |
+| `mediaTvFilled`          | `tvFilled`          | filled  |
+| `mediaHeadphones`        | `headphones`        | outline |
+| `mediaHeadphonesFilled`  | `headphonesFilled`  | filled  |
+| `mediaRadio`             | `radio`             | outline |
+| `mediaRadioFilled`       | `radioFilled`       | filled  |
+| `mediaCameraOff`         | `cameraOff`         | outline |
+| `mediaCameraOffFilled`   | `cameraOffFilled`   | filled  |
+| `mediaScreenShare`       | `screenShare`       | outline |
+| `mediaScreenShareFilled` | `screenShareFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Data (20 exports)</summary>
+
+| Root export              | Subpath export       | Variant |
+| ------------------------ | -------------------- | ------- |
+| `dataBarChart`           | `barChart`           | outline |
+| `dataBarChartFilled`     | `barChartFilled`     | filled  |
+| `dataLineChart`          | `lineChart`          | outline |
+| `dataLineChartFilled`    | `lineChartFilled`    | filled  |
+| `dataPieChart`           | `pieChart`           | outline |
+| `dataPieChartFilled`     | `pieChartFilled`     | filled  |
+| `dataTable`              | `table`              | outline |
+| `dataTableFilled`        | `tableFilled`        | filled  |
+| `dataDatabase`           | `database`           | outline |
+| `dataDatabaseFilled`     | `databaseFilled`     | filled  |
+| `dataServer`             | `server`             | outline |
+| `dataServerFilled`       | `serverFilled`       | filled  |
+| `dataActivity`           | `activity`           | outline |
+| `dataActivityFilled`     | `activityFilled`     | filled  |
+| `dataTrendingUp`         | `trendingUp`         | outline |
+| `dataTrendingUpFilled`   | `trendingUpFilled`   | filled  |
+| `dataTrendingDown`       | `trendingDown`       | outline |
+| `dataTrendingDownFilled` | `trendingDownFilled` | filled  |
+| `dataGitBranch`          | `gitBranch`          | outline |
+| `dataGitBranchFilled`    | `gitBranchFilled`    | filled  |
+
+</details>
+
+<details>
+<summary>Time (12 exports)</summary>
+
+| Root export              | Subpath export       | Variant |
+| ------------------------ | -------------------- | ------- |
+| `timeClock`              | `clock`              | outline |
+| `timeClockFilled`        | `clockFilled`        | filled  |
+| `timeCalendar`           | `calendar`           | outline |
+| `timeCalendarFilled`     | `calendarFilled`     | filled  |
+| `timeTimer`              | `timer`              | outline |
+| `timeTimerFilled`        | `timerFilled`        | filled  |
+| `timeHourglass`          | `hourglass`          | outline |
+| `timeHourglassFilled`    | `hourglassFilled`    | filled  |
+| `timeAlarm`              | `alarm`              | outline |
+| `timeAlarmFilled`        | `alarmFilled`        | filled  |
+| `timeCalendarDays`       | `calendarDays`       | outline |
+| `timeCalendarDaysFilled` | `calendarDaysFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Weather (16 exports)</summary>
+
+| Root export              | Subpath export    | Variant |
+| ------------------------ | ----------------- | ------- |
+| `weatherSun`             | `sun`             | outline |
+| `weatherSunFilled`       | `sunFilled`       | filled  |
+| `weatherMoon`            | `moon`            | outline |
+| `weatherMoonFilled`      | `moonFilled`      | filled  |
+| `weatherCloud`           | `cloud`           | outline |
+| `weatherCloudFilled`     | `cloudFilled`     | filled  |
+| `weatherCloudRain`       | `cloudRain`       | outline |
+| `weatherCloudRainFilled` | `cloudRainFilled` | filled  |
+| `weatherCloudSnow`       | `cloudSnow`       | outline |
+| `weatherCloudSnowFilled` | `cloudSnowFilled` | filled  |
+| `weatherWind`            | `wind`            | outline |
+| `weatherWindFilled`      | `windFilled`      | filled  |
+| `weatherLightning`       | `lightning`       | outline |
+| `weatherLightningFilled` | `lightningFilled` | filled  |
+| `weatherSnowflake`       | `snowflake`       | outline |
+| `weatherSnowflakeFilled` | `snowflakeFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Maps (10 exports)</summary>
+
+| Root export           | Subpath export     | Variant |
+| --------------------- | ------------------ | ------- |
+| `mapMapPin`           | `mapPin`           | outline |
+| `mapMapPinFilled`     | `mapPinFilled`     | filled  |
+| `mapMap`              | `map`              | outline |
+| `mapMapFilled`        | `mapFilled`        | filled  |
+| `mapGlobe`            | `globe`            | outline |
+| `mapGlobeFilled`      | `globeFilled`      | filled  |
+| `mapNavigation`       | `navigation`       | outline |
+| `mapNavigationFilled` | `navigationFilled` | filled  |
+| `mapRoute`            | `route`            | outline |
+| `mapRouteFilled`      | `routeFilled`      | filled  |
+
+</details>
+
+<details>
+<summary>Social (14 exports)</summary>
+
+| Root export              | Subpath export     | Variant |
+| ------------------------ | ------------------ | ------- |
+| `socialLink`             | `link`             | outline |
+| `socialLinkFilled`       | `linkFilled`       | filled  |
+| `socialLink2`            | `link2`            | outline |
+| `socialLink2Filled`      | `link2Filled`      | filled  |
+| `socialRss`              | `rss`              | outline |
+| `socialRssFilled`        | `rssFilled`        | filled  |
+| `socialQrCode`           | `qrCode`           | outline |
+| `socialQrCodeFilled`     | `qrCodeFilled`     | filled  |
+| `socialShare2`           | `share2`           | outline |
+| `socialShare2Filled`     | `share2Filled`     | filled  |
+| `socialThumbsUp`         | `thumbsUp`         | outline |
+| `socialThumbsUpFilled`   | `thumbsUpFilled`   | filled  |
+| `socialThumbsDown`       | `thumbsDown`       | outline |
+| `socialThumbsDownFilled` | `thumbsDownFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Dev (28 exports)</summary>
+
+| Root export               | Subpath export         | Variant |
+| ------------------------- | ---------------------- | ------- |
+| `devCode`                 | `code`                 | outline |
+| `devCodeFilled`           | `codeFilled`           | filled  |
+| `devTerminal`             | `terminal`             | outline |
+| `devTerminalFilled`       | `terminalFilled`       | filled  |
+| `devBug`                  | `bug`                  | outline |
+| `devBugFilled`            | `bugFilled`            | filled  |
+| `devPkg`                  | `pkg`                  | outline |
+| `devPkgFilled`            | `pkgFilled`            | filled  |
+| `devGitCommit`            | `gitCommit`            | outline |
+| `devGitCommitFilled`      | `gitCommitFilled`      | filled  |
+| `devGitMerge`             | `gitMerge`             | outline |
+| `devGitMergeFilled`       | `gitMergeFilled`       | filled  |
+| `devGitPullRequest`       | `gitPullRequest`       | outline |
+| `devGitPullRequestFilled` | `gitPullRequestFilled` | filled  |
+| `devBrackets`             | `brackets`             | outline |
+| `devBracketsFilled`       | `bracketsFilled`       | filled  |
+| `devCurlyBraces`          | `curlyBraces`          | outline |
+| `devCurlyBracesFilled`    | `curlyBracesFilled`    | filled  |
+| `devCpu`                  | `cpu`                  | outline |
+| `devCpuFilled`            | `cpuFilled`            | filled  |
+| `devCloud`                | `cloud`                | outline |
+| `devCloudFilled`          | `cloudFilled`          | filled  |
+| `devWifi`                 | `wifi`                 | outline |
+| `devWifiFilled`           | `wifiFilled`           | filled  |
+| `devWifiOff`              | `wifiOff`              | outline |
+| `devWifiOffFilled`        | `wifiOffFilled`        | filled  |
+| `devWebhook`              | `webhook`              | outline |
+| `devWebhookFilled`        | `webhookFilled`        | filled  |
+
+</details>
+
+<details>
+<summary>Commerce (16 exports)</summary>
+
+| Root export                  | Subpath export       | Variant |
+| ---------------------------- | -------------------- | ------- |
+| `commerceShoppingCart`       | `shoppingCart`       | outline |
+| `commerceShoppingCartFilled` | `shoppingCartFilled` | filled  |
+| `commerceShoppingBag`        | `shoppingBag`        | outline |
+| `commerceShoppingBagFilled`  | `shoppingBagFilled`  | filled  |
+| `commerceCreditCard`         | `creditCard`         | outline |
+| `commerceCreditCardFilled`   | `creditCardFilled`   | filled  |
+| `commerceReceipt`            | `receipt`            | outline |
+| `commerceReceiptFilled`      | `receiptFilled`      | filled  |
+| `commerceWallet`             | `wallet`             | outline |
+| `commerceWalletFilled`       | `walletFilled`       | filled  |
+| `commerceDollarSign`         | `dollarSign`         | outline |
+| `commerceDollarSignFilled`   | `dollarSignFilled`   | filled  |
+| `commercePercent`            | `percent`            | outline |
+| `commercePercentFilled`      | `percentFilled`      | filled  |
+| `commerceGift`               | `gift`               | outline |
+| `commerceGiftFilled`         | `giftFilled`         | filled  |
+
+</details>
+
+<details>
+<summary>Editor (60 exports)</summary>
+
+| Root export                   | Subpath export          | Variant |
+| ----------------------------- | ----------------------- | ------- |
+| `editorBold`                  | `bold`                  | outline |
+| `editorBoldFilled`            | `boldFilled`            | filled  |
+| `editorItalic`                | `italic`                | outline |
+| `editorItalicFilled`          | `italicFilled`          | filled  |
+| `editorUnderline`             | `underline`             | outline |
+| `editorUnderlineFilled`       | `underlineFilled`       | filled  |
+| `editorStrikethrough`         | `strikethrough`         | outline |
+| `editorStrikethroughFilled`   | `strikethroughFilled`   | filled  |
+| `editorAlignLeft`             | `alignLeft`             | outline |
+| `editorAlignLeftFilled`       | `alignLeftFilled`       | filled  |
+| `editorAlignCenter`           | `alignCenter`           | outline |
+| `editorAlignCenterFilled`     | `alignCenterFilled`     | filled  |
+| `editorAlignRight`            | `alignRight`            | outline |
+| `editorAlignRightFilled`      | `alignRightFilled`      | filled  |
+| `editorAlignJustify`          | `alignJustify`          | outline |
+| `editorAlignJustifyFilled`    | `alignJustifyFilled`    | filled  |
+| `editorBlockquote`            | `blockquote`            | outline |
+| `editorBlockquoteFilled`      | `blockquoteFilled`      | filled  |
+| `editorHeading`               | `heading`               | outline |
+| `editorHeadingFilled`         | `headingFilled`         | filled  |
+| `editorIndentIncrease`        | `indentIncrease`        | outline |
+| `editorIndentIncreaseFilled`  | `indentIncreaseFilled`  | filled  |
+| `editorIndentDecrease`        | `indentDecrease`        | outline |
+| `editorIndentDecreaseFilled`  | `indentDecreaseFilled`  | filled  |
+| `editorHighlight`             | `highlight`             | outline |
+| `editorHighlightFilled`       | `highlightFilled`       | filled  |
+| `editorSubscript`             | `subscript`             | outline |
+| `editorSubscriptFilled`       | `subscriptFilled`       | filled  |
+| `editorSuperscript`           | `superscript`           | outline |
+| `editorSuperscriptFilled`     | `superscriptFilled`     | filled  |
+| `editorPilcrow`               | `pilcrow`               | outline |
+| `editorPilcrowFilled`         | `pilcrowFilled`         | filled  |
+| `editorTypography`            | `typography`            | outline |
+| `editorTypographyFilled`      | `typographyFilled`      | filled  |
+| `editorTextSize`              | `textSize`              | outline |
+| `editorTextSizeFilled`        | `textSizeFilled`        | filled  |
+| `editorLetterCase`            | `letterCase`            | outline |
+| `editorLetterCaseFilled`      | `letterCaseFilled`      | filled  |
+| `editorListNumbers`           | `listNumbers`           | outline |
+| `editorListNumbersFilled`     | `listNumbersFilled`     | filled  |
+| `editorListCheck`             | `listCheck`             | outline |
+| `editorListCheckFilled`       | `listCheckFilled`       | filled  |
+| `editorMarkdown`              | `markdown`              | outline |
+| `editorMarkdownFilled`        | `markdownFilled`        | filled  |
+| `editorLineHeight`            | `lineHeight`            | outline |
+| `editorLineHeightFilled`      | `lineHeightFilled`      | filled  |
+| `editorTextWrap`              | `textWrap`              | outline |
+| `editorTextWrapFilled`        | `textWrapFilled`        | filled  |
+| `editorTextColor`             | `textColor`             | outline |
+| `editorTextColorFilled`       | `textColorFilled`       | filled  |
+| `editorClearFormatting`       | `clearFormatting`       | outline |
+| `editorClearFormattingFilled` | `clearFormattingFilled` | filled  |
+| `editorQuote`                 | `quote`                 | outline |
+| `editorQuoteFilled`           | `quoteFilled`           | filled  |
+| `editorBaseline`              | `baseline`              | outline |
+| `editorBaselineFilled`        | `baselineFilled`        | filled  |
+| `editorTextRecognition`       | `textRecognition`       | outline |
+| `editorTextRecognitionFilled` | `textRecognitionFilled` | filled  |
+| `editorForms`                 | `forms`                 | outline |
+| `editorFormsFilled`           | `formsFilled`           | filled  |
+
+</details>
+
+<details>
+<summary>Security (38 exports)</summary>
+
+| Root export                  | Subpath export       | Variant |
+| ---------------------------- | -------------------- | ------- |
+| `securityShield`             | `shield`             | outline |
+| `securityShieldFilled`       | `shieldFilled`       | filled  |
+| `securityShieldCheck`        | `shieldCheck`        | outline |
+| `securityShieldCheckFilled`  | `shieldCheckFilled`  | filled  |
+| `securityShieldX`            | `shieldX`            | outline |
+| `securityShieldXFilled`      | `shieldXFilled`      | filled  |
+| `securityShieldOff`          | `shieldOff`          | outline |
+| `securityShieldOffFilled`    | `shieldOffFilled`    | filled  |
+| `securityShieldHalf`         | `shieldHalf`         | outline |
+| `securityShieldHalfFilled`   | `shieldHalfFilled`   | filled  |
+| `securityShieldLock`         | `shieldLock`         | outline |
+| `securityShieldLockFilled`   | `shieldLockFilled`   | filled  |
+| `securityShieldPlus`         | `shieldPlus`         | outline |
+| `securityShieldPlusFilled`   | `shieldPlusFilled`   | filled  |
+| `securityShieldBolt`         | `shieldBolt`         | outline |
+| `securityShieldBoltFilled`   | `shieldBoltFilled`   | filled  |
+| `securityKey`                | `key`                | outline |
+| `securityKeyFilled`          | `keyFilled`          | filled  |
+| `securityLockSquare`         | `lockSquare`         | outline |
+| `securityLockSquareFilled`   | `lockSquareFilled`   | filled  |
+| `securityFingerprint`        | `fingerprint`        | outline |
+| `securityFingerprintFilled`  | `fingerprintFilled`  | filled  |
+| `securityScan`               | `scan`               | outline |
+| `securityScanFilled`         | `scanFilled`         | filled  |
+| `securityPassword`           | `password`           | outline |
+| `securityPasswordFilled`     | `passwordFilled`     | filled  |
+| `securityAuth2fa`            | `auth2fa`            | outline |
+| `securityAuth2faFilled`      | `auth2faFilled`      | filled  |
+| `securityUserShield`         | `userShield`         | outline |
+| `securityUserShieldFilled`   | `userShieldFilled`   | filled  |
+| `securityLockAccess`         | `lockAccess`         | outline |
+| `securityLockAccessFilled`   | `lockAccessFilled`   | filled  |
+| `securityLockCode`           | `lockCode`           | outline |
+| `securityLockCodeFilled`     | `lockCodeFilled`     | filled  |
+| `securityLockQuestion`       | `lockQuestion`       | outline |
+| `securityLockQuestionFilled` | `lockQuestionFilled` | filled  |
+| `securityCircleKey`          | `circleKey`          | outline |
+| `securityCircleKeyFilled`    | `circleKeyFilled`    | filled  |
+
+</details>
+
+<details>
+<summary>Devices (60 exports)</summary>
+
+| Root export                   | Subpath export          | Variant |
+| ----------------------------- | ----------------------- | ------- |
+| `deviceMobile`                | `mobile`                | outline |
+| `deviceMobileFilled`          | `mobileFilled`          | filled  |
+| `deviceDesktop`               | `desktop`               | outline |
+| `deviceDesktopFilled`         | `desktopFilled`         | filled  |
+| `deviceLaptop`                | `laptop`                | outline |
+| `deviceLaptopFilled`          | `laptopFilled`          | filled  |
+| `deviceTablet`                | `tablet`                | outline |
+| `deviceTabletFilled`          | `tabletFilled`          | filled  |
+| `deviceSmartwatch`            | `smartwatch`            | outline |
+| `deviceSmartwatchFilled`      | `smartwatchFilled`      | filled  |
+| `deviceImac`                  | `imac`                  | outline |
+| `deviceImacFilled`            | `imacFilled`            | filled  |
+| `deviceKeyboard`              | `keyboard`              | outline |
+| `deviceKeyboardFilled`        | `keyboardFilled`        | filled  |
+| `deviceMouse`                 | `mouse`                 | outline |
+| `deviceMouseFilled`           | `mouseFilled`           | filled  |
+| `devicePrinter`               | `printer`               | outline |
+| `devicePrinterFilled`         | `printerFilled`         | filled  |
+| `deviceRouter`                | `router`                | outline |
+| `deviceRouterFilled`          | `routerFilled`          | filled  |
+| `deviceUsb`                   | `usb`                   | outline |
+| `deviceUsbFilled`             | `usbFilled`             | filled  |
+| `deviceBluetooth`             | `bluetooth`             | outline |
+| `deviceBluetoothFilled`       | `bluetoothFilled`       | filled  |
+| `deviceBattery`               | `battery`               | outline |
+| `deviceBatteryFilled`         | `batteryFilled`         | filled  |
+| `deviceBatteryLow`            | `batteryLow`            | outline |
+| `deviceBatteryLowFilled`      | `batteryLowFilled`      | filled  |
+| `deviceBatteryMedium`         | `batteryMedium`         | outline |
+| `deviceBatteryMediumFilled`   | `batteryMediumFilled`   | filled  |
+| `deviceBatteryHigh`           | `batteryHigh`           | outline |
+| `deviceBatteryHighFilled`     | `batteryHighFilled`     | filled  |
+| `deviceBatteryFull`           | `batteryFull`           | outline |
+| `deviceBatteryFullFilled`     | `batteryFullFilled`     | filled  |
+| `deviceBatteryCharging`       | `batteryCharging`       | outline |
+| `deviceBatteryChargingFilled` | `batteryChargingFilled` | filled  |
+| `devicePlug`                  | `plug`                  | outline |
+| `devicePlugFilled`            | `plugFilled`            | filled  |
+| `devicePower`                 | `power`                 | outline |
+| `devicePowerFilled`           | `powerFilled`           | filled  |
+| `deviceCast`                  | `cast`                  | outline |
+| `deviceCastFilled`            | `castFilled`            | filled  |
+| `deviceCpu`                   | `cpu`                   | outline |
+| `deviceCpuFilled`             | `cpuFilled`             | filled  |
+| `deviceServer`                | `server`                | outline |
+| `deviceServerFilled`          | `serverFilled`          | filled  |
+| `deviceSdCard`                | `sdCard`                | outline |
+| `deviceSdCardFilled`          | `sdCardFilled`          | filled  |
+| `deviceSimCard`               | `simCard`               | outline |
+| `deviceSimCardFilled`         | `simCardFilled`         | filled  |
+| `deviceFloppyDisk`            | `floppyDisk`            | outline |
+| `deviceFloppyDiskFilled`      | `floppyDiskFilled`      | filled  |
+| `deviceAirpods`               | `airpods`               | outline |
+| `deviceAirpodsFilled`         | `airpodsFilled`         | filled  |
+| `deviceRemote`                | `remote`                | outline |
+| `deviceRemoteFilled`          | `remoteFilled`          | filled  |
+| `deviceSpeakerphone`          | `speakerphone`          | outline |
+| `deviceSpeakerphoneFilled`    | `speakerphoneFilled`    | filled  |
+| `deviceChargingStation`       | `chargingStation`       | outline |
+| `deviceChargingStationFilled` | `chargingStationFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Layout (72 exports)</summary>
+
+| Root export                        | Subpath export               | Variant |
+| ---------------------------------- | ---------------------------- | ------- |
+| `layoutLayout`                     | `layout`                     | outline |
+| `layoutLayoutFilled`               | `layoutFilled`               | filled  |
+| `layoutLayout2`                    | `layout2`                    | outline |
+| `layoutLayout2Filled`              | `layout2Filled`              | filled  |
+| `layoutDashboard`                  | `dashboard`                  | outline |
+| `layoutDashboardFilled`            | `dashboardFilled`            | filled  |
+| `layoutGrid`                       | `grid`                       | outline |
+| `layoutGridFilled`                 | `gridFilled`                 | filled  |
+| `layoutList`                       | `list`                       | outline |
+| `layoutListFilled`                 | `listFilled`                 | filled  |
+| `layoutKanban`                     | `kanban`                     | outline |
+| `layoutKanbanFilled`               | `kanbanFilled`               | filled  |
+| `layoutSidebar`                    | `sidebar`                    | outline |
+| `layoutSidebarFilled`              | `sidebarFilled`              | filled  |
+| `layoutSidebarLeftCollapse`        | `sidebarLeftCollapse`        | outline |
+| `layoutSidebarLeftCollapseFilled`  | `sidebarLeftCollapseFilled`  | filled  |
+| `layoutSidebarRightCollapse`       | `sidebarRightCollapse`       | outline |
+| `layoutSidebarRightCollapseFilled` | `sidebarRightCollapseFilled` | filled  |
+| `layoutColumns`                    | `columns`                    | outline |
+| `layoutColumnsFilled`              | `columnsFilled`              | filled  |
+| `layoutRows`                       | `rows`                       | outline |
+| `layoutRowsFilled`                 | `rowsFilled`                 | filled  |
+| `layoutNavbar`                     | `navbar`                     | outline |
+| `layoutNavbarFilled`               | `navbarFilled`               | filled  |
+| `layoutBottombar`                  | `bottombar`                  | outline |
+| `layoutBottombarFilled`            | `bottombarFilled`            | filled  |
+| `layoutCards`                      | `cards`                      | outline |
+| `layoutCardsFilled`                | `cardsFilled`                | filled  |
+| `layoutBoard`                      | `board`                      | outline |
+| `layoutBoardFilled`                | `boardFilled`                | filled  |
+| `layoutColumns1`                   | `columns1`                   | outline |
+| `layoutColumns1Filled`             | `columns1Filled`             | filled  |
+| `layoutColumns2`                   | `columns2`                   | outline |
+| `layoutColumns2Filled`             | `columns2Filled`             | filled  |
+| `layoutColumns3`                   | `columns3`                   | outline |
+| `layoutColumns3Filled`             | `columns3Filled`             | filled  |
+| `layoutStack`                      | `stack`                      | outline |
+| `layoutStackFilled`                | `stackFilled`                | filled  |
+| `layoutStack2`                     | `stack2`                     | outline |
+| `layoutStack2Filled`               | `stack2Filled`               | filled  |
+| `layoutStack3`                     | `stack3`                     | outline |
+| `layoutStack3Filled`               | `stack3Filled`               | filled  |
+| `layoutMaximize`                   | `maximize`                   | outline |
+| `layoutMaximizeFilled`             | `maximizeFilled`             | filled  |
+| `layoutMinimize`                   | `minimize`                   | outline |
+| `layoutMinimizeFilled`             | `minimizeFilled`             | filled  |
+| `layoutCrop`                       | `crop`                       | outline |
+| `layoutCropFilled`                 | `cropFilled`                 | filled  |
+| `layoutResize`                     | `resize`                     | outline |
+| `layoutResizeFilled`               | `resizeFilled`               | filled  |
+| `layoutWindow`                     | `window`                     | outline |
+| `layoutWindowFilled`               | `windowFilled`               | filled  |
+| `layoutSeparator`                  | `separator`                  | outline |
+| `layoutSeparatorFilled`            | `separatorFilled`            | filled  |
+| `layoutDistributeHorizontal`       | `distributeHorizontal`       | outline |
+| `layoutDistributeHorizontalFilled` | `distributeHorizontalFilled` | filled  |
+| `layoutDistributeVertical`         | `distributeVertical`         | outline |
+| `layoutDistributeVerticalFilled`   | `distributeVerticalFilled`   | filled  |
+| `layoutPictureInPicture`           | `pictureInPicture`           | outline |
+| `layoutPictureInPictureFilled`     | `pictureInPictureFilled`     | filled  |
+| `layoutBoxAlignTop`                | `boxAlignTop`                | outline |
+| `layoutBoxAlignTopFilled`          | `boxAlignTopFilled`          | filled  |
+| `layoutBoxAlignBottom`             | `boxAlignBottom`             | outline |
+| `layoutBoxAlignBottomFilled`       | `boxAlignBottomFilled`       | filled  |
+| `layoutBoxAlignLeft`               | `boxAlignLeft`               | outline |
+| `layoutBoxAlignLeftFilled`         | `boxAlignLeftFilled`         | filled  |
+| `layoutBoxAlignRight`              | `boxAlignRight`              | outline |
+| `layoutBoxAlignRightFilled`        | `boxAlignRightFilled`        | filled  |
+| `layoutBorderAll`                  | `borderAll`                  | outline |
+| `layoutBorderAllFilled`            | `borderAllFilled`            | filled  |
+| `layoutBorderNone`                 | `borderNone`                 | outline |
+| `layoutBorderNoneFilled`           | `borderNoneFilled`           | filled  |
+
+</details>
+
+<details>
+<summary>Transport (56 exports)</summary>
+
+| Root export                       | Subpath export           | Variant |
+| --------------------------------- | ------------------------ | ------- |
+| `transportCar`                    | `car`                    | outline |
+| `transportCarFilled`              | `carFilled`              | filled  |
+| `transportCarSuv`                 | `carSuv`                 | outline |
+| `transportCarSuvFilled`           | `carSuvFilled`           | filled  |
+| `transportBus`                    | `bus`                    | outline |
+| `transportBusFilled`              | `busFilled`              | filled  |
+| `transportTrain`                  | `train`                  | outline |
+| `transportTrainFilled`            | `trainFilled`            | filled  |
+| `transportPlane`                  | `plane`                  | outline |
+| `transportPlaneFilled`            | `planeFilled`            | filled  |
+| `transportPlaneDeparture`         | `planeDeparture`         | outline |
+| `transportPlaneDepartureFilled`   | `planeDepartureFilled`   | filled  |
+| `transportPlaneArrival`           | `planeArrival`           | outline |
+| `transportPlaneArrivalFilled`     | `planeArrivalFilled`     | filled  |
+| `transportShip`                   | `ship`                   | outline |
+| `transportShipFilled`             | `shipFilled`             | filled  |
+| `transportFerry`                  | `ferry`                  | outline |
+| `transportFerryFilled`            | `ferryFilled`            | filled  |
+| `transportSailboat`               | `sailboat`               | outline |
+| `transportSailboatFilled`         | `sailboatFilled`         | filled  |
+| `transportTruck`                  | `truck`                  | outline |
+| `transportTruckFilled`            | `truckFilled`            | filled  |
+| `transportBike`                   | `bike`                   | outline |
+| `transportBikeFilled`             | `bikeFilled`             | filled  |
+| `transportMotorbike`              | `motorbike`              | outline |
+| `transportMotorbikeFilled`        | `motorbikeFilled`        | filled  |
+| `transportScooter`                | `scooter`                | outline |
+| `transportScooterFilled`          | `scooterFilled`          | filled  |
+| `transportAmbulance`              | `ambulance`              | outline |
+| `transportAmbulanceFilled`        | `ambulanceFilled`        | filled  |
+| `transportHelicopter`             | `helicopter`             | outline |
+| `transportHelicopterFilled`       | `helicopterFilled`       | filled  |
+| `transportRocket`                 | `rocket`                 | outline |
+| `transportRocketFilled`           | `rocketFilled`           | filled  |
+| `transportRoad`                   | `road`                   | outline |
+| `transportRoadFilled`             | `roadFilled`             | filled  |
+| `transportParking`                | `parking`                | outline |
+| `transportParkingFilled`          | `parkingFilled`          | filled  |
+| `transportTrafficLights`          | `trafficLights`          | outline |
+| `transportTrafficLightsFilled`    | `trafficLightsFilled`    | filled  |
+| `transportWalk`                   | `walk`                   | outline |
+| `transportWalkFilled`             | `walkFilled`             | filled  |
+| `transportRun`                    | `run`                    | outline |
+| `transportRunFilled`              | `runFilled`              | filled  |
+| `transportMapRoute`               | `mapRoute`               | outline |
+| `transportMapRouteFilled`         | `mapRouteFilled`         | filled  |
+| `transportLocation`               | `location`               | outline |
+| `transportLocationFilled`         | `locationFilled`         | filled  |
+| `transportWheel`                  | `wheel`                  | outline |
+| `transportWheelFilled`            | `wheelFilled`            | filled  |
+| `transportSteeringWheel`          | `steeringWheel`          | outline |
+| `transportSteeringWheelFilled`    | `steeringWheelFilled`    | filled  |
+| `transportManualGearbox`          | `manualGearbox`          | outline |
+| `transportManualGearboxFilled`    | `manualGearboxFilled`    | filled  |
+| `transportAutomaticGearbox`       | `automaticGearbox`       | outline |
+| `transportAutomaticGearboxFilled` | `automaticGearboxFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Health (54 exports)</summary>
+
+| Root export                | Subpath export       | Variant |
+| -------------------------- | -------------------- | ------- |
+| `healthHeartBroken`        | `heartBroken`        | outline |
+| `healthHeartBrokenFilled`  | `heartBrokenFilled`  | filled  |
+| `healthPill`               | `pill`               | outline |
+| `healthPillFilled`         | `pillFilled`         | filled  |
+| `healthPills`              | `pills`              | outline |
+| `healthPillsFilled`        | `pillsFilled`        | filled  |
+| `healthStethoscope`        | `stethoscope`        | outline |
+| `healthStethoscopeFilled`  | `stethoscopeFilled`  | filled  |
+| `healthThermometer`        | `thermometer`        | outline |
+| `healthThermometerFilled`  | `thermometerFilled`  | filled  |
+| `healthFirstAidKit`        | `firstAidKit`        | outline |
+| `healthFirstAidKitFilled`  | `firstAidKitFilled`  | filled  |
+| `healthMedicalCross`       | `medicalCross`       | outline |
+| `healthMedicalCrossFilled` | `medicalCrossFilled` | filled  |
+| `healthDna`                | `dna`                | outline |
+| `healthDnaFilled`          | `dnaFilled`          | filled  |
+| `healthBrain`              | `brain`              | outline |
+| `healthBrainFilled`        | `brainFilled`        | filled  |
+| `healthBone`               | `bone`               | outline |
+| `healthBoneFilled`         | `boneFilled`         | filled  |
+| `healthDental`             | `dental`             | outline |
+| `healthDentalFilled`       | `dentalFilled`       | filled  |
+| `healthVaccine`            | `vaccine`            | outline |
+| `healthVaccineFilled`      | `vaccineFilled`      | filled  |
+| `healthWheelchair`         | `wheelchair`         | outline |
+| `healthWheelchairFilled`   | `wheelchairFilled`   | filled  |
+| `healthDumbbell`           | `dumbbell`           | outline |
+| `healthDumbbellFilled`     | `dumbbellFilled`     | filled  |
+| `healthBarbell`            | `barbell`            | outline |
+| `healthBarbellFilled`      | `barbellFilled`      | filled  |
+| `healthYoga`               | `yoga`               | outline |
+| `healthYogaFilled`         | `yogaFilled`         | filled  |
+| `healthScale`              | `scale`              | outline |
+| `healthScaleFilled`        | `scaleFilled`        | filled  |
+| `healthHospital`           | `hospital`           | outline |
+| `healthHospitalFilled`     | `hospitalFilled`     | filled  |
+| `healthNurse`              | `nurse`              | outline |
+| `healthNurseFilled`        | `nurseFilled`        | filled  |
+| `healthBandage`            | `bandage`            | outline |
+| `healthBandageFilled`      | `bandageFilled`      | filled  |
+| `healthMicroscope`         | `microscope`         | outline |
+| `healthMicroscopeFilled`   | `microscopeFilled`   | filled  |
+| `healthTestPipe`           | `testPipe`           | outline |
+| `healthTestPipeFilled`     | `testPipeFilled`     | filled  |
+| `healthLungs`              | `lungs`              | outline |
+| `healthLungsFilled`        | `lungsFilled`        | filled  |
+| `healthVirus`              | `virus`              | outline |
+| `healthVirusFilled`        | `virusFilled`        | filled  |
+| `healthEar`                | `ear`                | outline |
+| `healthEarFilled`          | `earFilled`          | filled  |
+| `healthMassage`            | `massage`            | outline |
+| `healthMassageFilled`      | `massageFilled`      | filled  |
+| `healthStretching`         | `stretching`         | outline |
+| `healthStretchingFilled`   | `stretchingFilled`   | filled  |
+
+</details>
+
+<details>
+<summary>Nature (46 exports)</summary>
+
+| Root export             | Subpath export    | Variant |
+| ----------------------- | ----------------- | ------- |
+| `natureLeaf`            | `leaf`            | outline |
+| `natureLeafFilled`      | `leafFilled`      | filled  |
+| `natureTrees`           | `trees`           | outline |
+| `natureTreesFilled`     | `treesFilled`     | filled  |
+| `naturePlant`           | `plant`           | outline |
+| `naturePlantFilled`     | `plantFilled`     | filled  |
+| `natureFlower`          | `flower`          | outline |
+| `natureFlowerFilled`    | `flowerFilled`    | filled  |
+| `natureMountain`        | `mountain`        | outline |
+| `natureMountainFilled`  | `mountainFilled`  | filled  |
+| `natureFlame`           | `flame`           | outline |
+| `natureFlameFilled`     | `flameFilled`     | filled  |
+| `natureDroplet`         | `droplet`         | outline |
+| `natureDropletFilled`   | `dropletFilled`   | filled  |
+| `natureBug`             | `bug`             | outline |
+| `natureBugFilled`       | `bugFilled`       | filled  |
+| `natureButterfly`       | `butterfly`       | outline |
+| `natureButterflyFilled` | `butterflyFilled` | filled  |
+| `natureFish`            | `fish`            | outline |
+| `natureFishFilled`      | `fishFilled`      | filled  |
+| `naturePaw`             | `paw`             | outline |
+| `naturePawFilled`       | `pawFilled`       | filled  |
+| `natureFeather`         | `feather`         | outline |
+| `natureFeatherFilled`   | `featherFilled`   | filled  |
+| `natureSeedling`        | `seedling`        | outline |
+| `natureSeedlingFilled`  | `seedlingFilled`  | filled  |
+| `natureSunrise`         | `sunrise`         | outline |
+| `natureSunriseFilled`   | `sunriseFilled`   | filled  |
+| `natureSunset`          | `sunset`          | outline |
+| `natureSunsetFilled`    | `sunsetFilled`    | filled  |
+| `natureRainbow`         | `rainbow`         | outline |
+| `natureRainbowFilled`   | `rainbowFilled`   | filled  |
+| `natureVolcano`         | `volcano`         | outline |
+| `natureVolcanoFilled`   | `volcanoFilled`   | filled  |
+| `natureCactus`          | `cactus`          | outline |
+| `natureCactusFilled`    | `cactusFilled`    | filled  |
+| `natureMushroom`        | `mushroom`        | outline |
+| `natureMushroomFilled`  | `mushroomFilled`  | filled  |
+| `naturePlanet`          | `planet`          | outline |
+| `naturePlanetFilled`    | `planetFilled`    | filled  |
+| `natureSunHigh`         | `sunHigh`         | outline |
+| `natureSunHighFilled`   | `sunHighFilled`   | filled  |
+| `natureTornado`         | `tornado`         | outline |
+| `natureTornadoFilled`   | `tornadoFilled`   | filled  |
+| `natureBeach`           | `beach`           | outline |
+| `natureBeachFilled`     | `beachFilled`     | filled  |
+
+</details>
+
+<details>
+<summary>Gaming (54 exports)</summary>
+
+| Root export                  | Subpath export         | Variant |
+| ---------------------------- | ---------------------- | ------- |
+| `gamingGamepad`              | `gamepad`              | outline |
+| `gamingGamepadFilled`        | `gamepadFilled`        | filled  |
+| `gamingGamepad2`             | `gamepad2`             | outline |
+| `gamingGamepad2Filled`       | `gamepad2Filled`       | filled  |
+| `gamingGamepad3`             | `gamepad3`             | outline |
+| `gamingGamepad3Filled`       | `gamepad3Filled`       | filled  |
+| `gamingDice`                 | `dice`                 | outline |
+| `gamingDiceFilled`           | `diceFilled`           | filled  |
+| `gamingDice1`                | `dice1`                | outline |
+| `gamingDice1Filled`          | `dice1Filled`          | filled  |
+| `gamingDice2`                | `dice2`                | outline |
+| `gamingDice2Filled`          | `dice2Filled`          | filled  |
+| `gamingDice3`                | `dice3`                | outline |
+| `gamingDice3Filled`          | `dice3Filled`          | filled  |
+| `gamingDice6`                | `dice6`                | outline |
+| `gamingDice6Filled`          | `dice6Filled`          | filled  |
+| `gamingTrophy`               | `trophy`               | outline |
+| `gamingTrophyFilled`         | `trophyFilled`         | filled  |
+| `gamingTarget`               | `target`               | outline |
+| `gamingTargetFilled`         | `targetFilled`         | filled  |
+| `gamingGhost`                | `ghost`                | outline |
+| `gamingGhostFilled`          | `ghostFilled`          | filled  |
+| `gamingGhost2`               | `ghost2`               | outline |
+| `gamingGhost2Filled`         | `ghost2Filled`         | filled  |
+| `gamingAlien`                | `alien`                | outline |
+| `gamingAlienFilled`          | `alienFilled`          | filled  |
+| `gamingChess`                | `chess`                | outline |
+| `gamingChessFilled`          | `chessFilled`          | filled  |
+| `gamingChessBishop`          | `chessBishop`          | outline |
+| `gamingChessBishopFilled`    | `chessBishopFilled`    | filled  |
+| `gamingChessKing`            | `chessKing`            | outline |
+| `gamingChessKingFilled`      | `chessKingFilled`      | filled  |
+| `gamingChessKnight`          | `chessKnight`          | outline |
+| `gamingChessKnightFilled`    | `chessKnightFilled`    | filled  |
+| `gamingChessQueen`           | `chessQueen`           | outline |
+| `gamingChessQueenFilled`     | `chessQueenFilled`     | filled  |
+| `gamingChessRook`            | `chessRook`            | outline |
+| `gamingChessRookFilled`      | `chessRookFilled`      | filled  |
+| `gamingCrown`                | `crown`                | outline |
+| `gamingCrownFilled`          | `crownFilled`          | filled  |
+| `gamingAward`                | `award`                | outline |
+| `gamingAwardFilled`          | `awardFilled`          | filled  |
+| `gamingMedal`                | `medal`                | outline |
+| `gamingMedalFilled`          | `medalFilled`          | filled  |
+| `gamingPuzzle`               | `puzzle`               | outline |
+| `gamingPuzzleFilled`         | `puzzleFilled`         | filled  |
+| `gamingSword`                | `sword`                | outline |
+| `gamingSwordFilled`          | `swordFilled`          | filled  |
+| `gamingBallBasketball`       | `ballBasketball`       | outline |
+| `gamingBallBasketballFilled` | `ballBasketballFilled` | filled  |
+| `gamingBallTennis`           | `ballTennis`           | outline |
+| `gamingBallTennisFilled`     | `ballTennisFilled`     | filled  |
+| `gamingBowling`              | `bowling`              | outline |
+| `gamingBowlingFilled`        | `bowlingFilled`        | filled  |
+
+</details>
+
+<details>
+<summary>Math (42 exports)</summary>
+
+| Root export              | Subpath export       | Variant |
+| ------------------------ | -------------------- | ------- |
+| `mathCalculator`         | `calculator`         | outline |
+| `mathCalculatorFilled`   | `calculatorFilled`   | filled  |
+| `mathDivide`             | `divide`             | outline |
+| `mathDivideFilled`       | `divideFilled`       | filled  |
+| `mathEqual`              | `equal`              | outline |
+| `mathEqualFilled`        | `equalFilled`        | filled  |
+| `mathInfinity`           | `infinity`           | outline |
+| `mathInfinityFilled`     | `infinityFilled`     | filled  |
+| `mathMathFunction`       | `mathFunction`       | outline |
+| `mathMathFunctionFilled` | `mathFunctionFilled` | filled  |
+| `mathSquareRoot`         | `squareRoot`         | outline |
+| `mathSquareRootFilled`   | `squareRootFilled`   | filled  |
+| `mathRuler`              | `ruler`              | outline |
+| `mathRulerFilled`        | `rulerFilled`        | filled  |
+| `mathRuler2`             | `ruler2`             | outline |
+| `mathRuler2Filled`       | `ruler2Filled`       | filled  |
+| `mathVector`             | `vector`             | outline |
+| `mathVectorFilled`       | `vectorFilled`       | filled  |
+| `mathMatrix`             | `matrix`             | outline |
+| `mathMatrixFilled`       | `matrixFilled`       | filled  |
+| `mathAngle`              | `angle`              | outline |
+| `mathAngleFilled`        | `angleFilled`        | filled  |
+| `mathOmega`              | `omega`              | outline |
+| `mathOmegaFilled`        | `omegaFilled`        | filled  |
+| `mathDelta`              | `delta`              | outline |
+| `mathDeltaFilled`        | `deltaFilled`        | filled  |
+| `mathVariable`           | `variable`           | outline |
+| `mathVariableFilled`     | `variableFilled`     | filled  |
+| `mathSum`                | `sum`                | outline |
+| `mathSumFilled`          | `sumFilled`          | filled  |
+| `mathPi`                 | `pi`                 | outline |
+| `mathPiFilled`           | `piFilled`           | filled  |
+| `mathIntegral`           | `integral`           | outline |
+| `mathIntegralFilled`     | `integralFilled`     | filled  |
+| `mathSymbols`            | `symbols`            | outline |
+| `mathSymbolsFilled`      | `symbolsFilled`      | filled  |
+| `mathAverage`            | `average`            | outline |
+| `mathAverageFilled`      | `averageFilled`      | filled  |
+| `mathMaximum`            | `maximum`            | outline |
+| `mathMaximumFilled`      | `maximumFilled`      | filled  |
+| `mathMinimum`            | `minimum`            | outline |
+| `mathMinimumFilled`      | `minimumFilled`      | filled  |
+
+</details>
+
+<details>
+<summary>Status (32 exports)</summary>
+
+| Root export                     | Subpath export            | Variant |
+| ------------------------------- | ------------------------- | ------- |
+| `statusCircleCheck`             | `circleCheck`             | outline |
+| `statusCircleCheckFilled`       | `circleCheckFilled`       | filled  |
+| `statusCircleX`                 | `circleX`                 | outline |
+| `statusCircleXFilled`           | `circleXFilled`           | filled  |
+| `statusAlertCircle`             | `alertCircle`             | outline |
+| `statusAlertCircleFilled`       | `alertCircleFilled`       | filled  |
+| `statusSquareCheck`             | `squareCheck`             | outline |
+| `statusSquareCheckFilled`       | `squareCheckFilled`       | filled  |
+| `statusSquareX`                 | `squareX`                 | outline |
+| `statusSquareXFilled`           | `squareXFilled`           | filled  |
+| `statusCircleDot`               | `circleDot`               | outline |
+| `statusCircleDotFilled`         | `circleDotFilled`         | filled  |
+| `statusBan`                     | `ban`                     | outline |
+| `statusBanFilled`               | `banFilled`               | filled  |
+| `statusBellRinging`             | `bellRinging`             | outline |
+| `statusBellRingingFilled`       | `bellRingingFilled`       | filled  |
+| `statusLoader2`                 | `loader2`                 | outline |
+| `statusLoader2Filled`           | `loader2Filled`           | filled  |
+| `statusProgress`                | `progress`                | outline |
+| `statusProgressFilled`          | `progressFilled`          | filled  |
+| `statusMoodSmile`               | `moodSmile`               | outline |
+| `statusMoodSmileFilled`         | `moodSmileFilled`         | filled  |
+| `statusMoodSad`                 | `moodSad`                 | outline |
+| `statusMoodSadFilled`           | `moodSadFilled`           | filled  |
+| `statusMoodNeutral`             | `moodNeutral`             | outline |
+| `statusMoodNeutralFilled`       | `moodNeutralFilled`       | filled  |
+| `statusSparkles`                | `sparkles`                | outline |
+| `statusSparklesFilled`          | `sparklesFilled`          | filled  |
+| `statusExclamationCircle`       | `exclamationCircle`       | outline |
+| `statusExclamationCircleFilled` | `exclamationCircleFilled` | filled  |
+| `statusClockCheck`              | `clockCheck`              | outline |
+| `statusClockCheckFilled`        | `clockCheckFilled`        | filled  |
+
+</details>
+
 ## SVG Conventions
 
 - **viewBox**: `0 0 24 24` (default for all icons)
@@ -520,7 +1716,14 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 
 ## Attribution
 
-Generic UI icons (Arrows, Navigation, Actions, Files, Communication, UI, Shapes, Media, Data, Time, Weather, Maps, Social, Dev, Commerce categories) have SVG paths sourced from [Lucide](https://lucide.dev) — MIT License.
+Music notation and instrument glyphs are original geometry drawn for this library.
+
+General interface icons are adapted from these open-source icon sets:
+
+- [Lucide](https://lucide.dev) — ISC License, with some icons derived from [Feather](https://feathericons.com) — MIT License. Used by the Arrows, Navigation, Actions, Files, Communication, UI, Shapes, Media, Data, Time, Weather, Maps, Social, Dev, and Commerce categories.
+- [Tabler Icons](https://tabler.io/icons) — MIT License. Used by the Editor, Security, Devices, Layout, Transport, Health, Nature, Gaming, Math, and Status categories.
+
+Full license texts are in [`LICENSES/`](./LICENSES). Per-file headers identify the source of each category.
 
 ## License
 

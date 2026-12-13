@@ -1,4 +1,4 @@
-// SVG paths sourced from Lucide (https://lucide.dev) — MIT License
+// SVG paths sourced from Lucide (https://lucide.dev) — ISC License
 import { createIcon } from "../../core/create-icon.ts";
 
 export const circleShape = createIcon({
