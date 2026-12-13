@@ -70,7 +70,7 @@ function renderCategoryTables() {
     lines.push(markdownTable(["Category", "Subpath", "Icons (per variant)", "Examples"], rows), "");
   }
   lines.push(
-    "Each category has outline + filled variants. Root imports use category-prefixed names (e.g. `noteQuarter`, `clefTreble`); subpath imports use short names (e.g. `quarter`, `treble`).",
+    "Each category has outline + filled variants. Root imports use category-prefixed names (e.g. `homeHouse`, `businessChartBar`); subpath imports use short names (e.g. `house`, `chartBar`).",
     "",
   );
   return lines.join("\n");

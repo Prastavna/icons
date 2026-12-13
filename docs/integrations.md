@@ -17,17 +17,17 @@ vp add @prastavna/icons
 Use `innerHTML` when you control the SVG source and want direct DOM rendering.
 
 ```ts
-import { noteQuarter, noteQuarterFilled } from "@prastavna/icons";
+import { homeHouse, homeHouseFilled } from "@prastavna/icons";
 
 const outlineTarget = document.querySelector<HTMLElement>('[data-icon="outline"]');
 const filledTarget = document.querySelector<HTMLElement>('[data-icon="filled"]');
 
 if (outlineTarget) {
-  outlineTarget.innerHTML = noteQuarter({ size: 28, color: "#7c3aed" });
+  outlineTarget.innerHTML = homeHouse({ size: 28, color: "#7c3aed" });
 }
 
 if (filledTarget) {
-  filledTarget.innerHTML = noteQuarterFilled({ size: 28, color: "#7c3aed" });
+  filledTarget.innerHTML = homeHouseFilled({ size: 28, color: "#7c3aed" });
 }
 ```
 
@@ -37,7 +37,7 @@ In React, render the returned string with `dangerouslySetInnerHTML` inside a sma
 
 ```tsx
 import type { CSSProperties } from "react";
-import { noteQuarter, type IconFunction } from "@prastavna/icons";
+import { homeHouse, type IconFunction } from "@prastavna/icons";
 
 type IconProps = {
   icon: IconFunction;
@@ -56,8 +56,8 @@ function SvgIcon({ icon, size = 24, color = "currentColor", style }: IconProps) 
   );
 }
 
-export function ScoreToolbar() {
-  return <SvgIcon icon={noteQuarter} size={28} color="#7c3aed" />;
+export function HomeBadge() {
+  return <SvgIcon icon={homeHouse} size={28} color="#7c3aed" />;
 }
 ```
 
@@ -68,7 +68,7 @@ With Vue, use `v-html` in a focused wrapper component.
 ```vue
 <script setup lang="ts">
 import { computed } from "vue";
-import { noteQuarter, type IconFunction } from "@prastavna/icons";
+import { homeHouse, type IconFunction } from "@prastavna/icons";
 
 const props = defineProps<{
   icon?: IconFunction;
@@ -77,7 +77,7 @@ const props = defineProps<{
 }>();
 
 const svg = computed(() =>
-  (props.icon ?? noteQuarter)({
+  (props.icon ?? homeHouse)({
     size: props.size ?? 24,
     color: props.color ?? "currentColor",
   }),
@@ -102,9 +102,9 @@ In Svelte, the `{@html ...}` block is the most direct fit.
 
 ```svelte
 <script lang="ts">
-  import { noteQuarter, type IconFunction } from '@prastavna/icons'
+  import { homeHouse, type IconFunction } from '@prastavna/icons'
 
-  export let icon: IconFunction = noteQuarter
+  export let icon: IconFunction = homeHouse
   export let size = 24
   export let color = 'currentColor'
 
@@ -127,7 +127,7 @@ Astro can inject the SVG string directly with `set:html`.
 
 ```astro
 ---
-import { noteQuarter, type IconFunction } from '@prastavna/icons'
+import { homeHouse, type IconFunction } from '@prastavna/icons'
 
 type Props = {
   icon?: IconFunction
@@ -136,7 +136,7 @@ type Props = {
 }
 
 const {
-  icon = noteQuarter,
+  icon = homeHouse,
   size = 24,
   color = 'currentColor',
 } = Astro.props satisfies Props
@@ -159,14 +159,14 @@ const svg = icon({ size, color })
 Use root imports when you want one central entry point:
 
 ```ts
-import { noteQuarter, clefTreble, actionSearch } from "@prastavna/icons";
+import { homeHouse, businessChartBar, actionSearch } from "@prastavna/icons";
 ```
 
 Use category imports when you want shorter names:
 
 ```ts
-import { quarter } from "@prastavna/icons/notes";
-import { treble } from "@prastavna/icons/clefs";
+import { house } from "@prastavna/icons/home";
+import { chartBar } from "@prastavna/icons/business";
 import { search } from "@prastavna/icons/actions";
 ```
 

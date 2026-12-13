@@ -26,9 +26,11 @@ list is included in the Lucide license text.
 - License: MIT
 - Copyright: 2020-2026 Paweł Kuna
 
-Used by the Editor, Security, Devices, Layout, Transport, Health, Nature,
-Gaming, Math, Status, Users, Food, Education, Buildings, and Currency
-categories.
+Used by the Editor, Security, Devices, Layout, Transport, Vehicles, Health,
+Nature, Gaming, Math, Status, Users, Food, Education, Buildings, Currency,
+Animals, Astronomy, Business, Cloud, Design, Electrical, Gestures, Holidays,
+Home, Legal and Government, Letters, Mood, Numbers, Photography, Science,
+Sports, and Tools categories.
 
 ## License texts
 

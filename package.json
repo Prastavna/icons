@@ -1,13 +1,13 @@
 {
   "name": "@prastavna/icons",
   "version": "0.1.0",
-  "description": "Framework-agnostic SVG icons for music notation and general interfaces.",
+  "description": "Framework-agnostic SVG icon library for interfaces, commerce, places, and lifestyle, with an optional music notation set.",
   "keywords": [
     "design-system",
+    "filled",
+    "icon-library",
     "icons",
-    "lucide",
-    "music",
-    "notation",
+    "outline",
     "svg"
   ],
   "homepage": "https://github.com/Prastavna/icons#readme",
@@ -41,6 +41,10 @@
       "types": "./dist/actions/index.d.mts",
       "default": "./dist/actions/index.mjs"
     },
+    "./animals": {
+      "types": "./dist/animals/index.d.mts",
+      "default": "./dist/animals/index.mjs"
+    },
     "./arrows": {
       "types": "./dist/arrows/index.d.mts",
       "default": "./dist/arrows/index.mjs"
@@ -48,6 +52,10 @@
     "./articulations": {
       "types": "./dist/articulations/index.d.mts",
       "default": "./dist/articulations/index.mjs"
+    },
+    "./astronomy": {
+      "types": "./dist/astronomy/index.d.mts",
+      "default": "./dist/astronomy/index.mjs"
     },
     "./barlines": {
       "types": "./dist/barlines/index.d.mts",
@@ -65,9 +73,17 @@
       "types": "./dist/buildings/index.d.mts",
       "default": "./dist/buildings/index.mjs"
     },
+    "./business": {
+      "types": "./dist/business/index.d.mts",
+      "default": "./dist/business/index.mjs"
+    },
     "./clefs": {
       "types": "./dist/clefs/index.d.mts",
       "default": "./dist/clefs/index.mjs"
+    },
+    "./cloud": {
+      "types": "./dist/cloud/index.d.mts",
+      "default": "./dist/cloud/index.mjs"
     },
     "./commerce": {
       "types": "./dist/commerce/index.d.mts",
@@ -89,6 +105,10 @@
       "types": "./dist/data/index.d.mts",
       "default": "./dist/data/index.mjs"
     },
+    "./design": {
+      "types": "./dist/design/index.d.mts",
+      "default": "./dist/design/index.mjs"
+    },
     "./dev": {
       "types": "./dist/dev/index.d.mts",
       "default": "./dist/dev/index.mjs"
@@ -109,6 +129,10 @@
       "types": "./dist/education/index.d.mts",
       "default": "./dist/education/index.mjs"
     },
+    "./electrical": {
+      "types": "./dist/electrical/index.d.mts",
+      "default": "./dist/electrical/index.mjs"
+    },
     "./files": {
       "types": "./dist/files/index.d.mts",
       "default": "./dist/files/index.mjs"
@@ -121,9 +145,21 @@
       "types": "./dist/gaming/index.d.mts",
       "default": "./dist/gaming/index.mjs"
     },
+    "./gestures": {
+      "types": "./dist/gestures/index.d.mts",
+      "default": "./dist/gestures/index.mjs"
+    },
     "./health": {
       "types": "./dist/health/index.d.mts",
       "default": "./dist/health/index.mjs"
+    },
+    "./holidays": {
+      "types": "./dist/holidays/index.d.mts",
+      "default": "./dist/holidays/index.mjs"
+    },
+    "./home": {
+      "types": "./dist/home/index.d.mts",
+      "default": "./dist/home/index.mjs"
     },
     "./instruments": {
       "types": "./dist/instruments/index.d.mts",
@@ -132,6 +168,14 @@
     "./layout": {
       "types": "./dist/layout/index.d.mts",
       "default": "./dist/layout/index.mjs"
+    },
+    "./legal": {
+      "types": "./dist/legal/index.d.mts",
+      "default": "./dist/legal/index.mjs"
+    },
+    "./letters": {
+      "types": "./dist/letters/index.d.mts",
+      "default": "./dist/letters/index.mjs"
     },
     "./maps": {
       "types": "./dist/maps/index.d.mts",
@@ -149,6 +193,10 @@
       "types": "./dist/misc/index.d.mts",
       "default": "./dist/misc/index.mjs"
     },
+    "./mood": {
+      "types": "./dist/mood/index.d.mts",
+      "default": "./dist/mood/index.mjs"
+    },
     "./nature": {
       "types": "./dist/nature/index.d.mts",
       "default": "./dist/nature/index.mjs"
@@ -165,6 +213,10 @@
       "types": "./dist/notes/index.d.mts",
       "default": "./dist/notes/index.mjs"
     },
+    "./numbers": {
+      "types": "./dist/numbers/index.d.mts",
+      "default": "./dist/numbers/index.mjs"
+    },
     "./ornaments": {
       "types": "./dist/ornaments/index.d.mts",
       "default": "./dist/ornaments/index.mjs"
@@ -177,6 +229,10 @@
       "types": "./dist/percussion/index.d.mts",
       "default": "./dist/percussion/index.mjs"
     },
+    "./photography": {
+      "types": "./dist/photography/index.d.mts",
+      "default": "./dist/photography/index.mjs"
+    },
     "./player": {
       "types": "./dist/player/index.d.mts",
       "default": "./dist/player/index.mjs"
@@ -188,6 +244,10 @@
     "./rests": {
       "types": "./dist/rests/index.d.mts",
       "default": "./dist/rests/index.mjs"
+    },
+    "./science": {
+      "types": "./dist/science/index.d.mts",
+      "default": "./dist/science/index.mjs"
     },
     "./security": {
       "types": "./dist/security/index.d.mts",
@@ -205,6 +265,10 @@
       "types": "./dist/social/index.d.mts",
       "default": "./dist/social/index.mjs"
     },
+    "./sports": {
+      "types": "./dist/sports/index.d.mts",
+      "default": "./dist/sports/index.mjs"
+    },
     "./status": {
       "types": "./dist/status/index.d.mts",
       "default": "./dist/status/index.mjs"
@@ -221,6 +285,10 @@
       "types": "./dist/time-signatures/index.d.mts",
       "default": "./dist/time-signatures/index.mjs"
     },
+    "./tools": {
+      "types": "./dist/tools/index.d.mts",
+      "default": "./dist/tools/index.mjs"
+    },
     "./transport": {
       "types": "./dist/transport/index.d.mts",
       "default": "./dist/transport/index.mjs"
@@ -232,6 +300,10 @@
     "./users": {
       "types": "./dist/users/index.d.mts",
       "default": "./dist/users/index.mjs"
+    },
+    "./vehicles": {
+      "types": "./dist/vehicles/index.d.mts",
+      "default": "./dist/vehicles/index.mjs"
     },
     "./weather": {
       "types": "./dist/weather/index.d.mts",

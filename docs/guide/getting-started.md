@@ -25,10 +25,10 @@ pnpm and Yarn read the same `.npmrc`.
 ## Basic usage
 
 ```ts
-import { noteQuarter } from "@prastavna/icons";
+import { homeHouse } from "@prastavna/icons";
 
-const svg = noteQuarter();
-const large = noteQuarter({ size: 32, color: "#111827" });
+const svg = homeHouse();
+const large = homeHouse({ size: 32, color: "#111827" });
 
 element.innerHTML = large;
 ```
@@ -36,9 +36,9 @@ element.innerHTML = large;
 ## Filled variants
 
 ```ts
-import { noteQuarterFilled } from "@prastavna/icons";
+import { homeHouseFilled } from "@prastavna/icons";
 
-const svg = noteQuarterFilled({ size: 24 });
+const svg = homeHouseFilled({ size: 24 });
 ```
 
 ## Tree-shakeable subpath imports
@@ -46,29 +46,29 @@ const svg = noteQuarterFilled({ size: 24 });
 Use category subpaths when you want shorter names and tighter imports.
 
 ```ts
-import { quarter, quarterFilled } from "@prastavna/icons/notes";
-import { treble, bass } from "@prastavna/icons/clefs";
+import { house, houseFilled, sofa } from "@prastavna/icons/home";
+import { chartBar, briefcase } from "@prastavna/icons/business";
 ```
 
 ## Import styles
 
-| Pattern          | Example                                            | Notes                                            |
-| ---------------- | -------------------------------------------------- | ------------------------------------------------ |
-| Root import      | `import { noteQuarter } from '@prastavna/icons'`   | Category-prefixed names across the full library. |
-| Category subpath | `import { quarter } from '@prastavna/icons/notes'` | Shorter names scoped to one category.            |
+| Pattern          | Example                                         | Notes                                            |
+| ---------------- | ----------------------------------------------- | ------------------------------------------------ |
+| Root import      | `import { homeHouse } from '@prastavna/icons'`  | Category-prefixed names across the full library. |
+| Category subpath | `import { house } from '@prastavna/icons/home'` | Shorter names scoped to one category.            |
 
 ## What each icon returns
 
 Every icon is a callable function.
 
 ```ts
-import { clefTreble } from "@prastavna/icons";
+import { uiSettings } from "@prastavna/icons";
 
-const svg = clefTreble({
+const svg = uiSettings({
   size: 28,
   color: "rebeccapurple",
-  class: "score-icon",
-  "aria-label": "Treble clef",
+  class: "icon-settings",
+  "aria-label": "Settings",
 });
 ```
 
@@ -77,7 +77,7 @@ That call returns a complete `<svg>` string, ready to inject into the DOM or pas
 Icons are decorative by default (`aria-hidden="true"`, `focusable="false"`). Add `aria-label` when the icon carries meaning:
 
 ```ts
-const svg = clefTreble({ "aria-label": "Treble clef" });
+const svg = uiSettings({ "aria-label": "Settings" });
 ```
 
 ## Next steps

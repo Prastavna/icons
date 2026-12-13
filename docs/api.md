@@ -60,21 +60,21 @@ without `innerHTML`, `unsafeSVG` or a runtime SVG parser.
 ## Example
 
 ```ts
-import { noteQuarter } from "@prastavna/icons";
+import { homeHouse } from "@prastavna/icons";
 
-const svg = noteQuarter({
+const svg = homeHouse({
   size: 32,
   color: "#7c3aed",
-  class: "music-icon",
-  "aria-label": "Quarter note",
+  class: "icon-home",
+  "aria-label": "Home",
 });
 
-console.log(noteQuarter.iconName); // note-quarter
-console.log(noteQuarter.category); // note
-console.log(noteQuarter.variant); // outline
-console.log(noteQuarter.viewBox); // 0 0 24 24
-console.log(noteQuarter.nodes); // [{ tag: "ellipse", attrs: { … } }, …]
-console.log(noteQuarter.svg); // default SVG string
+console.log(homeHouse.iconName); // home-house
+console.log(homeHouse.category); // home
+console.log(homeHouse.variant); // outline
+console.log(homeHouse.viewBox); // 0 0 24 24
+console.log(homeHouse.nodes); // [{ tag: "path", attrs: { … } }, …]
+console.log(homeHouse.svg); // default SVG string
 ```
 
 ## Accessibility
@@ -129,7 +129,7 @@ testing.
 
 ## Export surface
 
-- Root exports use names like `noteQuarter`, `restHalf`, `clefTreble`, and `dynamicForte`.
-- Filled root exports append `Filled`, such as `noteQuarterFilled`.
-- Category subpath exports use shorter names such as `quarter`, `quarterFilled`, `treble`, and `trebleFilled`.
+- Root exports use names like `homeHouse`, `businessChartBar`, and `animalCat`.
+- Filled root exports append `Filled`, such as `homeHouseFilled`.
+- Category subpath exports use shorter names such as `house`, `houseFilled`, `chartBar`, and `cat`.
 - `@prastavna/icons/core` exposes the icon authoring primitives.

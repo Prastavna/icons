@@ -3,34 +3,34 @@
 ## Core options
 
 ```ts
-import { noteEighth } from "@prastavna/icons";
+import { businessChartBar } from "@prastavna/icons";
 
-noteEighth({ size: 20 });
-noteEighth({ width: 18, height: 28 });
-noteEighth({ color: "#0f172a", strokeWidth: 1.5 });
-noteEighth({ class: "icon icon-note", "aria-hidden": "true" });
-noteEighth({ viewBox: "0 0 32 32", id: "note-eighth" });
+businessChartBar({ size: 20 });
+businessChartBar({ width: 18, height: 28 });
+businessChartBar({ color: "#0f172a", strokeWidth: 1.5 });
+businessChartBar({ class: "icon icon-chart", "aria-hidden": "true" });
+businessChartBar({ viewBox: "0 0 32 32", id: "chart-bar" });
 ```
 
 ## DOM usage
 
 ```ts
-import { dynamicForte } from "@prastavna/icons";
+import { photographyCamera } from "@prastavna/icons";
 
 const container = document.querySelector("#icon");
 
 if (container) {
-  container.innerHTML = dynamicForte({ size: 24, color: "currentColor" });
+  container.innerHTML = photographyCamera({ size: 24, color: "currentColor" });
 }
 ```
 
 ## React wrapper
 
 ```tsx
-import { noteQuarter } from "@prastavna/icons";
+import { homeHouse } from "@prastavna/icons";
 
-export function QuarterNote() {
-  return <span dangerouslySetInnerHTML={{ __html: noteQuarter({ size: 24 }) }} />;
+export function HouseIcon() {
+  return <span dangerouslySetInnerHTML={{ __html: homeHouse({ size: 24 }) }} />;
 }
 ```
 
@@ -38,9 +38,9 @@ export function QuarterNote() {
 
 ```vue
 <script setup lang="ts">
-import { clefTreble } from "@prastavna/icons";
+import { foodCoffee } from "@prastavna/icons";
 
-const svg = clefTreble({ size: 24, color: "#7c3aed" });
+const svg = foodCoffee({ size: 24, color: "#7c3aed" });
 </script>
 
 <template>
@@ -53,14 +53,14 @@ const svg = clefTreble({ size: 24, color: "#7c3aed" });
 Each icon function also exposes metadata.
 
 ```ts
-import { restQuarter } from "@prastavna/icons";
+import { homeHouse } from "@prastavna/icons";
 
-restQuarter.iconName;
-restQuarter.category;
-restQuarter.variant;
-restQuarter.viewBox;
-restQuarter.svg;
-restQuarter.nodes;
+homeHouse.iconName;
+homeHouse.category;
+homeHouse.variant;
+homeHouse.viewBox;
+homeHouse.svg;
+homeHouse.nodes;
 ```
 
 `nodes` is an array of plain objects. Use it to render an icon without
@@ -93,21 +93,14 @@ const svg = uiAlertTriangle({ "aria-label": "Warning" });
 
 ## Categories
 
-| Category        | Subpath                            | Icons per variant |
-| --------------- | ---------------------------------- | ----------------: |
-| Notes           | `@prastavna/icons/notes`           |                 9 |
-| Rests           | `@prastavna/icons/rests`           |                 6 |
-| Clefs           | `@prastavna/icons/clefs`           |                 4 |
-| Accidentals     | `@prastavna/icons/accidentals`     |                 5 |
-| Time Signatures | `@prastavna/icons/time-signatures` |                 7 |
-| Dynamics        | `@prastavna/icons/dynamics`        |                 9 |
-| Articulations   | `@prastavna/icons/articulations`   |                 6 |
-| Ornaments       | `@prastavna/icons/ornaments`       |                 5 |
-| Repeats         | `@prastavna/icons/repeats`         |                 6 |
-| Barlines        | `@prastavna/icons/barlines`        |                 5 |
-| Beams           | `@prastavna/icons/beams`           |                 3 |
-| Ties            | `@prastavna/icons/ties`            |                 2 |
-| Slurs           | `@prastavna/icons/slurs`           |                 2 |
-| Pedals          | `@prastavna/icons/pedals`          |                 2 |
-| Bows            | `@prastavna/icons/bows`            |                 2 |
-| Misc            | `@prastavna/icons/misc`            |                 6 |
+| Group             | Categories | Icons per variant |
+| ----------------- | ---------: | ----------------: |
+| Interface         |         23 |               417 |
+| Commerce and Work |          5 |                93 |
+| Places and Travel |          8 |               155 |
+| Lifestyle         |         12 |               279 |
+| Music             |         20 |               189 |
+
+Each category also has its own subpath, such as `@prastavna/icons/home` or
+`@prastavna/icons/business`. The [Gallery](/gallery) lists every category and
+subpath.

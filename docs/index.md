@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: "@prastavna/icons"
-  text: "Music notation icons as raw SVG strings"
-  tagline: "736 outline and 736 filled exports across 50 categories, with a small callable API and structured nodes for safe rendering."
+  text: "General-purpose icons as raw SVG strings"
+  tagline: "1133 outline and 1133 filled icons across 68 categories, with a small callable API and structured nodes for safe rendering."
   actions:
     - theme: brand
       text: Get Started
@@ -19,15 +19,15 @@ hero:
 features:
   - title: Framework agnostic
     details: Every icon returns a plain SVG string, so the library works in React, Vue, Svelte, web components, and plain DOM code.
-  - title: Built for score notation
-    details: Covers notes, rests, clefs, accidentals, time signatures, dynamics, articulations, repeats, and more, alongside broader UI, media, and app icon sets.
+  - title: Broad coverage
+    details: Interfaces, commerce, places, lifestyle, and an optional Music group for score notation, instruments, and playback.
   - title: Small callable API
     details: Icons accept size, width, height, color, viewBox, strokeWidth, class, and arbitrary SVG attributes.
 ---
 
 <div class="lead">
   <p>
-    <code>@prastavna/icons</code> is a framework-agnostic icon library for music score notation symbols and other generic icons.
+    <code>@prastavna/icons</code> is a framework-agnostic icon library for interfaces, commerce, places, and lifestyle, with an optional Music group.
     Each export is a function that returns a complete <code>&lt;svg&gt;</code> string and also exposes metadata such as
     <code>iconName</code>, <code>category</code>, <code>variant</code>, and <code>viewBox</code>.
   </p>
@@ -40,9 +40,9 @@ vp add @prastavna/icons
 ```
 
 ```ts
-import { noteQuarter } from "@prastavna/icons";
+import { homeHouse } from "@prastavna/icons";
 
-const svg = noteQuarter({ size: 28, color: "#7c3aed" });
+const svg = homeHouse({ size: 28, color: "#7c3aed" });
 element.innerHTML = svg;
 ```
 
@@ -71,13 +71,13 @@ element.innerHTML = svg;
 
 ## Included Categories
 
-Notes, rests, clefs, accidentals, time signatures, dynamics, articulations, ornaments, repeats, barlines, beams, ties, slurs, pedals, bows, percussion, miscellaneous notation symbols, notation extended, instruments, player controls, arrows, navigation, actions, files, communication, UI, shapes, media, data, time, weather, maps, social, dev, commerce, editor, security, devices, layout, transport, health, nature, gaming, math, status, users, food, education, buildings, and currency.
+Interface, Commerce and Work, Places and Travel, and Lifestyle cover controls, cloud infrastructure, money, law, learning, buildings, homes, maps, transport, vehicles, weather, nature, food, health, science, design, sport, animals, mood, photography, astronomy, holidays, electrical, tools, and gaming. Music is a single optional group for score notation, instruments, and playback.
 
 ## Why this library
 
 - The output is raw SVG, not framework-specific components.
-- Root exports use category-prefixed names like `noteQuarter` and `clefTreble`.
-- Category subpaths use shorter names like `quarter` and `treble`.
+- Root exports use category-prefixed names like `homeHouse` and `businessChartBar`.
+- Category subpaths use shorter names like `house` and `chartBar`.
 - Both outline and filled variants are available for every icon.
 - The default `viewBox` is `0 0 24 24`, but it can be overridden per call.
 - The docs include framework-specific TypeScript examples for React, Vue, Svelte, Astro, and plain browser code.

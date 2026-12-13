@@ -10,6 +10,54 @@ Browse all exported icons by group and category. Each card shows the outline and
 import { computed, ref } from 'vue'
 
 // BEGIN GENERATED IMPORTS
+import * as arrows from '../src/icons/arrows/index.ts'
+import * as navigation from '../src/icons/navigation/index.ts'
+import * as actions from '../src/icons/actions/index.ts'
+import * as ui from '../src/icons/ui/index.ts'
+import * as layout from '../src/icons/layout/index.ts'
+import * as editor from '../src/icons/editor/index.ts'
+import * as files from '../src/icons/files/index.ts'
+import * as media from '../src/icons/media/index.ts'
+import * as data from '../src/icons/data/index.ts'
+import * as cloud from '../src/icons/cloud/index.ts'
+import * as time from '../src/icons/time/index.ts'
+import * as status from '../src/icons/status/index.ts'
+import * as social from '../src/icons/social/index.ts'
+import * as communication from '../src/icons/communication/index.ts'
+import * as security from '../src/icons/security/index.ts'
+import * as users from '../src/icons/users/index.ts'
+import * as devices from '../src/icons/devices/index.ts'
+import * as dev from '../src/icons/dev/index.ts'
+import * as math from '../src/icons/math/index.ts'
+import * as numbers from '../src/icons/numbers/index.ts'
+import * as letters from '../src/icons/letters/index.ts'
+import * as gestures from '../src/icons/gestures/index.ts'
+import * as shapes from '../src/icons/shapes/index.ts'
+import * as commerce from '../src/icons/commerce/index.ts'
+import * as currency from '../src/icons/currency/index.ts'
+import * as business from '../src/icons/business/index.ts'
+import * as legal from '../src/icons/legal/index.ts'
+import * as education from '../src/icons/education/index.ts'
+import * as maps from '../src/icons/maps/index.ts'
+import * as buildings from '../src/icons/buildings/index.ts'
+import * as home from '../src/icons/home/index.ts'
+import * as transport from '../src/icons/transport/index.ts'
+import * as vehicles from '../src/icons/vehicles/index.ts'
+import * as weather from '../src/icons/weather/index.ts'
+import * as nature from '../src/icons/nature/index.ts'
+import * as food from '../src/icons/food/index.ts'
+import * as health from '../src/icons/health/index.ts'
+import * as design from '../src/icons/design/index.ts'
+import * as sports from '../src/icons/sports/index.ts'
+import * as science from '../src/icons/science/index.ts'
+import * as animals from '../src/icons/animals/index.ts'
+import * as mood from '../src/icons/mood/index.ts'
+import * as photography from '../src/icons/photography/index.ts'
+import * as astronomy from '../src/icons/astronomy/index.ts'
+import * as holidays from '../src/icons/holidays/index.ts'
+import * as electrical from '../src/icons/electrical/index.ts'
+import * as tools from '../src/icons/tools/index.ts'
+import * as gaming from '../src/icons/gaming/index.ts'
 import * as notes from '../src/icons/notes/index.ts'
 import * as rests from '../src/icons/rests/index.ts'
 import * as clefs from '../src/icons/clefs/index.ts'
@@ -30,36 +78,6 @@ import * as notationExtended from '../src/icons/notation-extended/index.ts'
 import * as percussion from '../src/icons/percussion/index.ts'
 import * as instruments from '../src/icons/instruments/index.ts'
 import * as player from '../src/icons/player/index.ts'
-import * as arrows from '../src/icons/arrows/index.ts'
-import * as navigation from '../src/icons/navigation/index.ts'
-import * as actions from '../src/icons/actions/index.ts'
-import * as files from '../src/icons/files/index.ts'
-import * as communication from '../src/icons/communication/index.ts'
-import * as ui from '../src/icons/ui/index.ts'
-import * as shapes from '../src/icons/shapes/index.ts'
-import * as media from '../src/icons/media/index.ts'
-import * as data from '../src/icons/data/index.ts'
-import * as time from '../src/icons/time/index.ts'
-import * as weather from '../src/icons/weather/index.ts'
-import * as maps from '../src/icons/maps/index.ts'
-import * as social from '../src/icons/social/index.ts'
-import * as dev from '../src/icons/dev/index.ts'
-import * as commerce from '../src/icons/commerce/index.ts'
-import * as editor from '../src/icons/editor/index.ts'
-import * as security from '../src/icons/security/index.ts'
-import * as devices from '../src/icons/devices/index.ts'
-import * as layout from '../src/icons/layout/index.ts'
-import * as transport from '../src/icons/transport/index.ts'
-import * as health from '../src/icons/health/index.ts'
-import * as nature from '../src/icons/nature/index.ts'
-import * as gaming from '../src/icons/gaming/index.ts'
-import * as math from '../src/icons/math/index.ts'
-import * as status from '../src/icons/status/index.ts'
-import * as users from '../src/icons/users/index.ts'
-import * as food from '../src/icons/food/index.ts'
-import * as education from '../src/icons/education/index.ts'
-import * as buildings from '../src/icons/buildings/index.ts'
-import * as currency from '../src/icons/currency/index.ts'
 // END GENERATED IMPORTS
 
 type IconFunction = (options?: Record<string, string | number>) => string
@@ -76,6 +94,54 @@ type IconModule = Record<string, IconFunction>
 
 // BEGIN GENERATED CATEGORIES
 const categories = [
+  { title: 'Arrows', path: '@prastavna/icons/arrows', module: arrows },
+  { title: 'Navigation', path: '@prastavna/icons/navigation', module: navigation },
+  { title: 'Actions', path: '@prastavna/icons/actions', module: actions },
+  { title: 'UI', path: '@prastavna/icons/ui', module: ui },
+  { title: 'Layout', path: '@prastavna/icons/layout', module: layout },
+  { title: 'Editor', path: '@prastavna/icons/editor', module: editor },
+  { title: 'Files', path: '@prastavna/icons/files', module: files },
+  { title: 'Media', path: '@prastavna/icons/media', module: media },
+  { title: 'Data', path: '@prastavna/icons/data', module: data },
+  { title: 'Cloud', path: '@prastavna/icons/cloud', module: cloud },
+  { title: 'Time', path: '@prastavna/icons/time', module: time },
+  { title: 'Status', path: '@prastavna/icons/status', module: status },
+  { title: 'Social', path: '@prastavna/icons/social', module: social },
+  { title: 'Communication', path: '@prastavna/icons/communication', module: communication },
+  { title: 'Security', path: '@prastavna/icons/security', module: security },
+  { title: 'Users', path: '@prastavna/icons/users', module: users },
+  { title: 'Devices', path: '@prastavna/icons/devices', module: devices },
+  { title: 'Dev', path: '@prastavna/icons/dev', module: dev },
+  { title: 'Math', path: '@prastavna/icons/math', module: math },
+  { title: 'Numbers', path: '@prastavna/icons/numbers', module: numbers },
+  { title: 'Letters', path: '@prastavna/icons/letters', module: letters },
+  { title: 'Gestures', path: '@prastavna/icons/gestures', module: gestures },
+  { title: 'Shapes', path: '@prastavna/icons/shapes', module: shapes },
+  { title: 'Commerce', path: '@prastavna/icons/commerce', module: commerce },
+  { title: 'Currency', path: '@prastavna/icons/currency', module: currency },
+  { title: 'Business', path: '@prastavna/icons/business', module: business },
+  { title: 'Legal and Government', path: '@prastavna/icons/legal', module: legal },
+  { title: 'Education', path: '@prastavna/icons/education', module: education },
+  { title: 'Maps', path: '@prastavna/icons/maps', module: maps },
+  { title: 'Buildings', path: '@prastavna/icons/buildings', module: buildings },
+  { title: 'Home', path: '@prastavna/icons/home', module: home },
+  { title: 'Transport', path: '@prastavna/icons/transport', module: transport },
+  { title: 'Vehicles', path: '@prastavna/icons/vehicles', module: vehicles },
+  { title: 'Weather', path: '@prastavna/icons/weather', module: weather },
+  { title: 'Nature', path: '@prastavna/icons/nature', module: nature },
+  { title: 'Food', path: '@prastavna/icons/food', module: food },
+  { title: 'Health', path: '@prastavna/icons/health', module: health },
+  { title: 'Design', path: '@prastavna/icons/design', module: design },
+  { title: 'Sports', path: '@prastavna/icons/sports', module: sports },
+  { title: 'Science', path: '@prastavna/icons/science', module: science },
+  { title: 'Animals', path: '@prastavna/icons/animals', module: animals },
+  { title: 'Mood', path: '@prastavna/icons/mood', module: mood },
+  { title: 'Photography', path: '@prastavna/icons/photography', module: photography },
+  { title: 'Astronomy', path: '@prastavna/icons/astronomy', module: astronomy },
+  { title: 'Holidays', path: '@prastavna/icons/holidays', module: holidays },
+  { title: 'Electrical', path: '@prastavna/icons/electrical', module: electrical },
+  { title: 'Tools', path: '@prastavna/icons/tools', module: tools },
+  { title: 'Gaming', path: '@prastavna/icons/gaming', module: gaming },
   { title: 'Notes', path: '@prastavna/icons/notes', module: notes },
   { title: 'Rests', path: '@prastavna/icons/rests', module: rests },
   { title: 'Clefs', path: '@prastavna/icons/clefs', module: clefs },
@@ -96,58 +162,40 @@ const categories = [
   { title: 'Percussion', path: '@prastavna/icons/percussion', module: percussion },
   { title: 'Instruments', path: '@prastavna/icons/instruments', module: instruments },
   { title: 'Player', path: '@prastavna/icons/player', module: player },
-  { title: 'Arrows', path: '@prastavna/icons/arrows', module: arrows },
-  { title: 'Navigation', path: '@prastavna/icons/navigation', module: navigation },
-  { title: 'Actions', path: '@prastavna/icons/actions', module: actions },
-  { title: 'Files', path: '@prastavna/icons/files', module: files },
-  { title: 'Communication', path: '@prastavna/icons/communication', module: communication },
-  { title: 'UI', path: '@prastavna/icons/ui', module: ui },
-  { title: 'Shapes', path: '@prastavna/icons/shapes', module: shapes },
-  { title: 'Media', path: '@prastavna/icons/media', module: media },
-  { title: 'Data', path: '@prastavna/icons/data', module: data },
-  { title: 'Time', path: '@prastavna/icons/time', module: time },
-  { title: 'Weather', path: '@prastavna/icons/weather', module: weather },
-  { title: 'Maps', path: '@prastavna/icons/maps', module: maps },
-  { title: 'Social', path: '@prastavna/icons/social', module: social },
-  { title: 'Dev', path: '@prastavna/icons/dev', module: dev },
-  { title: 'Commerce', path: '@prastavna/icons/commerce', module: commerce },
-  { title: 'Editor', path: '@prastavna/icons/editor', module: editor },
-  { title: 'Security', path: '@prastavna/icons/security', module: security },
-  { title: 'Devices', path: '@prastavna/icons/devices', module: devices },
-  { title: 'Layout', path: '@prastavna/icons/layout', module: layout },
-  { title: 'Transport', path: '@prastavna/icons/transport', module: transport },
-  { title: 'Health', path: '@prastavna/icons/health', module: health },
-  { title: 'Nature', path: '@prastavna/icons/nature', module: nature },
-  { title: 'Gaming', path: '@prastavna/icons/gaming', module: gaming },
-  { title: 'Math', path: '@prastavna/icons/math', module: math },
-  { title: 'Status', path: '@prastavna/icons/status', module: status },
-  { title: 'Users', path: '@prastavna/icons/users', module: users },
-  { title: 'Food', path: '@prastavna/icons/food', module: food },
-  { title: 'Education', path: '@prastavna/icons/education', module: education },
-  { title: 'Buildings', path: '@prastavna/icons/buildings', module: buildings },
-  { title: 'Currency', path: '@prastavna/icons/currency', module: currency },
 ]
 // END GENERATED CATEGORIES
 
 // BEGIN GENERATED GROUPS
 const groups = [
   {
-    title: 'Music Notation',
-    id: 'music-notation',
-    description: 'Score symbols for notes, rhythm, expression, and performance marks.',
-    categories: ['Notes', 'Rests', 'Clefs', 'Accidentals', 'Time Signatures', 'Dynamics', 'Articulations', 'Ornaments', 'Repeats', 'Barlines', 'Beams', 'Ties', 'Slurs', 'Pedals', 'Bows', 'Misc', 'Notation Extended', 'Percussion'],
-  },
-  {
-    title: 'Music App',
-    id: 'music-app',
-    description: 'Instruments and transport controls for players, editors, and practice tools.',
-    categories: ['Instruments', 'Player'],
-  },
-  {
     title: 'Interface',
     id: 'interface',
-    description: 'General-purpose icons for actions, navigation, files, media, and products.',
-    categories: ['Arrows', 'Navigation', 'Actions', 'Files', 'Communication', 'UI', 'Shapes', 'Media', 'Data', 'Time', 'Weather', 'Maps', 'Social', 'Dev', 'Commerce', 'Editor', 'Security', 'Devices', 'Layout', 'Transport', 'Health', 'Nature', 'Gaming', 'Math', 'Status', 'Users', 'Food', 'Education', 'Buildings', 'Currency'],
+    description: 'Controls, navigation, text, media, and system feedback.',
+    categories: ['Arrows', 'Navigation', 'Actions', 'UI', 'Layout', 'Editor', 'Files', 'Media', 'Data', 'Cloud', 'Time', 'Status', 'Social', 'Communication', 'Security', 'Users', 'Devices', 'Dev', 'Math', 'Numbers', 'Letters', 'Gestures', 'Shapes'],
+  },
+  {
+    title: 'Commerce and Work',
+    id: 'commerce-work',
+    description: 'Money, business, office, and learning.',
+    categories: ['Commerce', 'Currency', 'Business', 'Legal and Government', 'Education'],
+  },
+  {
+    title: 'Places and Travel',
+    id: 'places-travel',
+    description: 'Buildings, homes, maps, transport, and the outdoors.',
+    categories: ['Maps', 'Buildings', 'Home', 'Transport', 'Vehicles', 'Weather', 'Nature', 'Food'],
+  },
+  {
+    title: 'Lifestyle',
+    id: 'lifestyle',
+    description: 'Health, sport, animals, free time, and hardware.',
+    categories: ['Health', 'Design', 'Sports', 'Science', 'Animals', 'Mood', 'Photography', 'Astronomy', 'Holidays', 'Electrical', 'Tools', 'Gaming'],
+  },
+  {
+    title: 'Music',
+    id: 'music',
+    description: 'Score notation, instruments, and playback, kept as an opt-in set.',
+    categories: ['Notes', 'Rests', 'Clefs', 'Accidentals', 'Time Signatures', 'Dynamics', 'Articulations', 'Ornaments', 'Repeats', 'Barlines', 'Beams', 'Ties', 'Slurs', 'Pedals', 'Bows', 'Misc', 'Notation Extended', 'Percussion', 'Instruments', 'Player'],
   },
 ]
 // END GENERATED GROUPS
@@ -260,8 +308,8 @@ async function copyIconName(name: string) {
 </script>
 
 <p class="muted">
-  Tip: use root exports like <code>noteQuarter</code> when you want one import surface, or category subpaths like
-  <code>@prastavna/icons/notes</code> when you want shorter names.
+  Tip: use root exports like <code>homeHouse</code> when you want one import surface, or category subpaths like
+  <code>@prastavna/icons/home</code> when you want shorter names.
 </p>
 
 <div class="icon-gallery">
