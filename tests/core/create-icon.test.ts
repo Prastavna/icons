@@ -181,6 +181,35 @@ describe("createIcon", () => {
       });
       expect(icon()).toContain('stroke="currentColor"');
     });
+    test("sets inherited color for currentColor children", () => {
+      const icon = createIcon({
+        name: "note-quarter",
+        category: "note",
+        variant: "outline",
+        svgContent: '<path d="M4 12h16" stroke="currentColor" fill="currentColor"/>',
+      });
+      const svg = icon({ color: "#ff0000" });
+      expect(svg).toContain('color="#ff0000"');
+      expect(svg).toContain('stroke="currentColor"');
+    });
+    test("ignores event handler options", () => {
+      const icon = createIcon({
+        name: "note-quarter",
+        category: "note",
+        variant: "outline",
+        svgContent: testContent,
+      });
+      expect(icon({ onclick: "alert(1)" })).not.toContain("onclick");
+    });
+    test("escapes option values", () => {
+      const icon = createIcon({
+        name: "note-quarter",
+        category: "note",
+        variant: "outline",
+        svgContent: testContent,
+      });
+      expect(icon({ class: 'x" onload="alert(1)' })).not.toContain('onload="alert(1)"');
+    });
     test("filled variant: defaults fill to currentColor", () => {
       const icon = createIcon({
         name: "note-quarter",

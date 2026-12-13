@@ -25,6 +25,12 @@ function buildAttributes(config: IconConfig, options: IconOptions): Record<strin
     height: String(height),
   };
 
+  // Child geometry often uses currentColor. Setting the inherited `color`
+  // property makes the option reach both the root paint and child paint.
+  if (color !== "currentColor") {
+    attrs["color"] = color;
+  }
+
   if (config.variant === "outline") {
     attrs["stroke"] = color;
     attrs["fill"] = "none";
@@ -41,7 +47,7 @@ function buildAttributes(config: IconConfig, options: IconOptions): Record<strin
   }
 
   for (const [key, value] of Object.entries(options)) {
-    if (!KNOWN_OPTIONS.has(key) && value !== undefined) {
+    if (!KNOWN_OPTIONS.has(key) && value !== undefined && !key.toLowerCase().startsWith("on")) {
       attrs[key] = String(value);
     }
   }
@@ -65,9 +71,17 @@ function buildAttributes(config: IconConfig, options: IconOptions): Record<strin
   return attrs;
 }
 
+function escapeAttribute(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
 function renderSvg(attrs: Record<string, string>, content: string): string {
   const attrStr = Object.entries(attrs)
-    .map(([k, v]) => `${k}="${v}"`)
+    .map(([k, v]) => `${k}="${escapeAttribute(v)}"`)
     .join(" ");
   return `<svg ${attrStr}>${content}</svg>`;
 }

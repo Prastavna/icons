@@ -17,7 +17,15 @@ const VOID_TAGS = new Set([
 function parseAttributes(source: string): Record<string, string> {
   const attrs: Record<string, string> = {};
   for (const match of source.matchAll(ATTRIBUTE)) {
-    attrs[match[1]!] = match[2]!;
+    const name = match[1]!;
+    const value = match[2]!;
+    if (name.toLowerCase().startsWith("on")) {
+      throw new Error(`Event handler attribute "${name}" is not allowed`);
+    }
+    if ((name === "href" || name === "xlink:href") && !value.startsWith("#")) {
+      throw new Error(`External reference "${value}" is not allowed`);
+    }
+    attrs[name] = value;
   }
   return attrs;
 }
