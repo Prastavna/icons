@@ -1,36 +1,29 @@
 import { describe, expect, test } from "vite-plus/test";
-import {
-  loader,
-  loaderFilled,
-  refresh,
-  refreshFilled,
-  bell,
-  bellFilled,
-  heart,
-  heartFilled,
-  check,
-  checkFilled,
-  download,
-  downloadFilled,
-} from "../../src/icons/animated/index.ts";
+import * as animated from "../../src/icons/animated/index.ts";
 
-const outlineIcons = [
-  { icon: loader, name: "animated-loader" },
-  { icon: refresh, name: "animated-refresh" },
-  { icon: bell, name: "animated-bell" },
-  { icon: heart, name: "animated-heart" },
-  { icon: check, name: "animated-check" },
-  { icon: download, name: "animated-download" },
-];
+type Icon = (typeof animated)[keyof typeof animated];
 
-const filledIcons = [
-  { icon: loaderFilled, name: "animated-loader-filled" },
-  { icon: refreshFilled, name: "animated-refresh-filled" },
-  { icon: bellFilled, name: "animated-bell-filled" },
-  { icon: heartFilled, name: "animated-heart-filled" },
-  { icon: checkFilled, name: "animated-check-filled" },
-  { icon: downloadFilled, name: "animated-download-filled" },
-];
+const entries = Object.entries(animated) as Array<[string, Icon]>;
+
+function kebab(name: string): string {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+}
+
+const outlineIcons = entries
+  .filter(([, icon]) => icon.variant === "outline")
+  .map(([exportName, icon]) => ({
+    icon,
+    exportName,
+    name: `animated-${kebab(exportName)}`,
+  }));
+
+const filledIcons = entries
+  .filter(([, icon]) => icon.variant === "filled")
+  .map(([exportName, icon]) => ({
+    icon,
+    exportName,
+    name: `animated-${kebab(exportName.replace(/Filled$/, ""))}-filled`,
+  }));
 
 const allIcons = [...outlineIcons, ...filledIcons];
 
@@ -74,7 +67,7 @@ describe("animated icons — filled", () => {
   });
 });
 
-describe("animated icons — reduced motion", () => {
+describe("animated icons — motion", () => {
   test.each(allIcons)("$name gates all animation behind no-preference", ({ icon }) => {
     const style = styleOf(icon());
     expect(style).toMatch(/^@media \(prefers-reduced-motion: no-preference\)\{[\s\S]*\}$/);
@@ -82,30 +75,45 @@ describe("animated icons — reduced motion", () => {
     expect(style).not.toContain("prefers-reduced-motion: reduce");
   });
 
+  test("every icon has a unique keyframe set", () => {
+    const keyframes = entries
+      .filter(([exportName]) => !exportName.endsWith("Filled"))
+      .map(([, icon]) => styleOf(icon()).match(/@keyframes (prastavna-kf-[\w-]+)/)?.[1]);
+    expect(keyframes.every(Boolean)).toBe(true);
+    expect(new Set(keyframes).size).toBe(keyframes.length);
+  });
+
   test("icons that loop and icons that play once are distinguished", () => {
-    expect(styleOf(loader())).toContain("infinite");
-    expect(styleOf(refresh())).toContain("infinite");
-    expect(styleOf(bell())).toContain("infinite");
-    expect(styleOf(heart())).toContain("infinite");
-    expect(styleOf(download())).toContain("infinite");
-    expect(styleOf(check())).not.toContain("infinite");
-    expect(styleOf(check())).toContain("both");
+    for (const { exportName, icon } of allIcons) {
+      const style = styleOf(icon());
+      if (exportName === "check" || exportName === "checkFilled") {
+        expect(style).not.toContain("infinite");
+        expect(style).toContain("both");
+      } else {
+        expect(style).toContain("infinite");
+      }
+    }
   });
 
   test("check stays complete when reduced motion removes the style rules", () => {
-    expect(check()).toContain('pathLength="1"');
-    expect(checkFilled()).toContain('pathLength="1"');
+    expect(animated.check()).toContain('pathLength="1"');
+    expect(animated.checkFilled()).toContain('pathLength="1"');
   });
 
   test("style nodes are exposed in structured nodes", () => {
-    const nodes = loader.nodes;
-    expect(nodes[0]).toMatchObject({ tag: "style", attrs: {} });
-    expect(nodes[0]!.text).toContain("prefers-reduced-motion: no-preference");
-    expect(nodes.filter((node) => node.tag === "line")).toHaveLength(8);
+    expect(animated.loader.nodes[0]).toMatchObject({ tag: "style", attrs: {} });
+    expect(animated.loader.nodes[0]!.text).toContain("prefers-reduced-motion: no-preference");
+    expect(animated.loader.nodes.filter((node) => node.tag === "line")).toHaveLength(8);
+  });
+
+  test.each(entries)("$0 structured nodes parse and render", (_exportName, icon) => {
+    expect(icon.nodes.length).toBeGreaterThan(0);
+    expect(icon.nodes[0]!.tag).toBe("style");
+    expect(icon.nodes.every((node) => node.tag !== "style" || node.text !== undefined)).toBe(true);
   });
 
   test("options forward to the root SVG", () => {
-    const svg = loader({ size: 32, color: "tomato", class: "spinner" });
+    const svg = animated.loader({ size: 32, color: "tomato", class: "spinner" });
     expect(svg).toContain('width="32"');
     expect(svg).toContain('height="32"');
     expect(svg).toContain('color="tomato"');

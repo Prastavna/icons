@@ -2,7 +2,7 @@
 
 Framework-agnostic SVG icon library for interfaces, commerce, places, and lifestyle. The optional Music group adds score notation, instruments, and playback. The Animated category adds motion-safe icons that respect `prefers-reduced-motion`.
 
-1200 outline icons and 1200 filled icons across 70 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
+1220 outline icons and 1220 filled icons across 70 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
 
 ## Install
 
@@ -75,7 +75,7 @@ const spinner = loader({ size: 20 });
 const notification = bell({ "aria-label": "Notifications" });
 ```
 
-`loader` and `refresh` spin continuously, `bell` rings periodically, `heart` pulses, `check` draws once and rests, and `download` bounces its arrow. The inline `<style>` block is part of the SVG string. A strict Content Security Policy that blocks inline styles may leave the static icon visible without animation.
+`loader`, `refresh`, `sun`, and `settings` spin continuously. `bell`, `alarm`, `trash`, `lock`, and `search` ring, rattle, or sway. `heart`, `star`, `thumbUp`, `bookmark`, `sparkles`, `message`, `cloud`, `moon`, `mic`, `camera`, and `mail` pulse, bob, or twinkle, and `eye` blinks. `check` draws once and rests. `download` and `upload` bounce their arrows, `send` glides, and `copy` slides its back sheet. The inline `<style>` block is part of the SVG string. A strict Content Security Policy that blocks inline styles may leave the static icon visible without animation.
 
 ### Metadata
 
@@ -216,9 +216,9 @@ export const check = createIcon({
 
 ### Animated (1 categories)
 
-| Category | Subpath                     | Icons (per variant) | Examples                                                  |
-| -------- | --------------------------- | ------------------- | --------------------------------------------------------- |
-| Animated | `@prastavna/icons/animated` | 6                   | `loader`, `refresh`, `bell`, `heart`, `check`, `download` |
+| Category | Subpath                     | Icons (per variant) | Examples                                                          |
+| -------- | --------------------------- | ------------------- | ----------------------------------------------------------------- |
+| Animated | `@prastavna/icons/animated` | 26                  | `loader`, `refresh`, `bell`, `heart`, `check`, `download`, `star` |
 
 ### Commerce and Work (5 categories)
 
@@ -1314,7 +1314,7 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 </details>
 
 <details>
-<summary>Animated (12 exports)</summary>
+<summary>Animated (52 exports)</summary>
 
 | Root export              | Subpath export   | Variant |
 | ------------------------ | ---------------- | ------- |
@@ -1330,6 +1330,46 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 | `animatedCheckFilled`    | `checkFilled`    | filled  |
 | `animatedDownload`       | `download`       | outline |
 | `animatedDownloadFilled` | `downloadFilled` | filled  |
+| `animatedStar`           | `star`           | outline |
+| `animatedStarFilled`     | `starFilled`     | filled  |
+| `animatedThumbUp`        | `thumbUp`        | outline |
+| `animatedThumbUpFilled`  | `thumbUpFilled`  | filled  |
+| `animatedEye`            | `eye`            | outline |
+| `animatedEyeFilled`      | `eyeFilled`      | filled  |
+| `animatedMessage`        | `message`        | outline |
+| `animatedMessageFilled`  | `messageFilled`  | filled  |
+| `animatedSend`           | `send`           | outline |
+| `animatedSendFilled`     | `sendFilled`     | filled  |
+| `animatedBookmark`       | `bookmark`       | outline |
+| `animatedBookmarkFilled` | `bookmarkFilled` | filled  |
+| `animatedSparkles`       | `sparkles`       | outline |
+| `animatedSparklesFilled` | `sparklesFilled` | filled  |
+| `animatedMoon`           | `moon`           | outline |
+| `animatedMoonFilled`     | `moonFilled`     | filled  |
+| `animatedSun`            | `sun`            | outline |
+| `animatedSunFilled`      | `sunFilled`      | filled  |
+| `animatedCloud`          | `cloud`          | outline |
+| `animatedCloudFilled`    | `cloudFilled`    | filled  |
+| `animatedTrash`          | `trash`          | outline |
+| `animatedTrashFilled`    | `trashFilled`    | filled  |
+| `animatedCopy`           | `copy`           | outline |
+| `animatedCopyFilled`     | `copyFilled`     | filled  |
+| `animatedUpload`         | `upload`         | outline |
+| `animatedUploadFilled`   | `uploadFilled`   | filled  |
+| `animatedAlarm`          | `alarm`          | outline |
+| `animatedAlarmFilled`    | `alarmFilled`    | filled  |
+| `animatedMic`            | `mic`            | outline |
+| `animatedMicFilled`      | `micFilled`      | filled  |
+| `animatedCamera`         | `camera`         | outline |
+| `animatedCameraFilled`   | `cameraFilled`   | filled  |
+| `animatedSettings`       | `settings`       | outline |
+| `animatedSettingsFilled` | `settingsFilled` | filled  |
+| `animatedSearch`         | `search`         | outline |
+| `animatedSearchFilled`   | `searchFilled`   | filled  |
+| `animatedMail`           | `mail`           | outline |
+| `animatedMailFilled`     | `mailFilled`     | filled  |
+| `animatedLock`           | `lock`           | outline |
+| `animatedLockFilled`     | `lockFilled`     | filled  |
 
 </details>
 

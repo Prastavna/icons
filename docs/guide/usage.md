@@ -104,11 +104,14 @@ heart({ size: 24 });
 
 Under `prefers-reduced-motion: reduce`, no animation CSS applies and the icon shows its static pose:
 
-- `loader`, `refresh`: continuous spin
-- `bell`: periodic ring
-- `heart`: heartbeat pulse
+- `loader`, `refresh`, `sun`, `settings`: continuous spin
+- `bell`, `alarm`, `trash`, `lock`, `search`: ring, rattle, or sway
+- `heart`, `star`, `thumbUp`, `bookmark`, `sparkles`, `message`, `cloud`, `moon`, `mic`, `camera`, `mail`: pulse, bob, or twinkle
+- `eye`: blink
 - `check`: one-time draw, then rests
-- `download`: arrow bounce
+- `download`, `upload`: arrow bounce
+- `send`: glide
+- `copy`: back sheet slides
 
 The inline `<style>` block is self-contained. A strict Content Security Policy that blocks inline styles shows the static icon instead.
 
@@ -117,7 +120,7 @@ The inline `<style>` block is self-contained. A strict Content Security Policy t
 | Group             | Categories | Icons per variant |
 | ----------------- | ---------: | ----------------: |
 | Interface         |         23 |               417 |
-| Animated          |          1 |                 6 |
+| Animated          |          1 |                26 |
 | Commerce and Work |          5 |                93 |
 | Places and Travel |          8 |               155 |
 | Lifestyle         |         12 |               279 |
