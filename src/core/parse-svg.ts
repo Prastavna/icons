@@ -14,6 +14,23 @@ const VOID_TAGS = new Set([
   "use",
 ]);
 
+function assertSafeCss(css: string): void {
+  const checks: Array<[RegExp, string]> = [
+    [/@import\b/i, "@import"],
+    [/url\s*\(/i, "url()"],
+    [/expression\s*\(/i, "expression()"],
+    [/javascript\s*:/i, "javascript:"],
+    [/behavior\s*:/i, "behavior:"],
+    [/-moz-binding\b/i, "-moz-binding"],
+    [/\\/, "CSS escapes"],
+  ];
+  for (const [pattern, label] of checks) {
+    if (pattern.test(css)) {
+      throw new Error(`Unsafe CSS in <style>: ${label} is not allowed`);
+    }
+  }
+}
+
 function parseAttributes(source: string): Record<string, string> {
   const attrs: Record<string, string> = {};
   for (const match of source.matchAll(ATTRIBUTE)) {
@@ -34,8 +51,8 @@ function parseAttributes(source: string): Record<string, string> {
  * Parse the small SVG subset used by this package into plain nodes.
  *
  * The parser is intentionally strict. It accepts flat elements, self-closing
- * shapes and a single text element. Anything else throws, so an author cannot
- * smuggle markup or event handlers into an icon.
+ * shapes, a single text element and a style block with safe CSS. Anything else
+ * throws, so an author cannot smuggle markup or event handlers into an icon.
  */
 export function parseSvgContent(content: string): IconNode[] {
   const nodes: IconNode[] = [];
@@ -58,22 +75,26 @@ export function parseSvgContent(content: string): IconNode[] {
       continue;
     }
 
-    if (tag !== "text") {
+    if (tag !== "text" && tag !== "style") {
       throw new Error(`Unsupported SVG container <${tag}>; icons must use flat shapes`);
     }
 
-    const close = content.indexOf("</text>", index + match[0].length);
+    const closeTag = `</${tag}>`;
+    const close = content.indexOf(closeTag, index + match[0].length);
     if (close === -1) {
-      throw new Error("Unclosed <text> element in SVG content");
+      throw new Error(`Unclosed <${tag}> element in SVG content`);
     }
 
     const text = content.slice(index + match[0].length, close);
     if (text.includes("<")) {
-      throw new Error("Nested markup inside <text> is not supported");
+      throw new Error(`Nested markup inside <${tag}> is not supported`);
+    }
+    if (tag === "style") {
+      assertSafeCss(text);
     }
 
     nodes.push({ tag, attrs, text });
-    cursor = close + "</text>".length;
+    cursor = close + closeTag.length;
   }
 
   if (content.slice(cursor).trim() !== "") {

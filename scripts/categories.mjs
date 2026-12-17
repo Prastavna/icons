@@ -13,6 +13,11 @@ export const groups = [
     description: "Controls, navigation, text, media, and system feedback.",
   },
   {
+    title: "Animated",
+    id: "animated",
+    description: "Motion-safe icons that animate when the user allows motion.",
+  },
+  {
     title: "Commerce and Work",
     id: "commerce-work",
     description: "Money, business, office, and learning.",
@@ -201,6 +206,15 @@ export const categories = [
     group: "interface",
     prefix: "shape",
     comment: "Interface — Shapes",
+  },
+
+  // Animated
+  {
+    directory: "animated",
+    title: "Animated",
+    group: "animated",
+    prefix: "animated",
+    comment: "Animated — Motion-safe icons",
   },
 
   // Commerce and Work

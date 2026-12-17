@@ -101,7 +101,9 @@ An explicit `aria-hidden` value always wins.
 - Filled icons set `stroke="none"`.
 - The default `svg` metadata value is the same as calling the icon with no options.
 - `nodes` uses only flat shape tags: `path`, `circle`, `rect`, `line`, `polygon`,
-  `polyline`, `ellipse`, `use` and `text`.
+  `polyline`, `ellipse`, `use`, `text` and a restricted `style` block.
+- Animated icons wrap their CSS in `@media (prefers-reduced-motion: no-preference)`,
+  so reduced-motion users get a complete static icon.
 
 ## Filled variants
 

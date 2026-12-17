@@ -1,8 +1,8 @@
 # @prastavna/icons
 
-Framework-agnostic SVG icon library for interfaces, commerce, places, and lifestyle. The optional Music group adds score notation, instruments, and playback.
+Framework-agnostic SVG icon library for interfaces, commerce, places, and lifestyle. The optional Music group adds score notation, instruments, and playback. The Animated category adds motion-safe icons that respect `prefers-reduced-motion`.
 
-1194 outline icons and 1194 filled icons across 69 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
+1200 outline icons and 1200 filled icons across 70 categories. Every icon is a callable function returning an SVG string, with metadata properties for introspection, structured nodes for safe rendering, and tree-shakeable subpath exports per category.
 
 ## Install
 
@@ -64,6 +64,19 @@ import { chartBar, briefcase } from "@prastavna/icons/business";
 import { houseFilled } from "@prastavna/icons/home";
 ```
 
+### Animated icons
+
+Animated icons live in the optional `@prastavna/icons/animated` subpath. They use CSS animations embedded in the SVG, wrapped in `@media (prefers-reduced-motion: no-preference)`. With reduced motion enabled, no animation CSS applies and the icon renders in its static pose.
+
+```ts
+import { loader, bell, heart, check } from "@prastavna/icons/animated";
+
+const spinner = loader({ size: 20 });
+const notification = bell({ "aria-label": "Notifications" });
+```
+
+`loader` and `refresh` spin continuously, `bell` rings periodically, `heart` pulses, `check` draws once and rests, and `download` bounces its arrow. The inline `<style>` block is part of the SVG string. A strict Content Security Policy that blocks inline styles may leave the static icon visible without animation.
+
 ### Metadata
 
 Every icon function exposes static properties:
@@ -103,8 +116,9 @@ check.nodes;
 ```
 
 The parser accepts a flat SVG subset: `path`, `circle`, `rect`, `line`,
-`polygon`, `polyline`, `ellipse`, `use` and `text`. It rejects containers,
-nested markup and event-handler attributes. This keeps the data safe to render.
+`polygon`, `polyline`, `ellipse`, `use`, `text` and a restricted `style` block.
+It rejects containers, nested markup and event-handler attributes. This keeps
+the data safe to render.
 
 ### Filled variants
 
@@ -199,6 +213,12 @@ export const check = createIcon({
 | Letters       | `@prastavna/icons/letters`       | 26                  | `a`, `b`, `c`, `d`, `e`, `f`, `g`                                                                          |
 | Gestures      | `@prastavna/icons/gestures`      | 19                  | `handClick`, `handStop`, `handGrab`, `handMove`, `handFinger`, `handTwoFingers`, `handLittleFinger`        |
 | Shapes        | `@prastavna/icons/shapes`        | 8                   | `circleShape`, `squareShape`, `triangleShape`, `diamondShape`, `hexagonShape`, `octagonShape`, `starShape` |
+
+### Animated (1 categories)
+
+| Category | Subpath                     | Icons (per variant) | Examples                                                  |
+| -------- | --------------------------- | ------------------- | --------------------------------------------------------- |
+| Animated | `@prastavna/icons/animated` | 6                   | `loader`, `refresh`, `bell`, `heart`, `check`, `download` |
 
 ### Commerce and Work (5 categories)
 
@@ -1290,6 +1310,26 @@ Each category has outline + filled variants. Root imports use category-prefixed 
 | `shapeStarShapeFilled`     | `starShapeFilled`     | filled  |
 | `shapePentagonShape`       | `pentagonShape`       | outline |
 | `shapePentagonShapeFilled` | `pentagonShapeFilled` | filled  |
+
+</details>
+
+<details>
+<summary>Animated (12 exports)</summary>
+
+| Root export              | Subpath export   | Variant |
+| ------------------------ | ---------------- | ------- |
+| `animatedLoader`         | `loader`         | outline |
+| `animatedLoaderFilled`   | `loaderFilled`   | filled  |
+| `animatedRefresh`        | `refresh`        | outline |
+| `animatedRefreshFilled`  | `refreshFilled`  | filled  |
+| `animatedBell`           | `bell`           | outline |
+| `animatedBellFilled`     | `bellFilled`     | filled  |
+| `animatedHeart`          | `heart`          | outline |
+| `animatedHeartFilled`    | `heartFilled`    | filled  |
+| `animatedCheck`          | `check`          | outline |
+| `animatedCheckFilled`    | `checkFilled`    | filled  |
+| `animatedDownload`       | `download`       | outline |
+| `animatedDownloadFilled` | `downloadFilled` | filled  |
 
 </details>
 

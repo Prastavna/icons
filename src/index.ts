@@ -924,6 +924,22 @@ export {
   pentagonShapeFilled as shapePentagonShapeFilled,
 } from "./icons/shapes/index.ts";
 
+// Animated — Motion-safe icons
+export {
+  loader as animatedLoader,
+  loaderFilled as animatedLoaderFilled,
+  refresh as animatedRefresh,
+  refreshFilled as animatedRefreshFilled,
+  bell as animatedBell,
+  bellFilled as animatedBellFilled,
+  heart as animatedHeart,
+  heartFilled as animatedHeartFilled,
+  check as animatedCheck,
+  checkFilled as animatedCheckFilled,
+  download as animatedDownload,
+  downloadFilled as animatedDownloadFilled,
+} from "./icons/animated/index.ts";
+
 // Commerce and Work — Commerce
 export {
   shoppingCart as commerceShoppingCart,

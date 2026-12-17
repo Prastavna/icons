@@ -91,11 +91,33 @@ const svg = uiAlertTriangle({ "aria-label": "Warning" });
 - Arbitrary SVG attributes pass through to the root `<svg>` element.
 - The default `aria-hidden` is omitted when a label or role is supplied.
 
+## Animated icons
+
+`@prastavna/icons/animated` contains motion-safe icons. Their CSS animations are embedded in the SVG and wrapped in `@media (prefers-reduced-motion: no-preference)`.
+
+```ts
+import { loader, heart } from "@prastavna/icons/animated";
+
+loader({ size: 20 });
+heart({ size: 24 });
+```
+
+Under `prefers-reduced-motion: reduce`, no animation CSS applies and the icon shows its static pose:
+
+- `loader`, `refresh`: continuous spin
+- `bell`: periodic ring
+- `heart`: heartbeat pulse
+- `check`: one-time draw, then rests
+- `download`: arrow bounce
+
+The inline `<style>` block is self-contained. A strict Content Security Policy that blocks inline styles shows the static icon instead.
+
 ## Categories
 
 | Group             | Categories | Icons per variant |
 | ----------------- | ---------: | ----------------: |
 | Interface         |         23 |               417 |
+| Animated          |          1 |                 6 |
 | Commerce and Work |          5 |                93 |
 | Places and Travel |          8 |               155 |
 | Lifestyle         |         12 |               279 |

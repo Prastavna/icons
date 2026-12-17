@@ -33,6 +33,7 @@ import * as numbers from '../src/icons/numbers/index.ts'
 import * as letters from '../src/icons/letters/index.ts'
 import * as gestures from '../src/icons/gestures/index.ts'
 import * as shapes from '../src/icons/shapes/index.ts'
+import * as animated from '../src/icons/animated/index.ts'
 import * as commerce from '../src/icons/commerce/index.ts'
 import * as currency from '../src/icons/currency/index.ts'
 import * as business from '../src/icons/business/index.ts'
@@ -118,6 +119,7 @@ const categories = [
   { title: 'Letters', path: '@prastavna/icons/letters', module: letters },
   { title: 'Gestures', path: '@prastavna/icons/gestures', module: gestures },
   { title: 'Shapes', path: '@prastavna/icons/shapes', module: shapes },
+  { title: 'Animated', path: '@prastavna/icons/animated', module: animated },
   { title: 'Commerce', path: '@prastavna/icons/commerce', module: commerce },
   { title: 'Currency', path: '@prastavna/icons/currency', module: currency },
   { title: 'Business', path: '@prastavna/icons/business', module: business },
@@ -174,6 +176,12 @@ const groups = [
     id: 'interface',
     description: 'Controls, navigation, text, media, and system feedback.',
     categories: ['Arrows', 'Navigation', 'Actions', 'UI', 'Layout', 'Editor', 'Files', 'Media', 'Data', 'Cloud', 'Time', 'Status', 'Social', 'Communication', 'Security', 'Users', 'Devices', 'Dev', 'Math', 'Numbers', 'Letters', 'Gestures', 'Shapes'],
+  },
+  {
+    title: 'Animated',
+    id: 'animated',
+    description: 'Motion-safe icons that animate when the user allows motion.',
+    categories: ['Animated'],
   },
   {
     title: 'Commerce and Work',

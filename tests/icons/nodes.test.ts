@@ -20,6 +20,7 @@ const ALLOWED_TAGS = new Set([
   "polyline",
   "ellipse",
   "text",
+  "style",
   "use",
 ]);
 

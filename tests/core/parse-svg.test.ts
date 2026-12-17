@@ -21,6 +21,28 @@ describe("parseSvgContent", () => {
     expect(parseSvgContent('<use href="#local"/>')).toHaveLength(1);
   });
 
+  test("parses style blocks with safe CSS", () => {
+    const css =
+      "@media (prefers-reduced-motion: no-preference){.a{animation:b 1s linear infinite}}@keyframes b{to{transform:rotate(360deg)}}";
+    expect(parseSvgContent(`<style>${css}</style><path d="M0 0"/>`)).toEqual([
+      { tag: "style", attrs: {}, text: css },
+      { tag: "path", attrs: { d: "M0 0" } },
+    ]);
+  });
+
+  test("rejects unsafe CSS in style blocks", () => {
+    expect(() => parseSvgContent('<style>@import "x.css";</style>')).toThrow(/@import/);
+    expect(() => parseSvgContent("<style>a{background:url(https://x)}</style>")).toThrow(/url/);
+    expect(() => parseSvgContent("<style>a{width:expression(1)}</style>")).toThrow(/expression/);
+    expect(() => parseSvgContent("<style>a{background:url\\28 #x\\29}</style>")).toThrow(
+      /CSS escapes/,
+    );
+  });
+
+  test("rejects nested markup in style blocks", () => {
+    expect(() => parseSvgContent("<style>a{b:<g/>}</style>")).toThrow(/Nested markup/);
+  });
+
   test("rejects nested containers", () => {
     expect(() => parseSvgContent('<g><path d="M0 0"/></g>')).toThrow(/Unsupported SVG container/);
   });
@@ -29,6 +51,9 @@ describe("parseSvgContent", () => {
     const { renderSvgContent } = await import("../../src/core/parse-svg.ts");
     expect(renderSvgContent([{ tag: "text", attrs: { x: '1"2' }, text: "<&>" }])).toBe(
       '<text x="1&quot;2">&lt;&amp;&gt;</text>',
+    );
+    expect(renderSvgContent([{ tag: "style", attrs: {}, text: "a{b:c}" }])).toBe(
+      "<style>a{b:c}</style>",
     );
   });
 });

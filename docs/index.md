@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "@prastavna/icons"
   text: "General-purpose icons as raw SVG strings"
-  tagline: "1194 outline and 1194 filled icons across 69 categories, with a small callable API and structured nodes for safe rendering."
+  tagline: "1200 outline and 1200 filled icons across 70 categories, with a small callable API and structured nodes for safe rendering."
   actions:
     - theme: brand
       text: Get Started

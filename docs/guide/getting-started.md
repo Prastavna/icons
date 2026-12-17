@@ -57,6 +57,17 @@ import { chartBar, briefcase } from "@prastavna/icons/business";
 | Root import      | `import { homeHouse } from '@prastavna/icons'`  | Category-prefixed names across the full library. |
 | Category subpath | `import { house } from '@prastavna/icons/home'` | Shorter names scoped to one category.            |
 
+## Animated icons
+
+The optional `@prastavna/icons/animated` subpath contains icons with CSS animations that play only when `prefers-reduced-motion` allows motion. With reduced motion enabled, they render as static icons.
+
+```ts
+import { loader, check } from "@prastavna/icons/animated";
+
+const spinner = loader({ size: 20 });
+const confirmation = check({ size: 20 });
+```
+
 ## What each icon returns
 
 Every icon is a callable function.

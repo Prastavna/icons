@@ -45,6 +45,10 @@
       "types": "./dist/animals/index.d.mts",
       "default": "./dist/animals/index.mjs"
     },
+    "./animated": {
+      "types": "./dist/animated/index.d.mts",
+      "default": "./dist/animated/index.mjs"
+    },
     "./arrows": {
       "types": "./dist/arrows/index.d.mts",
       "default": "./dist/arrows/index.mjs"
