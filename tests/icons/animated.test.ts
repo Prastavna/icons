@@ -83,15 +83,9 @@ describe("animated icons — motion", () => {
     expect(new Set(keyframes).size).toBe(keyframes.length);
   });
 
-  test("icons that loop and icons that play once are distinguished", () => {
-    for (const { exportName, icon } of allIcons) {
-      const style = styleOf(icon());
-      if (exportName === "check" || exportName === "checkFilled") {
-        expect(style).not.toContain("infinite");
-        expect(style).toContain("both");
-      } else {
-        expect(style).toContain("infinite");
-      }
+  test("all icons loop", () => {
+    for (const { icon } of allIcons) {
+      expect(styleOf(icon())).toContain("infinite");
     }
   });
 

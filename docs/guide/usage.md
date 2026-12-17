@@ -108,7 +108,7 @@ Under `prefers-reduced-motion: reduce`, no animation CSS applies and the icon sh
 - `bell`, `alarm`, `trash`, `lock`, `search`: ring, rattle, or sway
 - `heart`, `star`, `thumbUp`, `bookmark`, `sparkles`, `message`, `cloud`, `moon`, `mic`, `camera`, `mail`: pulse, bob, or twinkle
 - `eye`: blink
-- `check`: one-time draw, then rests
+- `check`: draw and erase loop
 - `download`, `upload`: arrow bounce
 - `send`: glide
 - `copy`: back sheet slides

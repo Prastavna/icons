@@ -75,7 +75,7 @@ const spinner = loader({ size: 20 });
 const notification = bell({ "aria-label": "Notifications" });
 ```
 
-`loader`, `refresh`, `sun`, and `settings` spin continuously. `bell`, `alarm`, `trash`, `lock`, and `search` ring, rattle, or sway. `heart`, `star`, `thumbUp`, `bookmark`, `sparkles`, `message`, `cloud`, `moon`, `mic`, `camera`, and `mail` pulse, bob, or twinkle, and `eye` blinks. `check` draws once and rests. `download` and `upload` bounce their arrows, `send` glides, and `copy` slides its back sheet. The inline `<style>` block is part of the SVG string. A strict Content Security Policy that blocks inline styles may leave the static icon visible without animation.
+`loader`, `refresh`, `sun`, and `settings` spin continuously. `bell`, `alarm`, `trash`, `lock`, and `search` ring, rattle, or sway. `heart`, `star`, `thumbUp`, `bookmark`, `sparkles`, `message`, `cloud`, `moon`, `mic`, `camera`, and `mail` pulse, bob, or twinkle, and `eye` blinks. `check` draws and erases in a loop. `download` and `upload` bounce their arrows, `send` glides, and `copy` slides its back sheet. The inline `<style>` block is part of the SVG string. A strict Content Security Policy that blocks inline styles may leave the static icon visible without animation.
 
 ### Metadata
 

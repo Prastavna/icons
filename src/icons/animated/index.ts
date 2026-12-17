@@ -11,22 +11,22 @@ const LOADER_CSS =
   "@keyframes prastavna-kf-loader{to{transform:rotate(360deg)}}.prastavna-anim-loader{animation:prastavna-kf-loader 1s linear infinite;transform-origin:12px 12px;transform-box:view-box}";
 
 const REFRESH_CSS =
-  "@keyframes prastavna-kf-refresh{to{transform:rotate(360deg)}}.prastavna-anim-refresh{animation:prastavna-kf-refresh 1.6s linear infinite;transform-origin:12px 12px;transform-box:view-box}";
+  "@keyframes prastavna-kf-refresh{from{transform:scale(0.86) rotate(0deg)}to{transform:scale(0.86) rotate(360deg)}}.prastavna-anim-refresh{animation:prastavna-kf-refresh 1.6s linear infinite;transform-origin:12px 12px;transform-box:view-box}";
 
 const BELL_CSS =
-  "@keyframes prastavna-kf-bell{0%,60%,100%{transform:rotate(0deg)}65%{transform:rotate(12deg)}72%{transform:rotate(-10deg)}79%{transform:rotate(6deg)}86%{transform:rotate(-4deg)}93%{transform:rotate(2deg)}}.prastavna-anim-bell{animation:prastavna-kf-bell 2.4s ease-in-out infinite;transform-origin:12px 2px;transform-box:view-box}";
+  "@keyframes prastavna-kf-bell{0%,60%,100%{transform:rotate(0deg)}65%{transform:rotate(9deg)}72%{transform:rotate(-8deg)}79%{transform:rotate(5deg)}86%{transform:rotate(-3deg)}93%{transform:rotate(1.5deg)}}.prastavna-anim-bell{animation:prastavna-kf-bell 2.4s ease-in-out infinite;transform-origin:12px 2px;transform-box:view-box}";
 
 const HEART_CSS =
-  "@keyframes prastavna-kf-heart{0%,48%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(0.98)}36%{transform:scale(1.08)}}.prastavna-anim-heart{animation:prastavna-kf-heart 1.4s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
+  "@keyframes prastavna-kf-heart{0%,48%,100%{transform:scale(1)}12%{transform:scale(1.08)}24%{transform:scale(0.98)}36%{transform:scale(1.05)}}.prastavna-anim-heart{animation:prastavna-kf-heart 1.4s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
 
 const CHECK_CSS =
-  "@keyframes prastavna-kf-check{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.prastavna-anim-check{stroke-dasharray:1;stroke-dashoffset:1;animation:prastavna-kf-check 700ms ease-out both}";
+  "@keyframes prastavna-kf-check{0%{stroke-dashoffset:1}35%,65%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}.prastavna-anim-check{stroke-dasharray:1;stroke-dashoffset:1;animation:prastavna-kf-check 2.4s ease-in-out infinite}";
 
 const DOWNLOAD_CSS =
   "@keyframes prastavna-kf-download{0%,100%{transform:translateY(0)}40%,60%{transform:translateY(2px)}}.prastavna-anim-download{animation:prastavna-kf-download 1.6s ease-in-out infinite}";
 
 const STAR_CSS =
-  "@keyframes prastavna-kf-star{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(8deg)}}.prastavna-anim-star{animation:prastavna-kf-star 2s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
+  "@keyframes prastavna-kf-star{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.06) rotate(4deg)}}.prastavna-anim-star{animation:prastavna-kf-star 2s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
 
 const THUMB_UP_CSS =
   "@keyframes prastavna-kf-thumb-up{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-1.5px) rotate(-6deg)}}.prastavna-anim-thumb-up{animation:prastavna-kf-thumb-up 1.3s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
@@ -35,13 +35,13 @@ const EYE_CSS =
   "@keyframes prastavna-kf-eye{0%,40%,60%,100%{transform:scaleY(1)}50%{transform:scaleY(0.12)}}.prastavna-anim-eye{animation:prastavna-kf-eye 3.2s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
 
 const MESSAGE_CSS =
-  "@keyframes prastavna-kf-message{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.prastavna-anim-message{animation:prastavna-kf-message 2s ease-in-out infinite}";
+  "@keyframes prastavna-kf-message{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}.prastavna-anim-message{animation:prastavna-kf-message 2s ease-in-out infinite}";
 
 const SEND_CSS =
-  "@keyframes prastavna-kf-send{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}.prastavna-anim-send{animation:prastavna-kf-send 1.6s ease-in-out infinite}";
+  "@keyframes prastavna-kf-send{0%,100%{transform:translate(0,0)}50%{transform:translate(0.8px,-0.8px)}}.prastavna-anim-send{animation:prastavna-kf-send 1.6s ease-in-out infinite}";
 
 const BOOKMARK_CSS =
-  "@keyframes prastavna-kf-bookmark{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.06)}}.prastavna-anim-bookmark{animation:prastavna-kf-bookmark 2s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
+  "@keyframes prastavna-kf-bookmark{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1px) scale(1.04)}}.prastavna-anim-bookmark{animation:prastavna-kf-bookmark 2s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
 
 const SPARKLES_CSS =
   "@keyframes prastavna-kf-sparkles{0%,100%{transform:scale(1) rotate(0deg);opacity:1}50%{transform:scale(0.86) rotate(8deg);opacity:0.6}}.prastavna-anim-sparkles{animation:prastavna-kf-sparkles 2.2s ease-in-out infinite;transform-origin:12px 12px;transform-box:view-box}";
@@ -53,16 +53,16 @@ const SUN_CSS =
   "@keyframes prastavna-kf-sun{to{transform:rotate(360deg)}}.prastavna-anim-sun{animation:prastavna-kf-sun 12s linear infinite;transform-origin:12px 12px;transform-box:view-box}";
 
 const CLOUD_CSS =
-  "@keyframes prastavna-kf-cloud{0%,100%{transform:translateX(0)}50%{transform:translateX(1.5px)}}.prastavna-anim-cloud{animation:prastavna-kf-cloud 4s ease-in-out infinite}";
+  "@keyframes prastavna-kf-cloud{0%,100%{transform:translateX(0)}50%{transform:translateX(0.8px)}}.prastavna-anim-cloud{animation:prastavna-kf-cloud 4s ease-in-out infinite}";
 
 const TRASH_CSS =
   "@keyframes prastavna-kf-trash{0%,55%,100%{transform:rotate(0deg)}62%{transform:rotate(-6deg)}70%{transform:rotate(5deg)}78%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}94%{transform:rotate(-2deg)}}.prastavna-anim-trash{animation:prastavna-kf-trash 2.4s ease-in-out infinite;transform-origin:12px 21px;transform-box:view-box}";
 
 const COPY_CSS =
-  "@keyframes prastavna-kf-copy{0%,100%{transform:translate(0,0)}50%{transform:translate(-1.5px,-1.5px)}}.prastavna-anim-copy-back{animation:prastavna-kf-copy 1.8s ease-in-out infinite}";
+  "@keyframes prastavna-kf-copy{0%,100%{transform:translate(0,0)}50%{transform:translate(-0.8px,-0.8px)}}.prastavna-anim-copy-back{animation:prastavna-kf-copy 1.8s ease-in-out infinite}";
 
 const UPLOAD_CSS =
-  "@keyframes prastavna-kf-upload{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.prastavna-anim-upload{animation:prastavna-kf-upload 1.6s ease-in-out infinite}";
+  "@keyframes prastavna-kf-upload{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}.prastavna-anim-upload{animation:prastavna-kf-upload 1.6s ease-in-out infinite}";
 
 const ALARM_CSS =
   "@keyframes prastavna-kf-alarm{0%,100%{transform:rotate(0deg)}15%{transform:rotate(8deg)}30%{transform:rotate(-6deg)}45%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}75%{transform:rotate(2deg)}}.prastavna-anim-alarm{animation:prastavna-kf-alarm 1.8s ease-in-out infinite;transform-origin:12px 13px;transform-box:view-box}";
@@ -96,7 +96,7 @@ export const loaderFilled = createIcon({
   name: "animated-loader-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(LOADER_CSS)}<line class="prastavna-anim-loader" ${S} x1="12" x2="12" y1="2" y2="6"/><line class="prastavna-anim-loader" ${S} x1="12" x2="12" y1="18" y2="22"/><line class="prastavna-anim-loader" ${S} x1="4.93" x2="7.76" y1="4.93" y2="7.76"/><line class="prastavna-anim-loader" ${S} x1="16.24" x2="19.07" y1="16.24" y2="19.07"/><line class="prastavna-anim-loader" ${S} x1="2" x2="6" y1="12" y2="12"/><line class="prastavna-anim-loader" ${S} x1="18" x2="22" y1="12" y2="12"/><line class="prastavna-anim-loader" ${S} x1="4.93" x2="7.76" y1="19.07" y2="16.24"/><line class="prastavna-anim-loader" ${S} x1="16.24" x2="19.07" y1="7.76" y2="4.93"/>`,
+  svgContent: `${motion(LOADER_CSS)}<circle class="prastavna-anim-loader" cx="12" cy="4" r="1.5"/><circle class="prastavna-anim-loader" cx="17.66" cy="6.34" r="1.5"/><circle class="prastavna-anim-loader" cx="20" cy="12" r="1.5"/><circle class="prastavna-anim-loader" cx="17.66" cy="17.66" r="1.5"/><circle class="prastavna-anim-loader" cx="12" cy="20" r="1.5"/><circle class="prastavna-anim-loader" cx="6.34" cy="17.66" r="1.5"/><circle class="prastavna-anim-loader" cx="4" cy="12" r="1.5"/><circle class="prastavna-anim-loader" cx="6.34" cy="6.34" r="1.5"/>`,
 });
 
 export const refresh = createIcon({
@@ -110,7 +110,7 @@ export const refreshFilled = createIcon({
   name: "animated-refresh-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(REFRESH_CSS)}<path class="prastavna-anim-refresh" ${S} d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path class="prastavna-anim-refresh" ${S} d="M21 3v5h-5"/><path class="prastavna-anim-refresh" ${S} d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path class="prastavna-anim-refresh" ${S} d="M8 16H3v5"/>`,
+  svgContent: `${motion(REFRESH_CSS)}<path class="prastavna-anim-refresh" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path class="prastavna-anim-refresh" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M21 3v5h-5"/><path class="prastavna-anim-refresh" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path class="prastavna-anim-refresh" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M8 16H3v5"/>`,
 });
 
 export const bell = createIcon({
@@ -124,7 +124,7 @@ export const bellFilled = createIcon({
   name: "animated-bell-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(BELL_CSS)}<path class="prastavna-anim-bell" ${S} d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path class="prastavna-anim-bell" ${S} d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>`,
+  svgContent: `${motion(BELL_CSS)}<path class="prastavna-anim-bell" d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path class="prastavna-anim-bell" ${S} d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>`,
 });
 
 export const heart = createIcon({
@@ -152,7 +152,7 @@ export const checkFilled = createIcon({
   name: "animated-check-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(CHECK_CSS)}<path class="prastavna-anim-check" pathLength="1" ${S} d="M20 6 9 17l-5-5"/>`,
+  svgContent: `${motion(CHECK_CSS)}<path class="prastavna-anim-check" pathLength="1" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M20 6 9 17l-5-5"/>`,
 });
 
 export const download = createIcon({
@@ -166,7 +166,7 @@ export const downloadFilled = createIcon({
   name: "animated-download-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(DOWNLOAD_CSS)}<path ${S} d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline class="prastavna-anim-download" ${S} points="7 10 12 15 17 10"/><line class="prastavna-anim-download" ${S} x1="12" x2="12" y1="15" y2="3"/>`,
+  svgContent: `${motion(DOWNLOAD_CSS)}<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4h2v4h14v-4h2z"/><path class="prastavna-anim-download" d="M13.5 3h-3v7H7l5 5 5-5h-3.5V3z"/>`,
 });
 
 export const star = createIcon({
@@ -208,7 +208,7 @@ export const eyeFilled = createIcon({
   name: "animated-eye-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(EYE_CSS)}<path class="prastavna-anim-eye" d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle class="prastavna-anim-eye" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>`,
+  svgContent: `${motion(EYE_CSS)}<path class="prastavna-anim-eye" fill-rule="evenodd" d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/><circle class="prastavna-anim-eye" cx="12" cy="12" r="1.25"/>`,
 });
 
 export const message = createIcon({
@@ -348,7 +348,7 @@ export const uploadFilled = createIcon({
   name: "animated-upload-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(UPLOAD_CSS)}<path ${S} d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline class="prastavna-anim-upload" ${S} points="17 8 12 3 7 8"/><line class="prastavna-anim-upload" ${S} x1="12" x2="12" y1="3" y2="15"/>`,
+  svgContent: `${motion(UPLOAD_CSS)}<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4h2v4h14v-4h2z"/><path class="prastavna-anim-upload" d="M12 3l5 5h-3.5v7h-3V8H7l5-5z"/>`,
 });
 
 export const alarm = createIcon({
@@ -362,7 +362,7 @@ export const alarmFilled = createIcon({
   name: "animated-alarm-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(ALARM_CSS)}<circle class="prastavna-anim-alarm" cx="12" cy="13" r="8"/><path class="prastavna-anim-alarm" ${S} d="M12 9v4l2 2"/><path class="prastavna-anim-alarm" ${S} d="M5 3 2 6"/><path class="prastavna-anim-alarm" ${S} d="m22 6-3-3"/><path class="prastavna-anim-alarm" ${S} d="M6.38 18.7 4 21"/><path class="prastavna-anim-alarm" ${S} d="M17.64 18.67 20 21"/>`,
+  svgContent: `${motion(ALARM_CSS)}<circle class="prastavna-anim-alarm" cx="12" cy="13" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path class="prastavna-anim-alarm" ${S} d="M12 9v4l2 2"/><path class="prastavna-anim-alarm" ${S} d="M5 3 2 6"/><path class="prastavna-anim-alarm" ${S} d="m22 6-3-3"/><path class="prastavna-anim-alarm" ${S} d="M6.38 18.7 4 21"/><path class="prastavna-anim-alarm" ${S} d="M17.64 18.67 20 21"/>`,
 });
 
 export const mic = createIcon({
@@ -390,7 +390,7 @@ export const cameraFilled = createIcon({
   name: "animated-camera-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(CAMERA_CSS)}<path class="prastavna-anim-camera" d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle class="prastavna-anim-camera" fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="13" r="3"/>`,
+  svgContent: `${motion(CAMERA_CSS)}<path class="prastavna-anim-camera" fill-rule="evenodd" d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3zM15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/><circle class="prastavna-anim-camera" cx="12" cy="13" r="1.25"/>`,
 });
 
 export const settings = createIcon({
@@ -404,7 +404,7 @@ export const settingsFilled = createIcon({
   name: "animated-settings-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(SETTINGS_CSS)}<path class="prastavna-anim-settings" d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle class="prastavna-anim-settings" fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="12" r="3"/>`,
+  svgContent: `${motion(SETTINGS_CSS)}<path class="prastavna-anim-settings" fill-rule="evenodd" d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/>`,
 });
 
 export const search = createIcon({
@@ -432,7 +432,7 @@ export const mailFilled = createIcon({
   name: "animated-mail-filled",
   category: "animated",
   variant: "filled",
-  svgContent: `${motion(MAIL_CSS)}<rect class="prastavna-anim-mail" width="20" height="16" x="2" y="4" rx="2"/><path class="prastavna-anim-mail" ${S} d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
+  svgContent: `${motion(MAIL_CSS)}<path class="prastavna-anim-mail" fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 5.8L11.2 11.85Q12 12.35 12.8 11.85L21 5.8V8.4L13.1 13.65Q12 14.25 10.9 13.65L3 8.4Z"/>`,
 });
 
 export const lock = createIcon({
