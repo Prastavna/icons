@@ -37,6 +37,7 @@ export default defineConfig({
           { text: "API", link: "/api" },
           { text: "Integrations", link: "/integrations" },
           { text: "Attribution", link: "/attribution" },
+          { text: "Animated Icons", link: "/gallery#animated" },
           {
             text: "Gallery",
             link: "/gallery",

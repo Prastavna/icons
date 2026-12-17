@@ -298,6 +298,22 @@ const filteredGroups = computed(() => {
     .filter((group) => group.sections.length > 0)
 })
 
+const filteredAnimated = computed(() => {
+  const animatedGroups = filteredGroups.value.filter((group) => group.id === 'animated')
+  if (animatedGroups.length === 0) return null
+
+  const sections = animatedGroups.flatMap((group) => group.sections)
+  return {
+    description: animatedGroups[0]!.description,
+    path: sections[0]?.path ?? '@prastavna/icons/animated',
+    icons: sections.flatMap((section) => section.icons),
+  }
+})
+
+const filteredStaticGroups = computed(() =>
+  filteredGroups.value.filter((group) => group.id !== 'animated'),
+)
+
 const totalIcons = categories.reduce((count, category) => count + buildPairs(category.module).length, 0)
 const filteredIconCount = computed(() =>
   filteredGroups.value.reduce(
@@ -342,7 +358,52 @@ async function copyIconName(name: string) {
     Showing {{ filteredIconCount }} of {{ totalIcons }} icons.
   </p>
 
-  <section v-for="group in filteredGroups" :key="group.id" class="icon-group">
+  <section v-if="filteredAnimated" class="icon-group animated-section">
+    <h2 id="animated">Animated icons</h2>
+    <p class="muted">{{ filteredAnimated.description }}</p>
+    <p class="muted">
+      CSS animations are embedded in each SVG and play only when
+      <code>prefers-reduced-motion: no-preference</code> applies. With reduced motion enabled, each
+      icon holds its static pose.
+    </p>
+    <div class="icon-category animated-category">
+      <p class="muted">
+        {{ filteredAnimated.icons.length }} icons per variant. Import from
+        <code>{{ filteredAnimated.path }}</code>.
+      </p>
+      <div class="icon-category-grid animated-grid">
+        <article v-for="icon in filteredAnimated.icons" :key="`animated-${icon.key}`" class="icon-card">
+          <header class="icon-card-header">
+            <div>
+              <h4>{{ icon.label }}</h4>
+              <code>{{ icon.key }}</code>
+            </div>
+            <button
+              type="button"
+              class="copy-icon-button"
+              :aria-label="`Copy ${icon.key}`"
+              :title="copiedIconKey === icon.key ? 'Copied' : `Copy ${icon.key}`"
+              @click="copyIconName(icon.key)"
+            >
+              <span v-html="actions.copy({ size: 16, 'aria-hidden': 'true' })" />
+            </button>
+          </header>
+          <div class="icon-preview-row">
+            <div class="icon-preview">
+              <div v-if="icon.outline" v-html="icon.outline({ size: 48 })" />
+              <strong>Outline</strong>
+            </div>
+            <div class="icon-preview">
+              <div v-if="icon.filled" v-html="icon.filled({ size: 48 })" />
+              <strong>Filled</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section v-for="group in filteredStaticGroups" :key="group.id" class="icon-group">
     <h2 :id="group.id">{{ group.title }}</h2>
     <p class="muted">{{ group.description }}</p>
     <div v-for="section in group.sections" :key="section.title" class="icon-category">
@@ -382,7 +443,7 @@ async function copyIconName(name: string) {
     </div>
   </section>
 
-  <p v-if="filteredGroups.length === 0" class="muted gallery-empty">
+  <p v-if="!filteredAnimated && filteredStaticGroups.length === 0" class="muted gallery-empty">
     No icons matched <code>{{ query }}</code>.
   </p>
 </div>
@@ -431,6 +492,29 @@ async function copyIconName(name: string) {
 .icon-group {
   display: grid;
   gap: 0.5rem;
+}
+
+.animated-section {
+  padding: 1.5rem;
+  border: 1px solid var(--vp-c-brand-soft);
+  border-radius: 20px;
+  background: var(--vp-c-bg-soft);
+}
+
+.animated-section .animated-category {
+  margin-top: 0;
+}
+
+.animated-section .icon-card {
+  background: var(--vp-c-bg);
+}
+
+.animated-section .icon-preview {
+  background: var(--vp-c-bg-soft);
+}
+
+.animated-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
 .icon-group > h2,
